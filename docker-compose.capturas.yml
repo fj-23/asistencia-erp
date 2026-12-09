@@ -1,0 +1,11 @@
+# Servicio auxiliar: navegador automático para tomar capturas reales del prototipo
+# Uso: docker compose -f docker-compose.yml -f docker-compose.capturas.yml run --rm capturas
+services:
+  capturas:
+    image: mcr.microsoft.com/playwright/python:v1.49.0-jammy
+    depends_on: [odoo]
+    volumes:
+      - ./scripts:/s
+      - ./evidencias/capturas:/out
+    command: bash -c "pip install -q playwright==1.49.0 && python /s/capturas.py"
+    profiles: ["herramientas"]

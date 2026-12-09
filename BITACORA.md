@@ -249,6 +249,28 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
   funciona como credencial ADMS.
 - Para seguir subiendo cambios: `git add -A && git commit -m "mensaje" && git push`
 
+### 2026-12-08 · 20:30 — Capturas reales y presentación para Gerencia de TI
+
+- **Capturas automáticas:** `scripts/capturas.py` + `docker-compose.capturas.yml` abren Odoo
+  en un navegador Chromium (Playwright) y guardan 15 pantallas en `evidencias/capturas/`.
+  Repetible en cualquier momento con:
+  `docker.exe compose -f docker-compose.yml -f docker-compose.capturas.yml --profile herramientas run --rm capturas`
+  - El número de serie del reloj se enmascara en pantalla antes de capturar.
+  - Las marcas se filtran a las simuladas (no se muestran personas reales).
+  - Lección: Odoo muestra las horas en la zona horaria **del navegador**; el navegador
+    automático debe estar en `America/Tegucigalpa` o todo sale corrido 6 h.
+- Empresa ficticia para la demo: **Distribuidora Comercial del Valle, S.A.**
+- Gráfico "Análisis de pre-nómina" ahora muestra el **total** por empleado.
+- **Presentación preliminar (23 diapositivas):** https://claude.ai/artifact/Y3E9gcRur6xa4Yzgjm1Jfs
+  Problema, AS-IS, TO-BE, arquitectura, 7 diapositivas de prototipo con capturas, pruebas,
+  ventajas, antes/después, FODA, marcos, riesgos, TCO, KPI, hoja de ruta y decisión.
+  Los valores `[__]` son línea base y costos por completar.
+- **Incidente:** a las 20:09 el reloj dejó de responder (ping y puerto 4370) mientras se
+  configuraba el ADMS; el sistema marcó "Error: timed out" y lo registró en el historial.
+  A las 20:27 volvió en la misma IP y la sincronización TCP funcionó de nuevo.
+- **ADMS real (P11): pendiente.** El reloj no ha contactado a Odoo porque **la regla del
+  firewall de Windows para el puerto 8069 no existe**. Ver "Cómo activar ADMS", paso 1.
+
 ---
 
 ## Cómo activar ADMS (pasos para Josué)

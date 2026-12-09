@@ -154,10 +154,9 @@
         <field name="name">asistencia.prenomina.linea.graph</field>
         <field name="model">asistencia.prenomina.linea</field>
         <field name="arch" type="xml">
-            <graph string="Costo por empleado" type="bar" stacked="1">
+            <graph string="Costo por empleado" type="bar">
                 <field name="employee_id"/>
-                <field name="monto_normal" type="measure"/>
-                <field name="monto_extra" type="measure"/>
+                <field name="total" type="measure"/>
             </graph>
         </field>
     </record>
