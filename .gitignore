@@ -1,0 +1,12 @@
+# Material del curso y archivos de Windows
+*.pdf
+*:Zone.Identifier
+# Evidencias con datos reales del reloj (personas): solo se publica la versión anonimizada
+evidencias/prueba_f19_conexion.txt
+# Python / editores
+__pycache__/
+*.pyc
+.vscode/
+.idea/
+# Borradores locales
+informe/*.tmp
