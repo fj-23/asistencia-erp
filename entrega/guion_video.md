@@ -1,6 +1,6 @@
 # Guion del video de demostración — AsistenciaERP
 
-**Duración objetivo:** 4 min 30 s (máximo 5 min) · **Formato:** grabación de pantalla con tu voz; el reloj F19 aparece en cámara en la escena 1.
+**Duración objetivo:** 4 min 45 s (máximo 5 min) · **Formato:** grabación de pantalla con tu voz; el reloj F19 aparece en cámara en la escena 1.
 
 > La idea del video: **mostrar que funciona**, no explicar todo. La explicación larga va en la presentación. Cada escena prueba una afirmación del informe.
 
@@ -54,19 +54,25 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 ## 2. Escenas
 
-### Escena 0 — Presentación · 0:00 a 0:20
+### Escena 0 — Presentación y propósito · 0:00 a 0:40
 
 **Pantalla:** portada de la presentación (diapositiva 1).
 
-> «Soy Francisco Josué Torres García, de la clase de Fundamentos de Administración de Tecnologías de Información. Este es AsistenciaERP, un módulo para Odoo que lleva las huellas de un reloj biométrico ZKTeco directamente a la pre-nómina, sin pasar por USB ni por Excel. En este video lo muestro funcionando con un reloj real.»
+> «Soy Francisco Josué Torres García, de la clase de Fundamentos de Administración de Tecnologías de Información.
+>
+> Las tecnologías de información existen para gestionar y brindar información. Pero no cualquier información: datos íntegros y correctos. Ese es el propósito de AsistenciaERP, un módulo para Odoo que automatiza la asistencia y la pre-nómina: que no quede ninguna duda sobre la integridad de las marcas de los empleados.
+>
+> Al automatizarlo, la conexión con el reloj biométrico es inmediata e independiente del usuario: nadie descarga, copia ni transcribe una marca. En este video lo muestro funcionando con un reloj real.»
 
-### Escena 1 — Problema y arquitectura · 0:20 a 0:45
+*Tono: esta es la idea central del video; dila despacio y con pausas entre los tres párrafos.*
+
+### Escena 1 — Problema y arquitectura · 0:40 a 1:00
 
 **Pantalla:** diapositiva 2 (dos caminos de hoy) unos 10 s, después la diapositiva 4 (diagrama general).
 
-> «Hoy los registros se descargan por USB o con un software gratuito, se pasan a Excel o PDF y se procesan a mano: los datos pierden integridad en el camino. Con AsistenciaERP, cada reloj envía sus marcas a Odoo por el protocolo ADMS. En producción el sistema corre en AWS, en dos centros de datos y con respaldos; el prototipo que van a ver corre en mi equipo con Docker.»
+> «Hoy los registros se descargan por USB o con un software gratuito, se pasan a Excel o PDF y se procesan a mano: en cada paso manual los datos pueden perder integridad. Con AsistenciaERP, cada reloj envía sus marcas a Odoo por el protocolo ADMS. En producción el sistema corre en AWS, en dos centros de datos y con respaldos; el prototipo que van a ver corre en mi equipo con Docker.»
 
-### Escena 2 — Huella en tiempo real · 0:45 a 1:40  ⭐ la más importante
+### Escena 2 — Huella en tiempo real · 1:00 a 1:55  ⭐ la más importante
 
 **Pantalla (admin):** *AsistenciaERP → Operación → Marcas del reloj*, filtro **ADMS (tiempo real)**. Se ve la cámara con el reloj.
 
@@ -74,7 +80,7 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 2. **Pon la huella en cámara.** Di la hora en voz alta: «Son las 9 y 14 con 20 segundos.»
 3. Recarga la lista (F5). Aparece la marca nueva con tu nombre y la hora.
 
-> «La huella llegó sola a Odoo. En las pruebas medí 1,6 segundos desde el reloj hasta la base de datos. Nadie descargó nada.»
+> «La huella llegó sola a Odoo. En las pruebas medí 1,6 segundos desde el reloj hasta la base de datos. Nadie descargó nada: la marca pasó del reloj a la base de datos sin que ninguna persona la tocara.»
 
 4. Abre *Reportes → Historial de sincronización*: muestra la línea **ADMS · 1 leída · 1 nueva**.
 
@@ -84,7 +90,7 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 > «Las marcas no se pueden editar ni borrar, ni siquiera el administrador. Esto es lo que garantiza la integridad.»
 
-### Escena 3 — Reglas y control de cambios · 1:40 a 2:35
+### Escena 3 — Reglas y control de cambios · 1:55 a 2:45
 
 **Pantalla (admin):** *Configuración → Políticas de jornada → Jornada diurna*.
 
@@ -102,7 +108,7 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 5. **Revierte (puedes cortarlo en la edición):** tolerancia a 10 con `Memo RRHH-2026-016`.
 
-### Escena 4 — Pre-nómina y roles · 2:35 a 3:40
+### Escena 4 — Pre-nómina y roles · 2:45 a 3:50
 
 **Pantalla (incógnito, asistente.rrhh):** *Operación → Pre-nómina → 1ª quincena diciembre 2026*.
 
@@ -125,7 +131,7 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 > «La jefatura de Recursos Humanos aprueba, y desde ese momento el período queda bloqueado. Quien calcula no aprueba, y quien configura no decide.»
 
-### Escena 5 — Reportes e integración · 3:40 a 4:10
+### Escena 5 — Reportes e integración · 3:50 a 4:15
 
 **Pantalla (jefa.rrhh o admin):**
 
@@ -135,11 +141,11 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 > «La gerencia ve el costo y la puntualidad por empleado, y todo se exporta a Excel. Además, cada día completo se registra en el módulo estándar de Asistencias de Odoo.»
 
-### Escena 6 — Cierre · 4:10 a 4:35
+### Escena 6 — Cierre · 4:15 a 4:45
 
 **Pantalla:** diapositiva 13 (hoja de ruta) o 14 (decisión).
 
-> «En resumen: el prototipo funciona con el reloj real, pasó 13 de 13 pruebas y elimina la transferencia manual de datos. Propongo un piloto de dos quincenas en AWS por unos 40 dólares al mes, con la meta de tener la planilla en menos de una hora y cero errores de pago. El código y la documentación están en GitHub. Gracias.»
+> «En resumen: el prototipo funciona con el reloj real, pasó 13 de 13 pruebas y elimina la transferencia manual de datos. La información de asistencia llega íntegra y correcta, que es para lo que existen las tecnologías de información. Propongo un piloto de dos quincenas en AWS por unos 40 dólares al mes, con la meta de tener la planilla en menos de una hora y cero errores de pago. El código y la documentación están en GitHub. Gracias.»
 
 ---
 
