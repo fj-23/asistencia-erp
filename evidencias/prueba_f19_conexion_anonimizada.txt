@@ -1,0 +1,28 @@
+# Evidencia anonimizada: nombres y fechas de personas reales reemplazados
+
+== Conectando a 192.168.40.201:4370 por TCP ==
+Modelo     : F19/ID
+Serie      : CQSD2313XXXXX
+Firmware   : Ver 6.60 Oct 12 2021
+Hora reloj : AAAA-MM-DD HH:MM:SS
+
+Usuarios (5):
+  ID     1  Usuario 1
+  ID     2  Usuario 2
+  ID     3  Usuario 3
+  ID     4  Usuario 4
+  ID     5  Usuario 5
+
+Marcas totales: 87. Últimas 10:
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     5  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     5  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     2  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     3  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+  ID     1  AAAA-MM-DD HH:MM:SS  punch=255 status=1
+
+RESULTADO: conexión OK

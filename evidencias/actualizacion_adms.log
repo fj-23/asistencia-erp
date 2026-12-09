@@ -1,0 +1,36 @@
+ Container asistencia_db Running 
+ Container proyectofundamentos-odoo-run-7d9dd2b890ca Creating 
+ Container proyectofundamentos-odoo-run-7d9dd2b890ca Created 
+2026-12-09 01:54:53,918 1 INFO ? odoo: Odoo version 17.0-20260908 
+2026-12-09 01:54:53,919 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-09 01:54:53,919 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/17.0', '/mnt/extra-addons'] 
+2026-12-09 01:54:53,919 1 INFO ? odoo: database: odoo@db:5432 
+2026-12-09 01:54:54,032 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2026-12-09 01:54:54,382 1 INFO asistencia odoo.modules.loading: loading 1 modules... 
+2026-12-09 01:54:54,387 1 INFO asistencia odoo.modules.loading: 1 modules loaded in 0.01s, 0 queries (+0 extra) 
+2026-12-09 01:54:54,405 1 INFO asistencia odoo.modules.loading: updating modules list 
+2026-12-09 01:54:54,407 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-09 01:54:56,156 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.button_upgrade on ['AsistenciaERP - Tiempo y Pre-nómina'] to user __system__ #1 via n/a 
+2026-12-09 01:54:56,156 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.update_list on ['AsistenciaERP - Tiempo y Pre-nómina'] to user __system__ #1 via n/a 
+2026-12-09 01:54:56,658 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.button_install on [] to user __system__ #1 via n/a 
+2026-12-09 01:54:57,188 1 INFO asistencia odoo.modules.loading: loading 32 modules... 
+2026-12-09 01:54:57,600 1 INFO asistencia odoo.modules.loading: Loading module asistencia_erp (32/32) 
+2026-12-09 01:54:57,690 1 INFO asistencia odoo.modules.registry: module asistencia_erp: creating or updating database tables 
+2026-12-09 01:54:57,831 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/security/asistencia_security.xml 
+2026-12-09 01:54:58,132 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/security/ir.model.access.csv 
+2026-12-09 01:54:58,156 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/data/asistencia_data.xml 
+2026-12-09 01:54:58,168 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/dispositivo_views.xml 
+2026-12-09 01:54:58,212 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/marca_views.xml 
+2026-12-09 01:54:58,235 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/politica_views.xml 
+2026-12-09 01:54:58,306 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/prenomina_views.xml 
+2026-12-09 01:54:58,364 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/hr_employee_views.xml 
+2026-12-09 01:54:58,393 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/wizard/importar_marcas_views.xml 
+2026-12-09 01:54:58,400 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/menus.xml 
+2026-12-09 01:54:58,441 1 INFO asistencia odoo.addons.base.models.ir_module: module asistencia_erp: no translation for language es_419 
+2026-12-09 01:54:58,456 1 INFO asistencia odoo.modules.loading: Module asistencia_erp loaded in 0.86s, 575 queries (+575 other) 
+2026-12-09 01:54:58,456 1 INFO asistencia odoo.modules.loading: 32 modules loaded in 1.27s, 575 queries (+575 extra) 
+2026-12-09 01:54:58,810 1 INFO asistencia odoo.modules.loading: Modules loaded. 
+2026-12-09 01:54:58,813 1 INFO asistencia odoo.modules.registry: Registry loaded in 4.457s 
+2026-12-09 01:54:58,813 1 INFO asistencia odoo.service.server: Initiating shutdown 
+2026-12-09 01:54:58,813 1 INFO asistencia odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-09 01:54:58,814 1 INFO asistencia odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 1 connections  
