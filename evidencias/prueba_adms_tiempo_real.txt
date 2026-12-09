@@ -1,0 +1,21 @@
+# Prueba P11 - ADMS con el reloj ZKTeco F19/ID real (evidencia anonimizada)
+# Fecha: 2026-12-08 (hora de Honduras, UTC-6). Serie del reloj: CQSD2313XXXXX
+
+Secuencia recibida del reloj (log de Odoo):
+  20:31:49  GET  /iclock/cdata?options=all&pushver=2.4.1&DeviceType=att   -> configuracion enviada
+  20:31:50  POST /iclock/cdata?table=options                               -> OK
+  20:31:50  POST /iclock/devicecmd                                         -> OK
+  20:31:51  POST /iclock/cdata?table=OPERLOG                               -> OK
+  20:31:51  POST /iclock/cdata?table=ATTLOG  (historial)                   -> 87 marcas leidas, 0 nuevas
+  20:31:51+ GET  /iclock/getrequest  (latido cada 2-4 s)                   -> OK
+
+Marca en vivo:
+  Usuario del reloj : ID 1 (empleado asignado automaticamente)
+  Huella en reloj   : 20:34:59
+  Guardada en Odoo  : 20:35:00.593
+  Latencia          : 1.6 s (reloj sin milisegundos: real entre 0.6 y 1.6 s)
+  Procesamiento     : 0.010 s
+
+Resultado: APROBADA.
+Observacion: el historial de 87 marcas llego por ADMS y no se duplico porque ya
+estaba registrado por la lectura TCP (deduplicacion entre canales).

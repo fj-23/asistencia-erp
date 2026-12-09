@@ -223,6 +223,8 @@ y queda en el log. Se guarda la IP de origen y la hora del último contacto.
 | A4 | Envío en formato formulario (otros firmwares) | ✅ `OK: 1` (se corrigió un fallo aquí) |
 | A5 | Alta de usuario en el reloj → empleado en Odoo | ✅ (se corrigió: faltaba asignar empresa) |
 | A6 | Latido `getrequest` | ✅ `OK` |
+| A7 | **Reloj real: huella en vivo** | ✅ **En Odoo en 1.6 s** |
+| A8 | Reloj real: historial de 87 marcas por ADMS | ✅ 0 duplicados entre canales |
 
 Las marcas y el empleado de prueba se **borraron por SQL** después (eran ficticios; la
 restricción de auditoría impide borrarlos desde Odoo, como debe ser).
@@ -270,6 +272,20 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
   A las 20:27 volvió en la misma IP y la sincronización TCP funcionó de nuevo.
 - **ADMS real (P11): pendiente.** El reloj no ha contactado a Odoo porque **la regla del
   firewall de Windows para el puerto 8069 no existe**. Ver "Cómo activar ADMS", paso 1.
+
+### 2026-12-08 · 20:35 — ✅ ADMS en tiempo real con el F19 real (P11)
+
+- Josué creó la regla de firewall `AsistenciaERP ADMS 8069` (TCP, perfil Privado).
+- 20:31:49 el reloj se presentó solo: protocolo **PUSH 2.4.1**, validado por número de serie.
+- Envió su historial: **87 marcas leídas, 0 nuevas** → la deduplicación funciona también
+  *entre canales* (las mismas marcas ya habían entrado por TCP).
+- Latido `getrequest` cada 2–4 s.
+- **Marca en vivo: huella 20:34:59 → guardada en Odoo 20:35:00.593 = 1.6 s.**
+  Procesamiento en Odoo: 0.010 s. Empleado asignado automáticamente.
+- Evidencia: `evidencias/prueba_adms_tiempo_real.txt`.
+- Nota: "IP de origen ADMS" muestra 172.19.0.1 (pasarela interna de Docker), no la IP
+  del reloj; en un servidor sin Docker se ve la IP real.
+- Presentación actualizada: **11 de 11 pruebas aprobadas**, latencia medida 1,6 s.
 
 ---
 
@@ -326,7 +342,7 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 - [x] Levantar Odoo en Docker e instalar el módulo
 - [x] Cargar datos de demo y verificar cálculos
 - [x] Conectar el F19 y correr `scripts/prueba_f19.py` (lectura TCP OK)
-- [ ] Activar ADMS: abrir puerto 8069 + configurar reloj
+- [x] Activar ADMS: abrir puerto 8069 + configurar reloj (1.6 s de latencia)
 - [ ] Capturas de pantalla para el informe
 - [ ] Informe técnico (borrador en `informe/`)
 - [ ] Video demo (3–5 min)
