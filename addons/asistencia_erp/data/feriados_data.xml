@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Feriados nacionales de Honduras (fechas fijas y Semana Santa 2026-2027).
+     La Semana Morazánica cambia cada año por decreto: el Administrador la registra. -->
+<odoo noupdate="1">
+    <record id="fer_2026_0101" model="asistencia.feriado"><field name="name">Año Nuevo</field><field name="fecha">2026-01-01</field></record>
+    <record id="fer_2026_0402" model="asistencia.feriado"><field name="name">Jueves Santo</field><field name="fecha">2026-04-02</field></record>
+    <record id="fer_2026_0403" model="asistencia.feriado"><field name="name">Viernes Santo</field><field name="fecha">2026-04-03</field></record>
+    <record id="fer_2026_0404" model="asistencia.feriado"><field name="name">Sábado de Gloria</field><field name="fecha">2026-04-04</field></record>
+    <record id="fer_2026_0414" model="asistencia.feriado"><field name="name">Día de las Américas</field><field name="fecha">2026-04-14</field></record>
+    <record id="fer_2026_0501" model="asistencia.feriado"><field name="name">Día del Trabajo</field><field name="fecha">2026-05-01</field></record>
+    <record id="fer_2026_0915" model="asistencia.feriado"><field name="name">Día de la Independencia</field><field name="fecha">2026-09-15</field></record>
+    <record id="fer_2026_1225" model="asistencia.feriado"><field name="name">Navidad</field><field name="fecha">2026-12-25</field></record>
+    <record id="fer_2027_0101" model="asistencia.feriado"><field name="name">Año Nuevo</field><field name="fecha">2027-01-01</field></record>
+    <record id="fer_2027_0325" model="asistencia.feriado"><field name="name">Jueves Santo</field><field name="fecha">2027-03-25</field></record>
+    <record id="fer_2027_0326" model="asistencia.feriado"><field name="name">Viernes Santo</field><field name="fecha">2027-03-26</field></record>
+    <record id="fer_2027_0327" model="asistencia.feriado"><field name="name">Sábado de Gloria</field><field name="fecha">2027-03-27</field></record>
+    <record id="fer_2027_0414" model="asistencia.feriado"><field name="name">Día de las Américas</field><field name="fecha">2027-04-14</field></record>
+    <record id="fer_2027_0501" model="asistencia.feriado"><field name="name">Día del Trabajo</field><field name="fecha">2027-05-01</field></record>
+    <record id="fer_2027_0915" model="asistencia.feriado"><field name="name">Día de la Independencia</field><field name="fecha">2027-09-15</field></record>
+    <record id="fer_2027_1225" model="asistencia.feriado"><field name="name">Navidad</field><field name="fecha">2027-12-25</field></record>
+</odoo>

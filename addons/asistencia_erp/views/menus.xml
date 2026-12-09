@@ -26,4 +26,14 @@
               action="action_asistencia_dispositivo" sequence="10"/>
     <menuitem id="menu_politicas" name="Políticas de jornada" parent="menu_config"
               action="action_asistencia_politica" sequence="20"/>
+    <menuitem id="menu_feriados" name="Feriados" parent="menu_config"
+              action="action_asistencia_feriado" sequence="30"/>
+
+    <!-- RR. HH. consulta (solo lectura) las reglas vigentes para dar instrucciones -->
+    <menuitem id="menu_reglas_consulta" name="Reglas vigentes" parent="menu_reportes" sequence="40"
+              groups="group_asistencia_rrhh"/>
+    <menuitem id="menu_politicas_consulta" name="Políticas de jornada" parent="menu_reglas_consulta"
+              action="action_asistencia_politica" sequence="10"/>
+    <menuitem id="menu_feriados_consulta" name="Feriados" parent="menu_reglas_consulta"
+              action="action_asistencia_feriado" sequence="20"/>
 </odoo>

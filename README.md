@@ -25,7 +25,8 @@ aplica las reglas de negocio de forma consistente.
 | **Pre-nómina** | Por período: *Calcular → Aprobar*. Resumen por empleado, detalle diario y montos. Un período aprobado queda bloqueado. |
 | **Integración nativa** | Cada día completo se refleja en el módulo estándar *Asistencias* (`hr.attendance`). |
 | **Reportes** | Gráficos y tablas dinámicas de costo, incidencias y sincronizaciones. |
-| **Roles** | *Analista de RR. HH.* (consulta y calcula) y *Administrador* (configura y aprueba). |
+| **Roles** | *Asistente de RR. HH.* (consulta y calcula), *RR. HH.* (aprueba y reabre) y *Administrador* (único que configura, siempre con la referencia de una instrucción de RR. HH.). |
+| **Reglas de pago** | Tres niveles de hora extra por franja horaria (1,25 / 1,50 / 1,75), día de descanso x2, feriados (calendario de Honduras precargado) x2. Todo configurable. |
 
 ## Arquitectura
 
@@ -55,7 +56,9 @@ Abrir **http://localhost:8069**
 | Usuario | Contraseña | Rol |
 |---|---|---|
 | `admin` | `admin` | Administrador |
-| `rrhh.demo` | `Demo2026!` | Analista de RR. HH. (usuario de prueba para revisión) |
+| `jefa.rrhh` | `Demo2026!` | RR. HH. (jefatura) |
+| `asistente.rrhh` | `Demo2026!` | Asistente de RR. HH. |
+| `rrhh.demo` | `Demo2026!` | Asistente de RR. HH. (usuario de prueba para revisión) |
 
 > Credenciales solo para el prototipo local. En producción se cambian y se habilita HTTPS.
 

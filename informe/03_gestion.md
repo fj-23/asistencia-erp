@@ -2,9 +2,9 @@
 
 ## 6.1 Cronograma
 
-La implementación se propone en cuatro fases, con un piloto en paralelo antes de pagar con el sistema nuevo (Tabla 10).
+La implementación se propone en cuatro fases, con un piloto en paralelo antes de pagar con el sistema nuevo (Tabla 11).
 
-Table: Tabla 10. Cronograma de implementación (diagrama de Gantt por semanas, diciembre 2026 – marzo 2027)
+Table: Tabla 11. Cronograma de implementación (diagrama de Gantt por semanas, diciembre 2026 – marzo 2027)
 
 | Actividad | Responsable | Dic S1–S2 | Ene S1–S2 | Ene S3–S4 | Feb S1–S2 | Feb S3–S4 | Mar S1–S2 |
 |---|---|---|---|---|---|---|---|
@@ -21,7 +21,7 @@ Table: Tabla 10. Cronograma de implementación (diagrama de Gantt por semanas, d
 
 ## 6.2 Plan de capacitación
 
-Table: Tabla 11. Plan de capacitación
+Table: Tabla 12. Plan de capacitación
 
 | Público | Contenido | Duración | Material |
 |---|---|---|---|
@@ -58,7 +58,7 @@ Los costos se estimaron con los siguientes supuestos, que deben confirmarse con 
 - Costo por hora del analista de planillas, con cargas sociales: L 150.
 - Errores de pago evitados: L 400 por quincena en promedio (pagos en exceso de horas extra o tardanzas no descontadas).
 
-Table: Tabla 12. Costo total de propiedad (TCO) a tres años, en lempiras
+Table: Tabla 13. Costo total de propiedad (TCO) a tres años, en lempiras
 
 | Concepto | Año 1 | Año 2 | Año 3 | Total |
 |---|---|---|---|---|
@@ -70,7 +70,7 @@ Table: Tabla 12. Costo total de propiedad (TCO) a tres años, en lempiras
 | Soporte y mantenimiento (16 h/año × L 250) | 4 000 | 4 000 | 4 000 | 12 000 |
 | **Total** | **32 400** | **10 400** | **9 400** | **52 200** |
 
-Table: Tabla 13. Beneficio estimado y retorno
+Table: Tabla 14. Beneficio estimado y retorno
 
 | Concepto | Año 1 | Año 2 | Año 3 | Total |
 |---|---|---|---|---|
@@ -88,7 +88,7 @@ Con estos supuestos, la inversión se recupera a inicios del segundo año y el r
 
 Probabilidad (P) e impacto (I) en escala de 1 a 5; nivel = P × I. Un nivel de 12 o más se considera prioritario.
 
-Table: Tabla 14. Matriz de riesgos
+Table: Tabla 15. Matriz de riesgos
 
 | N.º | Riesgo | P | I | Nivel | Respuesta | Responsable |
 |---|---|---|---|---|---|---|
@@ -102,7 +102,8 @@ Table: Tabla 14. Matriz de riesgos
 
 ## 8.2 Controles de seguridad
 
-- **Control de acceso.** Dos roles: *Analista de RR. HH.* (consulta marcas, importa archivos, calcula) y *Administrador* (además configura relojes y políticas y aprueba). Los permisos se definen por modelo de datos. El salario por hora solo es visible para estos roles.
+- **Control de acceso.** Tres roles acumulativos: *Asistente de RR. HH.* (consulta marcas, importa archivos, calcula), *RR. HH. (jefatura)* (además aprueba y reabre períodos y consulta las reglas vigentes) y *Administrador* (además configura relojes, políticas y feriados). Los permisos se definen por modelo de datos y las acciones de aprobar y reabrir se validan también en el servidor. El salario por hora solo es visible para estos roles. La prueba P12 comprobó los once casos.
+- **Gestión de cambios de parámetros.** Una regla de pago solo cambia cuando RR. HH. lo instruye y el Administrador lo aplica registrando la referencia de la instrucción y quién la autorizó; el sistema rechaza el cambio sin esos datos y guarda el valor anterior y el nuevo en el historial.
 - **Integridad.** Las marcas no se pueden modificar ni borrar desde la aplicación; un período aprobado no se puede recalcular ni eliminar.
 - **Autenticación de dispositivos.** El receptor ADMS solo acepta datos de relojes registrados por número de serie y con la opción ADMS activa; los demás reciben un rechazo y quedan en el registro del servidor.
 - **Registro y auditoría.** Historial de sincronizaciones (canal, resultado, marcas, duración, usuario, IP de origen) y seguimiento de cambios de estado de cada período.
@@ -124,7 +125,7 @@ Table: Tabla 14. Matriz de riesgos
 
 # 9. Indicadores (KPI)
 
-Table: Tabla 15. Indicadores de desempeño
+Table: Tabla 16. Indicadores de desempeño
 
 | Indicador | Fórmula | Línea base | Meta | Frecuencia | Responsable |
 |---|---|---|---|---|---|
@@ -135,7 +136,7 @@ Table: Tabla 15. Indicadores de desempeño
 | Latencia de captura | Promedio de (hora de registro en Odoo − hora de la marca) | No aplica (manual) | ≤ 60 s | Mensual | Técnico TI |
 | Puntualidad | Días puntuales ÷ días laborados × 100 | Se mide en el piloto | +5 puntos en 6 meses | Mensual | Supervisores |
 
-Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo de origen de cada marca y fecha de registro); el 6, con el reporte de incidencias. En el prototipo, la latencia medida fue de 1,6 s y el 100 % de las marcas del reloj real se capturó sin intervención manual. La línea base de los indicadores 1 y 2 se medirá con datos reales durante la fase de preparación (Tabla 10).
+Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo de origen de cada marca y fecha de registro); el 6, con el reporte de incidencias. En el prototipo, la latencia medida fue de 1,6 s y el 100 % de las marcas del reloj real se capturó sin intervención manual. La línea base de los indicadores 1 y 2 se medirá con datos reales durante la fase de preparación (Tabla 11).
 
 **Gobierno de los indicadores.** El jefe de TI consolida los indicadores cada mes y los presenta a la Gerencia Administrativa junto con la jefa de RR. HH. (Tabla 7), lo que da seguimiento al objetivo MEA01 de COBIT 2019 (supervisión del desempeño).
 
@@ -144,7 +145,7 @@ Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo 
 ## 10.1 Conclusiones
 
 1. **El problema era de integración, no de falta de sistemas.** La organización ya tenía un reloj biométrico confiable; el riesgo estaba en el traslado manual de sus datos. AsistenciaERP elimina ese traslado.
-2. **Los objetivos 1, 2 y 3 se cumplieron en el prototipo.** Las marcas llegan solas a Odoo (1,6 s con el reloj real), el cálculo coincidió al 100 % con una verificación independiente y la integridad de los datos se comprobó con pruebas de acceso. Se aprobaron 11 de 11 pruebas.
+2. **Los objetivos 1, 2 y 3 se cumplieron en el prototipo.** Las marcas llegan solas a Odoo (1,6 s con el reloj real), el cálculo coincidió al 100 % con una verificación independiente y la integridad de los datos se comprobó con pruebas de acceso. Se aprobaron 13 de 13 pruebas.
 3. **La propuesta original se cumplió, con una decisión justificada.** La sincronización en tiempo real se logró con el protocolo ADMS del propio reloj. El único cambio fue usar Odoo local para el prototipo, por las limitaciones técnicas explicadas en la sección 4.2; la arquitectura de producción sí es en la nube.
 4. **La solución es viable y de bajo costo.** No requiere licencias ni hardware nuevo; con supuestos conservadores, la inversión se recupera en el segundo año.
 5. **La continuidad está pensada desde el diseño.** Tres vías de captura con deduplicación, la memoria del reloj y los respaldos permiten que ninguna marca se pierda ante fallas de red o del servidor. Se comprobó durante el desarrollo, con un corte real de red.
@@ -185,17 +186,25 @@ PostgreSQL Global Development Group. (2024). *PostgreSQL 16 documentation*. Recu
 
 ## Anexo A. Manual de usuario breve
 
-**Ingreso.** Abrir el navegador en la dirección del servidor (en el prototipo, http://localhost:8069) e ingresar con usuario y contraseña. Usuario de prueba para la revisión: `rrhh.demo` / `Demo2026!`.
+**Ingreso.** Abrir el navegador en la dirección del servidor (en el prototipo, http://localhost:8069) e ingresar con usuario y contraseña. Usuarios de prueba: `jefa.rrhh`, `asistente.rrhh` y `rrhh.demo`, todos con contraseña `Demo2026!` (Tabla 8).
 
-**Calcular una quincena (Analista de RR. HH.).**
+**Calcular una quincena (Asistente de RR. HH.).**
 
 1. Menú *AsistenciaERP → Operación → Pre-nómina → Nuevo*.
 2. Escribir el nombre del período (por ejemplo, «1.ª quincena de enero 2027») y las fechas *Desde* y *Hasta*.
 3. Presionar **Calcular**. Revisar la pestaña *Resumen por empleado* y, ante cualquier duda, la pestaña *Detalle diario*.
 4. Revisar en especial las filas en rojo (ausencias) y en amarillo (tardanzas y marcas incompletas).
-5. Avisar al administrador que el período está listo para aprobar.
+5. Avisar a la jefatura de RR. HH. que el período está listo para aprobar.
 
-**Aprobar (Administrador).** Abrir el período calculado y presionar **Aprobar planilla**. Después de aprobado no se puede recalcular; si hay que corregir, el administrador lo reabre con **Reabrir** y queda registrado en el historial.
+**Aprobar (RR. HH.).** Abrir el período calculado y presionar **Aprobar planilla**. Después de aprobado no se puede recalcular; si hay que corregir, RR. HH. lo reabre con **Reabrir** y queda registrado en el historial.
+
+**Cambiar una regla de pago (RR. HH. instruye, Administrador aplica).**
+
+1. RR. HH. revisa las reglas vigentes en *Reportes → Reglas vigentes* y envía la instrucción por escrito (memorando, correo o ticket) con un número de referencia.
+2. El Administrador abre *Configuración → Políticas de jornada*, cambia el valor (por ejemplo, el factor del nivel 2), escribe la referencia en *Instrucción de RR. HH.*, elige quién autorizó y guarda.
+3. El historial de la política muestra el cambio. Los períodos ya aprobados no se modifican; el cambio aplica en el siguiente cálculo.
+
+**Registrar un feriado (Administrador).** *Configuración → Feriados → Nuevo*: fecha y nombre. La Semana Morazánica se registra cada año según el decreto vigente.
 
 **Atender un reclamo.** Abrir el período, pestaña *Detalle diario*, filtrar por el empleado y mostrarle la hora exacta de entrada y salida de cada día. Para ver la marca original: *Operación → Marcas del reloj*.
 
@@ -216,12 +225,13 @@ Las evidencias completas están en la carpeta `evidencias/` del repositorio http
 - `prueba_verificacion_calculo.txt`: salida del recálculo independiente (prueba P3).
 - `prueba_f19_conexion_anonimizada.txt`: conexión TCP con el reloj real (pruebas P6 y P7).
 - `prueba_adms_tiempo_real.txt`: secuencia ADMS y marca en vivo (prueba P11).
+- `prueba_roles_reglas.txt`: permisos de los tres roles y cálculo con feriado (pruebas P12 y P13).
 - `capturas/`: quince capturas del prototipo, generadas automáticamente con `scripts/capturas.py`.
 - `BITACORA.md`: registro cronológico de decisiones, incidentes y pruebas del proyecto.
 
 ## Anexo C. Estructura del código fuente
 
-Table: Tabla 16. Archivos principales del módulo
+Table: Tabla 17. Archivos principales del módulo
 
 | Archivo | Contenido |
 |---|---|

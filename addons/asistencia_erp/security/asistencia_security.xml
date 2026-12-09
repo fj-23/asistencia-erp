@@ -5,18 +5,26 @@
         <field name="sequence">20</field>
     </record>
 
-    <!-- Rol 1: Analista de RRHH. Consulta marcas, calcula pre-nómina. -->
+    <!-- Rol 1: Asistente de RR. HH. Consulta marcas, importa archivos y calcula la pre-nómina. -->
     <record id="group_asistencia_usuario" model="res.groups">
-        <field name="name">Analista de RRHH</field>
+        <field name="name">Asistente de RR. HH.</field>
         <field name="category_id" ref="module_category_asistencia"/>
-        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_officer')), (4, ref('hr.group_hr_user'))]"/>
     </record>
 
-    <!-- Rol 2: Administrador. Configura relojes, políticas y aprueba la planilla. -->
+    <!-- Rol 2: RR. HH. (jefatura). Todo lo anterior + aprueba y reabre la pre-nómina.
+         Consulta las políticas, pero los cambios los hace el Administrador por instrucción suya. -->
+    <record id="group_asistencia_rrhh" model="res.groups">
+        <field name="name">RR. HH. (jefatura)</field>
+        <field name="category_id" ref="module_category_asistencia"/>
+        <field name="implied_ids" eval="[(4, ref('group_asistencia_usuario'))]"/>
+    </record>
+
+    <!-- Rol 3: Administrador. Único que configura relojes, políticas y feriados. -->
     <record id="group_asistencia_admin" model="res.groups">
         <field name="name">Administrador</field>
         <field name="category_id" ref="module_category_asistencia"/>
-        <field name="implied_ids" eval="[(4, ref('group_asistencia_usuario'))]"/>
+        <field name="implied_ids" eval="[(4, ref('group_asistencia_rrhh'))]"/>
         <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
     </record>
 </odoo>

@@ -2,15 +2,16 @@
     "name": "AsistenciaERP - Tiempo y Pre-nómina",
     "summary": "Integra relojes biométricos ZKTeco con Odoo y calcula horas, "
                "tardanzas, horas extra, ausencias y pre-nómina",
-    "version": "17.0.1.0.0",
+    "version": "17.0.1.1.0",
     "category": "Human Resources/Attendances",
     "author": "Francisco Josué Torres García",
     "license": "LGPL-3",
-    "depends": ["hr", "hr_attendance"],
+    "depends": ["mail", "hr", "hr_attendance"],
     "data": [
         "security/asistencia_security.xml",
         "security/ir.model.access.csv",
         "data/asistencia_data.xml",
+        "data/feriados_data.xml",
         "views/dispositivo_views.xml",
         "views/marca_views.xml",
         "views/politica_views.xml",

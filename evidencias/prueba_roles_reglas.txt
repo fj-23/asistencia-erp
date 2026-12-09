@@ -1,0 +1,25 @@
+Roles
+-----
+R1  OK   Asistente calcula la pre-nómina                                -> Permitido
+R2  OK   Asistente intenta aprobar la pre-nómina                        -> Bloqueado: Solo la jefatura de RR. HH. puede aprobar o reabrir una pre-nómina.
+R3  OK   Asistente intenta cambiar el factor de hora extra              -> Bloqueado: Póngase en contacto con su administrador para solicitar acceso si es necesario.
+R4  OK   RR. HH. consulta la política vigente                           -> Permitido
+R5  OK   RR. HH. intenta cambiar la política directamente               -> Bloqueado: Póngase en contacto con su administrador para solicitar acceso si es necesario.
+R6  OK   RR. HH. intenta crear un feriado                               -> Bloqueado: Póngase en contacto con su administrador para solicitar acceso si es necesario.
+R7  OK   Admin cambia la política SIN instrucción de RR. HH.            -> Bloqueado: Para cambiar parámetros de la política indique una nueva referencia en «Instrucción de RR.
+R8  OK   Admin cambia la política CON instrucción de RR. HH.            -> Permitido
+R9  OK   RR. HH. aprueba la pre-nómina                                  -> Permitido
+R10 OK   Asistente intenta reabrir la pre-nómina aprobada               -> Bloqueado: Solo la jefatura de RR. HH. puede aprobar o reabrir una pre-nómina.
+R11 OK   RR. HH. reabre la pre-nómina                                   -> Permitido
+
+Feriados (período temporal, se elimina al final)
+------------------------------------------------
+     Ana Martínez           feriado_trabajado  trabajadas  7.32  en feriado  7.32  normales pagadas  8.0
+     Carlos Mejía           feriado_trabajado  trabajadas  7.38  en feriado  7.38  normales pagadas  8.0
+     Daniel Ortiz           feriado_trabajado  trabajadas  8.38  en feriado  8.38  normales pagadas  8.0
+     Jorge Rivera           feriado            trabajadas   0.0  en feriado   0.0  normales pagadas  8.0
+     Lucía Paz              feriado_trabajado  trabajadas   9.9  en feriado   9.9  normales pagadas  8.0
+     María Fernanda López   feriado_trabajado  trabajadas  8.12  en feriado  8.12  normales pagadas  8.0
+F1  OK   Feriado: nadie queda ausente y lo trabajado va con factor feriado
+
+RESULTADO: 12 de 12 pruebas correctas

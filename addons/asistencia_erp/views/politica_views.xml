@@ -11,6 +11,11 @@
                 <field name="tolerancia_min"/>
                 <field name="horas_jornada"/>
                 <field name="factor_extra"/>
+                <field name="factor_extra_nivel2"/>
+                <field name="factor_extra_nivel3"/>
+                <field name="factor_descanso"/>
+                <field name="factor_feriado"/>
+                <field name="instruccion_rrhh" optional="show"/>
             </tree>
         </field>
     </record>
@@ -21,6 +26,11 @@
         <field name="arch" type="xml">
             <form>
                 <sheet>
+                    <div class="alert alert-info" role="alert">
+                        Solo el <b>Administrador</b> modifica estos parámetros, y cada cambio exige
+                        la referencia de la <b>instrucción de RR. HH.</b> que lo autoriza.
+                        El historial de cambios queda abajo.
+                    </div>
                     <div class="oe_title"><h1><field name="name"/></h1></div>
                     <group>
                         <group string="Horario">
@@ -28,14 +38,29 @@
                             <field name="hora_salida" widget="float_time"/>
                             <field name="tolerancia_min"/>
                             <field name="almuerzo_horas" widget="float_time"/>
+                            <field name="horas_jornada"/>
                             <field name="tz"/>
                         </group>
-                        <group string="Cálculo">
-                            <field name="horas_jornada"/>
+                        <group string="Niveles de hora extra (por franja horaria)">
                             <field name="factor_extra"/>
+                            <field name="hora_nivel2" widget="float_time"/>
+                            <field name="factor_extra_nivel2"/>
+                            <field name="hora_nivel3" widget="float_time"/>
+                            <field name="factor_extra_nivel3"/>
                         </group>
                     </group>
-                    <group string="Días laborales">
+                    <group>
+                        <group string="Fines de semana y feriados">
+                            <field name="factor_descanso"/>
+                            <field name="factor_feriado"/>
+                            <field name="feriado_pagado"/>
+                        </group>
+                        <group string="Autorización del cambio">
+                            <field name="instruccion_rrhh" placeholder="Ej. Memo RRHH-2026-014"/>
+                            <field name="autorizado_por_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    <group string="Días laborales (los demás se pagan como día de descanso)">
                         <group>
                             <field name="dia_lun"/><field name="dia_mar"/>
                             <field name="dia_mie"/><field name="dia_jue"/>
@@ -45,6 +70,9 @@
                         </group>
                     </group>
                 </sheet>
+                <div class="oe_chatter">
+                    <field name="message_ids"/>
+                </div>
             </form>
         </field>
     </record>
@@ -53,5 +81,26 @@
         <field name="name">Políticas de jornada</field>
         <field name="res_model">asistencia.politica</field>
         <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_feriado_tree" model="ir.ui.view">
+        <field name="name">asistencia.feriado.tree</field>
+        <field name="model">asistencia.feriado</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="fecha"/>
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_asistencia_feriado" model="ir.actions.act_window">
+        <field name="name">Feriados</field>
+        <field name="res_model">asistencia.feriado</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p>Registre los feriados nacionales y de la empresa. Un feriado trabajado se paga
+               con el factor de feriado de la política; uno no trabajado no cuenta como ausencia.</p>
+        </field>
     </record>
 </odoo>

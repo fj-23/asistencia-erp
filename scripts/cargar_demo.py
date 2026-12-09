@@ -49,17 +49,31 @@ print("Importación:", res["params"]["message"])
 
 periodo = buscar_o_crear("asistencia.prenomina", [("name", "=", "1ª quincena diciembre 2026")], {
     "name": "1ª quincena diciembre 2026", "fecha_inicio": "2026-12-01", "fecha_fin": "2026-12-15"})
+# El escenario simulado incluye solo a los 6 empleados ficticios (IDs 101-106), no a los
+# usuarios reales que el reloj F19 haya enviado.
+demo_emps = call("hr.employee", "search", [("zk_user_id", "in", [str(i) for i in range(101, 107)])])
+call("asistencia.prenomina", "write", [periodo], {"employee_ids": [(6, 0, demo_emps)]})
 call("asistencia.prenomina", "action_calcular", [periodo])
 p = call("asistencia.prenomina", "read", [periodo],
          ["total_pagar", "total_tardanzas", "total_ausencias", "total_horas_extra"])[0]
 print("Pre-nómina:", p)
 
-# Usuario de prueba para la revisión del docente (rol Analista de RRHH)
-grupo = call("ir.model.data", "check_object_reference", "asistencia_erp",
-             "group_asistencia_usuario")[1]
+# Usuarios de demostración, uno por rol (contraseña Demo2026!):
+#   jefa.rrhh      -> RR. HH. (jefatura): calcula, aprueba y reabre; consulta reglas
+#   asistente.rrhh -> Asistente de RR. HH.: importa marcas y calcula
+#   rrhh.demo      -> Asistente de RR. HH. (usuario de prueba para el docente)
+#   admin          -> Administrador: único que configura relojes, políticas y feriados
 grupo_emp = call("ir.model.data", "check_object_reference", "base", "group_user")[1]
-if not call("res.users", "search", [("login", "=", "rrhh.demo")]):
-    call("res.users", "create", {"name": "Analista RRHH (demo)", "login": "rrhh.demo",
-                                 "password": "Demo2026!",
-                                 "groups_id": [(6, 0, [grupo, grupo_emp])]})
-print("Usuario de prueba: rrhh.demo / Demo2026!")
+USUARIOS = [("jefa.rrhh", "Jefa de RR. HH. (demo)", "group_asistencia_rrhh"),
+            ("asistente.rrhh", "Asistente de RR. HH. (demo)", "group_asistencia_usuario"),
+            ("rrhh.demo", "Usuario de prueba RR. HH. (demo)", "group_asistencia_usuario")]
+for login, nombre, xmlid in USUARIOS:
+    grupo = call("ir.model.data", "check_object_reference", "asistencia_erp", xmlid)[1]
+    vals = {"name": nombre, "groups_id": [(6, 0, [grupo, grupo_emp])], "tz": "America/Tegucigalpa",
+            "email": f"{login}@demo.invalid"}
+    ids = call("res.users", "search", [("login", "=", login)])
+    if ids:
+        call("res.users", "write", ids, vals)
+    else:
+        call("res.users", "create", dict(vals, login=login, password="Demo2026!", lang="es_419"))
+    print(f"Usuario {login} / Demo2026!  ({nombre})")

@@ -47,7 +47,7 @@ Tegucigalpa, Honduras, 9 de diciembre de 2026
 
 **Solución.** Se desarrolló **AsistenciaERP**, un módulo propio para Odoo 17 Community (ERP de código abierto) que recibe las marcas del reloj de forma automática y aplica las reglas de la jornada laboral para producir la pre-nómina de cada período. El reloj envía cada marca a Odoo en el momento en que ocurre mediante el protocolo ADMS de ZKTeco; como respaldo, Odoo consulta el reloj cada 5 minutos por la red y, si no hay red, se puede importar el archivo que el reloj descarga por USB. Las marcas no se pueden editar ni borrar, el cálculo lo hace un analista y la aprobación un administrador, y un período aprobado queda bloqueado.
 
-**Resultados del prototipo.** El prototipo funciona de punta a punta con el reloj real de la organización: una huella quedó registrada en Odoo **1,6 segundos** después de marcarse; el historial de 87 marcas del reloj se sincronizó en 0,3 segundos sin duplicados, y el cálculo de una quincena de prueba (6 empleados, 124 marcas) tomó 0,55 segundos y coincidió en el 100 % de los casos con un recálculo independiente. Se aprobaron 11 de 11 pruebas documentadas.
+**Resultados del prototipo.** El prototipo funciona de punta a punta con el reloj real de la organización: una huella quedó registrada en Odoo **1,6 segundos** después de marcarse; el historial de 87 marcas del reloj se sincronizó en 0,3 segundos sin duplicados, y el cálculo de una quincena de prueba (6 empleados, 124 marcas) tomó 0,06 segundos y coincidió en el 100 % de los casos con un recálculo independiente. Se aprobaron 13 de 13 pruebas documentadas, incluidas las de roles y feriados.
 
 **Inversión y beneficio.** Odoo Community y las librerías usadas son software libre y el reloj ya existe, por lo que no hay costo de licencias. El costo total de propiedad estimado a tres años es de **L 52 200**, principalmente implementación y hospedaje en la nube. El beneficio estimado (horas de trabajo manual liberadas y errores de pago evitados) es de **L 31 200 por año**, con lo que la inversión se recupera en el segundo año.
 
@@ -71,7 +71,7 @@ Automatizar el flujo de información entre el reloj biométrico ZKTeco F19 y el 
 
 1. **Capturar** el 100 % de las marcas del reloj en Odoo sin intervención manual, con una demora menor a 60 segundos por marca, verificable en el prototipo al 9 de diciembre de 2026. *(Logrado: 1,6 s.)*
 2. **Calcular** automáticamente las horas trabajadas, las horas extra, las llegadas tardías y las ausencias de un período de pago, con resultados idénticos a un recálculo independiente en al menos el 95 % de los empleados del escenario de prueba, al 9 de diciembre de 2026. *(Logrado: 100 %.)*
-3. **Asegurar** la integridad de los datos de asistencia mediante marcas no editables, dos roles con permisos diferenciados y aprobación del período, comprobado con pruebas de acceso documentadas antes de la entrega final. *(Logrado.)*
+3. **Asegurar** la integridad de los datos de asistencia mediante marcas no editables, tres roles con permisos diferenciados y aprobación del período, comprobado con pruebas de acceso documentadas antes de la entrega final. *(Logrado.)*
 4. **Reducir** el tiempo de preparación de la planilla de 6 horas a 1 hora o menos por quincena durante el piloto de enero de 2027, medido por el analista de planillas.
 5. **Disponer** de al menos cuatro indicadores de desempeño con fórmula, línea base y meta, calculables desde la información que registra el sistema, antes del inicio del piloto.
 
@@ -81,7 +81,7 @@ Automatizar el flujo de información entre el reloj biométrico ZKTeco F19 y el 
 
 - Módulo de Odoo `asistencia_erp`: registro de relojes, marcas, políticas de jornada, pre-nómina por período, roles y reportes.
 - Integración con relojes ZKTeco por tres vías: ADMS (envío en tiempo real), lectura por red TCP (puerto 4370) e importación de archivo USB.
-- Reglas de jornada configurables: horario, tolerancia, almuerzo, horas de jornada, recargo de horas extra y días laborales.
+- Reglas de jornada configurables: horario, tolerancia, almuerzo, horas de jornada, tres niveles de hora extra por franja horaria, recargo por día de descanso y por feriado, días laborales y calendario de feriados.
 - Reportes de costo por empleado, incidencias diarias e historial de sincronizaciones.
 - Entorno reproducible con Docker, código versionado en GitHub y documentación (bitácora, README y este informe).
 
@@ -175,14 +175,14 @@ COBIT 2019 (ISACA, 2018) organiza el gobierno y la gestión de TI en objetivos. 
 
 El marco integrado de control interno de COSO (2013) define cinco componentes. Dos se aplicaron directamente:
 
-- **Actividades de control.** Segregación de funciones: el *Analista de RR. HH.* calcula la pre-nómina y el *Administrador* la aprueba; el analista no puede configurar relojes ni políticas. Además, las reglas de cálculo son las mismas para todos los empleados y están parametrizadas, no escondidas en fórmulas de una hoja de cálculo.
+- **Actividades de control.** Segregación de funciones en tres roles: el *Asistente de RR. HH.* calcula la pre-nómina, *RR. HH. (jefatura)* la aprueba y el *Administrador* es el único que cambia los parámetros, y solo con la referencia de una instrucción de RR. HH. Así nadie puede definir una regla y aplicarla a su conveniencia. Además, las reglas de cálculo son las mismas para todos los empleados y están parametrizadas, no escondidas en fórmulas de una hoja de cálculo.
 - **Información y comunicación.** Los reportes de incidencias y de costo, el detalle diario por empleado y el historial de cambios de cada período permiten que la información llegue a quien la necesita y que cualquier total pueda explicarse.
 
 ## 3.3 ISO/IEC 27001
 
 De la norma ISO/IEC 27001:2022 (ISO, 2022) se tomaron controles de su Anexo A:
 
-- **Control de acceso (A.5.15) y derechos de acceso (A.5.18):** dos grupos de seguridad con permisos mínimos sobre cada modelo de datos.
+- **Control de acceso (A.5.15) y derechos de acceso (A.5.18):** tres grupos de seguridad con permisos mínimos sobre cada modelo de datos.
 - **Registro de eventos (A.8.15):** cada sincronización queda registrada con fecha, canal, resultado, número de marcas, duración y usuario.
 - **Protección de registros (A.5.33):** las marcas de asistencia son registros que no se pueden modificar.
 - **Privacidad y protección de datos personales (A.5.34):** las evidencias publicadas en el repositorio se anonimizaron y el número de serie del reloj, que actúa como credencial, no se publicó.

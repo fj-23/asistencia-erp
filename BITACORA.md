@@ -367,3 +367,30 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
   marcadas como tales: 6 h/quincena, TCO 3 años L 52 200, beneficio L 31 200/año, ROI 79 %.
 - **Pendiente para Josué:** poner el logo de CEUTEC en la portada, revisar número de cuenta y nombre del docente,
   y leer todo el informe antes de entregar.
+
+### 2026-12-08 · noche — ⚙️ Niveles de hora extra, feriados y 3 roles (versión 17.0.1.1.0)
+
+**Pregunta de Josué:** ¿se pueden ajustar los niveles de hora extra, fines de semana y feriados? ¿Roles RR. HH. y Asistente?
+
+**Reglas nuevas (Configuración → Políticas de jornada):**
+- Hora extra en **3 niveles por franja horaria** (las horas extra son las últimas del día):
+  N1 antes de 19:00 ×1,25 · N2 19:00–22:00 ×1,50 · N3 después de 22:00 ×1,75
+  (recargos 25/50/75 % del art. 330; las horas de cada franja son configurables).
+- **Día de descanso** (todo día no marcado como laboral, p. ej. sábado/domingo): ×2,0.
+- **Feriados** (Configuración → Feriados, ya cargados los de Honduras 2026–2027 de fecha fija + Semana Santa):
+  no trabajado = no es ausencia y se paga la jornada; trabajado = jornada + horas ×2,0.
+- Nuevo total de la quincena demo: **L 36 395,90** (antes 35 912,55), porque Lucía trabajó un fin de semana
+  (ahora ×2,0) y Ana tuvo 0,23 h en nivel 2. La verificación independiente se actualizó: 6/6 coinciden.
+
+**Roles (3, acumulativos):**
+| Usuario | Rol | Qué puede |
+|---|---|---|
+| `asistente.rrhh` / `Demo2026!` | Asistente de RR. HH. | Ver marcas, importar, calcular |
+| `jefa.rrhh` / `Demo2026!` | RR. HH. (jefatura) | + aprobar/reabrir, consultar reglas (Reportes → Reglas vigentes) |
+| `admin` / `admin` | Administrador | + único que cambia relojes, políticas y feriados |
+
+- **Cambios "bajo instrucción de RR. HH.":** el admin no puede guardar un cambio de parámetros sin escribir una
+  nueva *Instrucción de RR. HH.* (ej. "Memo RRHH-2026-014") y *Autorizado por*. El chatter guarda valor anterior/nuevo.
+- Defecto corregido: el Asistente no podía calcular porque no tenía acceso a fichas de empleado (`hr.group_hr_user`).
+- Pruebas: `scripts/prueba_roles_reglas.py` → **12 de 12** (11 de roles + feriado). Evidencia: `evidencias/prueba_roles_reglas.txt`.
+- Informe actualizado (sección 4.4, RACI, usuarios, pruebas P12–P13, anexo A); 22 páginas de contenido.

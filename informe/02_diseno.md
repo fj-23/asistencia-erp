@@ -15,7 +15,7 @@ Table: Tabla 3. Comparación del proceso actual y el propuesto
 | Tiempo por quincena | ~6 horas | Menos de 1 hora (meta) |
 | Trazabilidad | Ninguna | Marcas inmutables, historial de cambios y de sincronizaciones |
 | Detección de tardanzas | Al cierre de la quincena | El mismo día |
-| Segregación de funciones | Una persona hace todo | Analista calcula, administrador aprueba |
+| Segregación de funciones | Una persona hace todo | Asistente calcula, RR. HH. aprueba, administrador configura por instrucción de RR. HH. |
 | Continuidad | Depende del analista y su archivo | Tres vías de captura, base de datos con respaldo |
 
 ## 4.2 Arquitectura
@@ -61,10 +61,20 @@ Para cada empleado y cada día del período, el sistema aplica la política de j
 2. Día laboral sin marcas: **ausencia**. Una sola marca: **marca incompleta** (el empleado olvidó marcar).
 3. **Horas trabajadas** = salida − entrada − 1 hora de almuerzo, si la permanencia supera 5 horas.
 4. **Llegada tardía**: entrada posterior a 08:10 (08:00 más 10 minutos de tolerancia); los minutos se cuentan desde las 08:00.
-5. **Horas normales** = hasta 8 horas; el excedente son **horas extra**. En sábado y domingo todo lo trabajado es extra.
-6. **Monto** = horas normales × salario por hora + horas extra × salario por hora × 1,25. El recargo del 25 % corresponde a la jornada diurna según el artículo 330 del Código del Trabajo de Honduras (Congreso Nacional de Honduras, 1959).
+5. **Horas normales** = hasta 8 horas; el excedente son **horas extra**. Como son las últimas horas del día, se reparten según la franja horaria en que se trabajaron, en tres niveles:
 
-Todos los valores son configurables por el administrador y se pueden crear varias políticas, por ejemplo para un turno nocturno.
+   | Nivel | Franja (configurable) | Factor por defecto | Referencia |
+   |---|---|---|---|
+   | 1 | Antes de las 19:00 | 1,25 | Recargo del 25 %, jornada diurna |
+   | 2 | De 19:00 a 22:00 | 1,50 | Recargo del 50 %, jornada mixta |
+   | 3 | Después de las 22:00 | 1,75 | Recargo del 75 %, jornada nocturna |
+
+   Los porcentajes corresponden a los recargos del artículo 330 del Código del Trabajo de Honduras (Congreso Nacional de Honduras, 1959). Las horas de inicio de cada franja son parámetros que RR. HH. debe validar con su asesoría legal.
+6. **Día de descanso** (cualquier día no marcado como laboral; por defecto sábado y domingo): todas las horas trabajadas se pagan con el factor de descanso, 2,0 (pago doble) por defecto.
+7. **Feriados.** El administrador mantiene un calendario de feriados; ya vienen cargados los nacionales de fecha fija y la Semana Santa de 2026 y 2027. Un feriado no trabajado en día laboral **no es ausencia** y se paga como jornada normal. Un feriado trabajado paga la jornada más todas las horas trabajadas con el factor de feriado, 2,0 por defecto.
+8. **Monto** = horas normales × salario por hora + Σ (horas con recargo × factor) × salario por hora.
+
+Todos los valores son configurables y se pueden crear varias políticas, por ejemplo para un turno nocturno. **Solo el Administrador** puede cambiarlos, y el sistema le exige registrar la referencia de la instrucción de RR. HH. que autoriza el cambio y quién la dio; si no lo hace, el cambio se rechaza. Cada cambio queda en el historial de la política con el valor anterior, el nuevo, el usuario y la fecha.
 
 ## 4.5 Requisitos
 
@@ -78,11 +88,13 @@ Table: Tabla 5. Requisitos funcionales
 | RF-04 | Importar marcas desde el archivo attlog.dat o un CSV. | Cumplido |
 | RF-05 | Descartar marcas duplicadas sin importar la vía de llegada. | Cumplido |
 | RF-06 | Crear empleados a partir de los usuarios del reloj y enlazar cada marca con su empleado. | Cumplido |
-| RF-07 | Configurar políticas de jornada (horario, tolerancia, almuerzo, jornada, recargo, días). | Cumplido |
+| RF-07 | Configurar políticas de jornada (horario, tolerancia, almuerzo, jornada, tres niveles de hora extra, descanso, feriado, días). | Cumplido |
 | RF-08 | Calcular por período: horas normales y extra, tardanzas, ausencias, marcas incompletas y montos. | Cumplido |
 | RF-09 | Aprobar un período y bloquear su recálculo. | Cumplido |
 | RF-10 | Mostrar reportes de costo por empleado, incidencias y sincronizaciones, exportables a Excel. | Cumplido |
 | RF-11 | Registrar los días completos en el módulo estándar de Asistencias de Odoo. | Cumplido |
+| RF-12 | Mantener un calendario de feriados y aplicarlo en el cálculo. | Cumplido |
+| RF-13 | Exigir la referencia de la instrucción de RR. HH. para cambiar parámetros y registrar el historial. | Cumplido |
 
 Table: Tabla 6. Requisitos no funcionales
 
@@ -90,7 +102,7 @@ Table: Tabla 6. Requisitos no funcionales
 |---|---|---|
 | RNF-01 | Integridad: las marcas no se pueden modificar ni eliminar desde la aplicación. | Prueba P5 |
 | RNF-02 | Seguridad: acceso por roles con permisos mínimos. | Prueba P4 |
-| RNF-03 | Desempeño: una marca llega al ERP en menos de 60 s; una quincena se calcula en menos de 10 s. | 1,6 s y 0,55 s |
+| RNF-03 | Desempeño: una marca llega al ERP en menos de 60 s; una quincena se calcula en menos de 10 s. | 1,6 s y 0,06 s |
 | RNF-04 | Disponibilidad: si falla la red, ninguna marca se pierde (memoria del reloj y tres vías). | Diseño y prueba P7 |
 | RNF-05 | Usabilidad: interfaz en español, en el navegador, sin instalar programas en el equipo del usuario. | Capturas sección 5 |
 | RNF-06 | Mantenibilidad: entorno reproducible con Docker y código versionado en Git. | Repositorio |
@@ -99,14 +111,15 @@ Table: Tabla 6. Requisitos no funcionales
 
 Table: Tabla 7. Matriz RACI (R = responsable, A = aprueba, C = consultado, I = informado)
 
-| Actividad | Gerencia Adm. | Jefe de TI | Técnico TI | Jefa RR. HH. | Analista planillas |
+| Actividad | Gerencia Adm. | Jefe de TI (Administrador) | Técnico TI | Jefa RR. HH. (RR. HH.) | Analista planillas (Asistente) |
 |---|---|---|---|---|---|
 | Aprobar presupuesto y piloto | A | R | I | C | I |
 | Instalar y configurar servidor y módulo | I | A | R | I | I |
 | Configurar reloj (red y ADMS) | — | A | R | — | I |
-| Definir políticas de jornada | C | C | I | A | R |
+| Definir reglas de jornada, extras y feriados | C | C | I | A | R |
+| Aplicar cambios de parámetros en el sistema | — | R | — | A | I |
 | Calcular la pre-nómina del período | — | — | — | A | R |
-| Aprobar la pre-nómina | I | — | — | A | C |
+| Aprobar la pre-nómina | I | — | — | A/R | C |
 | Respaldos y monitoreo de sincronización | — | A | R | — | I |
 | Revisar indicadores mensuales | I | R | I | A | C |
 
@@ -120,7 +133,16 @@ Table: Tabla 7. Matriz RACI (R = responsable, A = aprueba, C = consultado, I = i
 
 El prototipo se construyó con Odoo 17 Community, PostgreSQL 16 y Python 3, en contenedores Docker definidos en un archivo `docker-compose.yml`. Con tres comandos cualquier persona puede levantar el sistema completo con datos de demostración. El código fuente, la bitácora y las evidencias están en el repositorio público **https://github.com/fj-23/asistencia-erp**.
 
-Para la revisión del docente existe un usuario de prueba con el rol de Analista de RR. HH.: `rrhh.demo` / `Demo2026!`. No se usan credenciales reales de ninguna organización.
+El prototipo incluye un usuario por rol, para demostrar la segregación de funciones. No se usan credenciales reales de ninguna organización.
+
+Table: Tabla 8. Usuarios de demostración
+
+| Usuario | Contraseña | Rol | Puede |
+|---|---|---|---|
+| `admin` | `admin` | Administrador | Todo; es el único que configura relojes, políticas y feriados |
+| `jefa.rrhh` | `Demo2026!` | RR. HH. (jefatura) | Calcular, aprobar y reabrir la pre-nómina; consultar las reglas vigentes |
+| `asistente.rrhh` | `Demo2026!` | Asistente de RR. HH. | Consultar marcas, importar archivos y calcular |
+| `rrhh.demo` | `Demo2026!` | Asistente de RR. HH. | Usuario de prueba para la revisión del docente |
 
 ## 5.2 Recorrido por el prototipo
 
@@ -138,11 +160,11 @@ Las siguientes capturas son del prototipo en funcionamiento. Las pantallas de pr
 
 ![Marcas del reloj, no editables.](../evidencias/capturas/04_marcas_inmutables.png){width=12.5cm}
 
-**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Figura 7).
+**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Figura 7): horario, tres niveles de hora extra, factores de descanso y feriado, días laborales y los datos de autorización del cambio. El panel derecho muestra el historial: qué cambió, quién lo cambió y con qué instrucción de RR. HH.
 
 ![Política de jornada diurna.](../evidencias/capturas/05_politica_jornada.png){width=12.5cm}
 
-**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 8). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas extra y un total a pagar de L 35 912,55 para seis empleados, calculado en 0,55 segundos. Solo el administrador ve el botón *Aprobar planilla*.
+**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 8). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas con recargo (25,38 de nivel 1, 0,36 de nivel 2 y 8,45 en día de descanso) y un total a pagar de L 36 395,90 para seis empleados, calculado en 0,06 segundos. El botón *Aprobar planilla* solo lo ven RR. HH. y el administrador.
 
 ![Pre-nómina de la primera quincena de diciembre, resumen por empleado.](../evidencias/capturas/06_prenomina_resumen.png){width=12.5cm}
 
@@ -160,7 +182,7 @@ Las siguientes capturas son del prototipo en funcionamiento. Las pantallas de pr
 
 ## 5.3 Pruebas realizadas y resultados
 
-Table: Tabla 8. Pruebas del prototipo
+Table: Tabla 9. Pruebas del prototipo
 
 | N.º | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|
@@ -175,20 +197,22 @@ Table: Tabla 8. Pruebas del prototipo
 | P9 | ADMS: envío simulado de marcas | Marcas con hora local correcta | Correcto (20:05 local = 02:05 UTC) | Aprobada |
 | P10 | ADMS: alta de usuario en el reloj | Empleado creado en Odoo | Creado | Aprobada |
 | P11 | ADMS con el F19 real: huella en vivo | En Odoo en menos de 60 s | En Odoo en 1,6 s | Aprobada |
+| P12 | Permisos de los tres roles (11 casos) | Cada rol solo hace lo suyo | 11 de 11 correctos | Aprobada |
+| P13 | Día feriado en el cálculo | Sin ausencias; horas con factor feriado | Correcto | Aprobada |
 
 **Verificación del cálculo (P3).** Un programa independiente leyó el mismo archivo de marcas, aplicó las reglas de la sección 4.4 por su cuenta y comparó sus resultados con los de Odoo empleado por empleado:
 
-Table: Tabla 9. Resultado de la pre-nómina verificada (escenario simulado, 1.ª quincena de diciembre de 2026)
+Table: Tabla 10. Resultado de la pre-nómina verificada (escenario simulado, 1.ª quincena de diciembre de 2026)
 
-| Empleado (ficticio) | Perfil | Tardanzas | Ausencias | Incompletas | H. normales | H. extra | Total (L) |
+| Empleado (ficticio) | Perfil | Tardanzas | Ausencias | Incompletas | H. normales | H. con recargo | Total (L) |
 |---|---|---|---|---|---|---|---|
-| Ana Martínez | Puntual | 1 | 0 | 0 | 87,22 | 4,07 | 8 769,21 |
-| Carlos Mejía | Llega tarde | 8 | 0 | 0 | 85,25 | 2,21 | 5 500,78 |
+| Ana Martínez | Puntual | 1 | 0 | 0 | 87,22 | 4,07 | 8 774,75 |
+| Carlos Mejía | Llega tarde | 8 | 0 | 0 | 85,25 | 2,21 | 5 500,79 |
 | Daniel Ortiz | Promedio | 0 | 2 | 1 | 63,77 | 3,01 | 4 322,08 |
-| Jorge Rivera | Ausentismo | 0 | 3 | 0 | 63,93 | 2,97 | 3 923,27 |
-| Lucía Paz | Horas extra | 0 | 0 | 0 | 88,00 | 20,27 | 8 500,31 |
+| Jorge Rivera | Ausentismo | 0 | 3 | 0 | 63,93 | 2,97 | 3 923,26 |
+| Lucía Paz | Horas extra | 0 | 0 | 0 | 88,00 | 20,27 | 8 978,12 |
 | María F. López | Olvida marcar | 1 | 0 | 1 | 79,54 | 1,66 | 4 896,90 |
-| **Total** | | **10** | **5** | **2** | **467,71** | **34,19** | **35 912,55** |
+| **Total** | | **10** | **5** | **2** | **467,71** | **34,19** | **36 395,90** |
 
 **Prueba en tiempo real con el reloj real (P11).** Con la regla de firewall habilitada para el puerto 8069, el reloj se presentó solo ante Odoo (protocolo PUSH 2.4.1), envió su historial de 87 marcas (que Odoo reconoció como ya registradas por la vía TCP, sin crear duplicados) y comenzó a enviar un latido cada 2 a 4 segundos. Una huella marcada a las 20:34:59 quedó guardada en Odoo a las 20:35:00,593: **1,6 segundos** de punta a punta, con 0,01 segundos de procesamiento en el servidor.
 

@@ -1,9 +1,9 @@
 Empleado               Tard  Aus  Inc  H.norm  H.ext    Total L  Verificación
-Ana Martínez              1    0    0   87.22   4.07   8,769.21  OK
-Carlos Mejía              8    0    0   85.25   2.21   5,500.78  OK
+Ana Martínez              1    0    0   87.22   4.07   8,774.75  OK
+Carlos Mejía              8    0    0   85.25   2.21   5,500.79  OK
 Daniel Ortiz              0    2    1   63.77   3.01   4,322.08  OK
-Jorge Rivera              0    3    0   63.93   2.97   3,923.27  OK
-Lucía Paz                 0    0    0   88.00  20.27   8,500.31  OK
+Jorge Rivera              0    3    0   63.93   2.97   3,923.26  OK
+Lucía Paz                 0    0    0   88.00  20.27   8,978.12  OK
 María Fernanda López      1    0    1   79.54   1.66   4,896.90  OK
 
 RESULTADO: Todos los cálculos coinciden

@@ -11,7 +11,7 @@
                 <field name="fecha_fin"/>
                 <field name="total_tardanzas"/>
                 <field name="total_ausencias"/>
-                <field name="total_horas_extra"/>
+                <field name="total_horas_extra" string="Horas con recargo"/>
                 <field name="total_pagar" sum="Total"/>
                 <field name="estado" widget="badge" decoration-info="estado == 'calculado'"
                        decoration-success="estado == 'aprobado'"/>
@@ -29,11 +29,11 @@
                             class="btn-primary" invisible="estado == 'aprobado'"/>
                     <button name="action_aprobar" string="Aprobar planilla" type="object"
                             class="btn-success" invisible="estado != 'calculado'"
-                            groups="asistencia_erp.group_asistencia_admin"
+                            groups="asistencia_erp.group_asistencia_rrhh"
                             confirm="Una vez aprobada no se podrá recalcular. ¿Continuar?"/>
                     <button name="action_borrador" string="Reabrir" type="object"
                             invisible="estado != 'aprobado'"
-                            groups="asistencia_erp.group_asistencia_admin"/>
+                            groups="asistencia_erp.group_asistencia_rrhh"/>
                     <field name="estado" widget="statusbar"/>
                 </header>
                 <sheet>
@@ -48,7 +48,7 @@
                         </group>
                         <group string="Totales">
                             <field name="total_pagar" widget="monetary"/>
-                            <field name="total_horas_extra"/>
+                            <field name="total_horas_extra" string="Horas con recargo"/>
                             <field name="total_tardanzas"/>
                             <field name="total_ausencias"/>
                             <field name="fecha_calculo"/>
@@ -68,7 +68,12 @@
                                     <field name="minutos_tarde" sum="t"/>
                                     <field name="incompletas" sum="t"/>
                                     <field name="horas_normales" sum="t"/>
-                                    <field name="horas_extra" sum="t"/>
+                                    <field name="horas_extra_n1" sum="t" optional="show"/>
+                                    <field name="horas_extra_n2" sum="t" optional="show"/>
+                                    <field name="horas_extra_n3" sum="t" optional="hide"/>
+                                    <field name="horas_descanso" sum="t" optional="show"/>
+                                    <field name="horas_feriado" sum="t" optional="hide"/>
+                                    <field name="horas_extra" sum="t" optional="hide"/>
                                     <field name="salario_hora"/>
                                     <field name="monto_normal" sum="t"/>
                                     <field name="monto_extra" sum="t"/>
@@ -80,14 +85,18 @@
                             <field name="dia_ids" readonly="1">
                                 <tree decoration-danger="estado == 'ausente'"
                                       decoration-warning="estado in ('tarde', 'incompleta')"
-                                      decoration-info="estado == 'descanso'">
+                                      decoration-info="estado in ('descanso', 'feriado', 'feriado_trabajado')">
                                     <field name="fecha"/>
                                     <field name="employee_id"/>
                                     <field name="entrada"/>
                                     <field name="salida"/>
                                     <field name="num_marcas"/>
                                     <field name="horas_trabajadas" sum="t"/>
-                                    <field name="horas_extra" sum="t"/>
+                                    <field name="horas_extra_n1" sum="t" optional="show"/>
+                                    <field name="horas_extra_n2" sum="t" optional="show"/>
+                                    <field name="horas_extra_n3" sum="t" optional="show"/>
+                                    <field name="horas_descanso" sum="t" optional="hide"/>
+                                    <field name="horas_feriado" sum="t" optional="hide"/>
                                     <field name="minutos_tarde" sum="t"/>
                                     <field name="estado" widget="badge"/>
                                 </tree>

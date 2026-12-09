@@ -6,7 +6,10 @@ access_dispositivo_admin,dispositivo admin,model_asistencia_dispositivo,group_as
 access_sync_log_usuario,sync log usuario,model_asistencia_sync_log,group_asistencia_usuario,1,0,0,0
 access_marca_usuario,marca usuario,model_asistencia_marca,group_asistencia_usuario,1,0,0,0
 access_prenomina_usuario,prenomina usuario,model_asistencia_prenomina,group_asistencia_usuario,1,1,1,0
+access_prenomina_rrhh,prenomina rrhh,model_asistencia_prenomina,group_asistencia_rrhh,1,1,1,1
 access_prenomina_admin,prenomina admin,model_asistencia_prenomina,group_asistencia_admin,1,1,1,1
 access_linea_usuario,linea usuario,model_asistencia_prenomina_linea,group_asistencia_usuario,1,1,1,1
 access_dia_usuario,dia usuario,model_asistencia_dia,group_asistencia_usuario,1,1,1,1
 access_importar_wizard,importar wizard,model_asistencia_importar_wizard,group_asistencia_usuario,1,1,1,0
+access_feriado_usuario,feriado usuario,model_asistencia_feriado,group_asistencia_usuario,1,0,0,0
+access_feriado_admin,feriado admin,model_asistencia_feriado,group_asistencia_admin,1,1,1,1

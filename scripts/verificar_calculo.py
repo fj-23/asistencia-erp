@@ -1,5 +1,5 @@
 """Verificación independiente: recalcula la pre-nómina desde el archivo attlog con las
-mismas reglas y la compara con lo que calculó Odoo (vía XML-RPC). Evidencia de pruebas."""
+mismas reglas (niveles de hora extra por franja, día de descanso x2) y la compara con lo que calculó Odoo (vía XML-RPC). Evidencia de pruebas."""
 import xmlrpc.client
 from collections import defaultdict
 from datetime import date, datetime, timedelta
@@ -13,7 +13,7 @@ for l in open("/mnt/scripts/attlog_simulado.dat"):
 
 esperado = {}
 for uid in SAL:
-    r = dict(tarde=0, aus=0, inc=0, hn=0.0, he=0.0)
+    r = dict(tarde=0, aus=0, inc=0, hn=0.0, he=0.0, eq=0.0)
     d = date(2026, 12, 1)
     while d <= date(2026, 12, 15):
         lab = d.weekday() < 5
@@ -27,13 +27,20 @@ for uid in SAL:
             h = round(h - 1 if h > 5 else h, 2)
             if not lab:
                 r["he"] += h
+                r["eq"] += h * 2.0          # día de descanso: pago doble
             else:
                 llegada = ms[0].hour + ms[0].minute / 60
                 r["tarde"] += llegada > 8 + 10 / 60
                 r["hn"] += min(h, 8)
-                r["he"] += round(max(h - 8, 0), 2)
+                ext = round(max(h - 8, 0), 2)
+                r["he"] += ext
+                # las horas extra son las últimas: se reparten por franja horaria
+                fin = ms[-1].hour + ms[-1].minute / 60 + ms[-1].second / 3600
+                ini = fin - ext
+                for desde, hasta, f in ((0, 19, 1.25), (19, 22, 1.50), (22, 48, 1.75)):
+                    r["eq"] += max(0, min(fin, hasta) - max(ini, desde)) * f
         d += timedelta(days=1)
-    r["total"] = round(r["hn"] * SAL[uid], 2) + round(r["he"] * SAL[uid] * 1.25, 2)
+    r["total"] = round(r["hn"] * SAL[uid], 2) + round(r["eq"] * SAL[uid], 2)
     esperado[uid] = r
 
 c = xmlrpc.client.ServerProxy("http://localhost:8069/xmlrpc/2/common")
