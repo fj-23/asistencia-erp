@@ -233,6 +233,22 @@ red Wi-Fi está como *Privada*. Hay que abrir el puerto 8069 (requiere administr
 💡 Riesgos para la matriz: (1) la IP de la PC es por DHCP y puede cambiar → reservarla en el
 router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, HTTPS o VPN.
 
+### 2026-12-08 · 20:40 — Repositorio en GitHub
+
+- **Repositorio público:** https://github.com/fj-23/asistencia-erp (este es el "enlace al
+  prototipo" que pide la entrega final, sección 4.3).
+- Herramienta `gh` 2.106.1 instalada en `~/.local/bin` y autorizada con la cuenta `fj-23`.
+- Historial por etapas (cada commit = una fase del proyecto):
+  1. `7be8255` Entorno (Docker, Odoo 17, PostgreSQL, pyzk)
+  2. `cf1945a` Módulo: marcas, reglas de jornada y pre-nómina
+  3. `07e0756` Pruebas: datos simulados, carga demo y verificación
+  4. `451c060` Receptor ADMS en tiempo real
+  5. `815d52a` README y bitácora
+- **No se publicó** (protección de datos, sección 7.2 del PDF): el PDF del curso, las marcas
+  reales del F19 (se subió versión anonimizada) y el número de serie real del reloj, que
+  funciona como credencial ADMS.
+- Para seguir subiendo cambios: `git add -A && git commit -m "mensaje" && git push`
+
 ---
 
 ## Cómo activar ADMS (pasos para Josué)
