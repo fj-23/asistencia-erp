@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ======================= Período de pre-nómina ======================= -->
+    <record id="view_prenomina_tree" model="ir.ui.view">
+        <field name="name">asistencia.prenomina.tree</field>
+        <field name="model">asistencia.prenomina</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="fecha_inicio"/>
+                <field name="fecha_fin"/>
+                <field name="total_tardanzas"/>
+                <field name="total_ausencias"/>
+                <field name="total_horas_extra"/>
+                <field name="total_pagar" sum="Total"/>
+                <field name="estado" widget="badge" decoration-info="estado == 'calculado'"
+                       decoration-success="estado == 'aprobado'"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_prenomina_form" model="ir.ui.view">
+        <field name="name">asistencia.prenomina.form</field>
+        <field name="model">asistencia.prenomina</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_calcular" string="Calcular" type="object"
+                            class="btn-primary" invisible="estado == 'aprobado'"/>
+                    <button name="action_aprobar" string="Aprobar planilla" type="object"
+                            class="btn-success" invisible="estado != 'calculado'"
+                            groups="asistencia_erp.group_asistencia_admin"
+                            confirm="Una vez aprobada no se podrá recalcular. ¿Continuar?"/>
+                    <button name="action_borrador" string="Reabrir" type="object"
+                            invisible="estado != 'aprobado'"
+                            groups="asistencia_erp.group_asistencia_admin"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="Ej. 1ª quincena diciembre 2026"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="fecha_inicio" readonly="estado == 'aprobado'"/>
+                            <field name="fecha_fin" readonly="estado == 'aprobado'"/>
+                            <field name="politica_id" readonly="estado == 'aprobado'"/>
+                            <field name="employee_ids" widget="many2many_tags"
+                                   readonly="estado == 'aprobado'"/>
+                        </group>
+                        <group string="Totales">
+                            <field name="total_pagar" widget="monetary"/>
+                            <field name="total_horas_extra"/>
+                            <field name="total_tardanzas"/>
+                            <field name="total_ausencias"/>
+                            <field name="fecha_calculo"/>
+                            <field name="duracion_calculo"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Resumen por empleado">
+                            <field name="linea_ids" readonly="1">
+                                <tree>
+                                    <field name="employee_id"/>
+                                    <field name="dias_laborados" sum="t"/>
+                                    <field name="ausencias" sum="t"
+                                           decoration-danger="ausencias &gt; 0"/>
+                                    <field name="tardanzas" sum="t"
+                                           decoration-warning="tardanzas &gt; 0"/>
+                                    <field name="minutos_tarde" sum="t"/>
+                                    <field name="incompletas" sum="t"/>
+                                    <field name="horas_normales" sum="t"/>
+                                    <field name="horas_extra" sum="t"/>
+                                    <field name="salario_hora"/>
+                                    <field name="monto_normal" sum="t"/>
+                                    <field name="monto_extra" sum="t"/>
+                                    <field name="total" sum="t"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Detalle diario">
+                            <field name="dia_ids" readonly="1">
+                                <tree decoration-danger="estado == 'ausente'"
+                                      decoration-warning="estado in ('tarde', 'incompleta')"
+                                      decoration-info="estado == 'descanso'">
+                                    <field name="fecha"/>
+                                    <field name="employee_id"/>
+                                    <field name="entrada"/>
+                                    <field name="salida"/>
+                                    <field name="num_marcas"/>
+                                    <field name="horas_trabajadas" sum="t"/>
+                                    <field name="horas_extra" sum="t"/>
+                                    <field name="minutos_tarde" sum="t"/>
+                                    <field name="estado" widget="badge"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asistencia_prenomina" model="ir.actions.act_window">
+        <field name="name">Pre-nómina</field>
+        <field name="res_model">asistencia.prenomina</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Cree su primer período de pago</p>
+            <p>Elija las fechas y presione <b>Calcular</b>: el sistema convierte las marcas en
+               horas trabajadas, tardanzas, horas extra, ausencias y monto a pagar.</p>
+        </field>
+    </record>
+
+    <!-- ======================= Tableros (análisis) ======================= -->
+    <record id="view_linea_tree" model="ir.ui.view">
+        <field name="name">asistencia.prenomina.linea.tree</field>
+        <field name="model">asistencia.prenomina.linea</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0">
+                <field name="prenomina_id"/>
+                <field name="employee_id"/>
+                <field name="department_id" optional="show"/>
+                <field name="dias_laborados" sum="t"/>
+                <field name="ausencias" sum="t"/>
+                <field name="tardanzas" sum="t"/>
+                <field name="minutos_tarde" sum="t"/>
+                <field name="horas_normales" sum="t"/>
+                <field name="horas_extra" sum="t"/>
+                <field name="monto_normal" sum="t"/>
+                <field name="monto_extra" sum="t"/>
+                <field name="total" sum="t"/>
+                <field name="estado" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_linea_pivot" model="ir.ui.view">
+        <field name="name">asistencia.prenomina.linea.pivot</field>
+        <field name="model">asistencia.prenomina.linea</field>
+        <field name="arch" type="xml">
+            <pivot string="Pre-nómina">
+                <field name="employee_id" type="row"/>
+                <field name="prenomina_id" type="col"/>
+                <field name="total" type="measure"/>
+                <field name="horas_extra" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_linea_graph" model="ir.ui.view">
+        <field name="name">asistencia.prenomina.linea.graph</field>
+        <field name="model">asistencia.prenomina.linea</field>
+        <field name="arch" type="xml">
+            <graph string="Costo por empleado" type="bar" stacked="1">
+                <field name="employee_id"/>
+                <field name="monto_normal" type="measure"/>
+                <field name="monto_extra" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_linea_analisis" model="ir.actions.act_window">
+        <field name="name">Análisis de pre-nómina</field>
+        <field name="res_model">asistencia.prenomina.linea</field>
+        <field name="view_mode">graph,pivot,tree</field>
+    </record>
+
+    <record id="view_dia_search" model="ir.ui.view">
+        <field name="name">asistencia.dia.search</field>
+        <field name="model">asistencia.dia</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="prenomina_id"/>
+                <filter name="f_tarde" string="Llegadas tardías" domain="[('estado', '=', 'tarde')]"/>
+                <filter name="f_ausente" string="Ausencias" domain="[('estado', '=', 'ausente')]"/>
+                <filter name="f_incompleta" string="Marcas incompletas"
+                        domain="[('estado', '=', 'incompleta')]"/>
+                <filter name="f_extra" string="Con horas extra" domain="[('horas_extra', '&gt;', 0)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="g_emp" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="g_estado" string="Estado" context="{'group_by': 'estado'}"/>
+                    <filter name="g_fecha" string="Día" context="{'group_by': 'fecha:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_dia_tree" model="ir.ui.view">
+        <field name="name">asistencia.dia.tree</field>
+        <field name="model">asistencia.dia</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="estado == 'ausente'"
+                  decoration-warning="estado in ('tarde', 'incompleta')">
+                <field name="fecha"/>
+                <field name="employee_id"/>
+                <field name="entrada"/>
+                <field name="salida"/>
+                <field name="horas_trabajadas" sum="t"/>
+                <field name="horas_extra" sum="t"/>
+                <field name="minutos_tarde" sum="t"/>
+                <field name="estado" widget="badge"/>
+                <field name="prenomina_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dia_graph" model="ir.ui.view">
+        <field name="name">asistencia.dia.graph</field>
+        <field name="model">asistencia.dia</field>
+        <field name="arch" type="xml">
+            <graph string="Incidencias" type="bar" stacked="1">
+                <field name="employee_id"/>
+                <field name="estado"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_dia_pivot" model="ir.ui.view">
+        <field name="name">asistencia.dia.pivot</field>
+        <field name="model">asistencia.dia</field>
+        <field name="arch" type="xml">
+            <pivot string="Incidencias">
+                <field name="employee_id" type="row"/>
+                <field name="estado" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="action_dia_analisis" model="ir.actions.act_window">
+        <field name="name">Incidencias diarias</field>
+        <field name="res_model">asistencia.dia</field>
+        <field name="view_mode">graph,pivot,tree</field>
+    </record>
+</odoo>

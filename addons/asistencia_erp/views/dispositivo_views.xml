@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_dispositivo_tree" model="ir.ui.view">
+        <field name="name">asistencia.dispositivo.tree</field>
+        <field name="model">asistencia.dispositivo</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="ip"/>
+                <field name="puerto"/>
+                <field name="estado" widget="badge" decoration-success="estado == 'conectado'"
+                       decoration-danger="estado == 'error'"/>
+                <field name="ultima_sincronizacion"/>
+                <field name="ultimo_mensaje"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_dispositivo_form" model="ir.ui.view">
+        <field name="name">asistencia.dispositivo.form</field>
+        <field name="model">asistencia.dispositivo</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_probar_conexion" string="Probar conexión" type="object"
+                            class="btn-secondary"/>
+                    <button name="action_sincronizar" string="Sincronizar marcas" type="object"
+                            class="btn-primary"/>
+                    <button name="action_importar_usuarios" string="Importar usuarios del reloj"
+                            type="object"/>
+                    <field name="estado" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_ver_marcas" type="object" class="oe_stat_button"
+                                icon="fa-hand-pointer-o">
+                            <field name="marca_count" widget="statinfo" string="Marcas"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Conexión TCP/IP">
+                            <field name="ip"/>
+                            <field name="puerto"/>
+                            <field name="comm_key" password="True"/>
+                            <field name="timeout"/>
+                            <field name="forzar_udp"/>
+                            <field name="tz"/>
+                            <field name="sincronizacion_auto"/>
+                        </group>
+                        <group string="ADMS (tiempo real)">
+                            <field name="adms_activo"/>
+                            <field name="adms_ultimo_contacto"/>
+                            <field name="adms_ip_origen"/>
+                        </group>
+                        <group string="Información del equipo">
+                            <field name="modelo"/>
+                            <field name="numero_serie"/>
+                            <field name="firmware"/>
+                            <field name="ultima_sincronizacion"/>
+                            <field name="ultimo_mensaje"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Historial de sincronización">
+                            <field name="log_ids" readonly="1">
+                                <tree decoration-danger="resultado == 'error'">
+                                    <field name="create_date" string="Fecha"/>
+                                    <field name="canal"/>
+                                    <field name="resultado"/>
+                                    <field name="marcas_leidas"/>
+                                    <field name="marcas_nuevas"/>
+                                    <field name="duracion"/>
+                                    <field name="create_uid"/>
+                                    <field name="mensaje"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_asistencia_dispositivo" model="ir.actions.act_window">
+        <field name="name">Relojes biométricos</field>
+        <field name="res_model">asistencia.dispositivo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="view_sync_log_tree" model="ir.ui.view">
+        <field name="name">asistencia.sync.log.tree</field>
+        <field name="model">asistencia.sync.log</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" decoration-danger="resultado == 'error'">
+                <field name="create_date" string="Fecha"/>
+                <field name="dispositivo_id"/>
+                <field name="canal"/>
+                <field name="resultado"/>
+                <field name="marcas_leidas"/>
+                <field name="marcas_nuevas" sum="Total"/>
+                <field name="duracion" avg="Promedio"/>
+                <field name="create_uid"/>
+                <field name="mensaje"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_sync_log_graph" model="ir.ui.view">
+        <field name="name">asistencia.sync.log.graph</field>
+        <field name="model">asistencia.sync.log</field>
+        <field name="arch" type="xml">
+            <graph type="pie">
+                <field name="resultado"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_sync_log" model="ir.actions.act_window">
+        <field name="name">Historial de sincronización</field>
+        <field name="res_model">asistencia.sync.log</field>
+        <field name="view_mode">tree,graph</field>
+    </record>
+</odoo>

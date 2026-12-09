@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marca_tree" model="ir.ui.view">
+        <field name="name">asistencia.marca.tree</field>
+        <field name="model">asistencia.marca</field>
+        <field name="arch" type="xml">
+            <tree create="0" edit="0" delete="0" decoration-warning="not employee_id">
+                <field name="fecha_hora"/>
+                <field name="zk_user_id"/>
+                <field name="employee_id"/>
+                <field name="dispositivo_id"/>
+                <field name="origen" widget="badge"/>
+                <field name="punch" optional="hide"/>
+                <field name="status" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_marca_search" model="ir.ui.view">
+        <field name="name">asistencia.marca.search</field>
+        <field name="model">asistencia.marca</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="employee_id"/>
+                <field name="zk_user_id"/>
+                <filter name="hoy" string="Hoy"
+                        domain="[('fecha_local', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="sin_empleado" string="Sin empleado asignado"
+                        domain="[('employee_id', '=', False)]"/>
+                <separator/>
+                <filter name="origen_reloj" string="Lectura TCP" domain="[('origen', '=', 'reloj')]"/>
+                <filter name="origen_adms" string="ADMS (tiempo real)" domain="[('origen', '=', 'adms')]"/>
+                <filter name="origen_archivo" string="Desde archivo" domain="[('origen', '=', 'archivo')]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="g_emp" string="Empleado" context="{'group_by': 'employee_id'}"/>
+                    <filter name="g_dia" string="Día" context="{'group_by': 'fecha_local:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_asistencia_marca" model="ir.actions.act_window">
+        <field name="name">Marcas del reloj</field>
+        <field name="res_model">asistencia.marca</field>
+        <field name="view_mode">tree</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aún no hay marcas</p>
+            <p>Sincronice un reloj biométrico o importe el archivo descargado por USB.</p>
+        </field>
+    </record>
+</odoo>

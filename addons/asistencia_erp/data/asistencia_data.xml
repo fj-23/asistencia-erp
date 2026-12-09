@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="politica_diurna" model="asistencia.politica">
+        <field name="name">Jornada diurna L-V 08:00-17:00</field>
+    </record>
+
+    <record id="cron_sincronizar_relojes" model="ir.cron">
+        <field name="name">AsistenciaERP: sincronizar relojes biométricos</field>
+        <field name="model_id" ref="model_asistencia_dispositivo"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_sincronizar()</field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

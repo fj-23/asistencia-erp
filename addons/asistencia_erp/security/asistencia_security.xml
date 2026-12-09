@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_asistencia" model="ir.module.category">
+        <field name="name">AsistenciaERP</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <!-- Rol 1: Analista de RRHH. Consulta marcas, calcula pre-nómina. -->
+    <record id="group_asistencia_usuario" model="res.groups">
+        <field name="name">Analista de RRHH</field>
+        <field name="category_id" ref="module_category_asistencia"/>
+        <field name="implied_ids" eval="[(4, ref('hr_attendance.group_hr_attendance_officer'))]"/>
+    </record>
+
+    <!-- Rol 2: Administrador. Configura relojes, políticas y aprueba la planilla. -->
+    <record id="group_asistencia_admin" model="res.groups">
+        <field name="name">Administrador</field>
+        <field name="category_id" ref="module_category_asistencia"/>
+        <field name="implied_ids" eval="[(4, ref('group_asistencia_usuario'))]"/>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

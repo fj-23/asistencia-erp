@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_asistencia_root" name="AsistenciaERP" sequence="45"
+              web_icon="asistencia_erp,static/description/icon.png"
+              groups="group_asistencia_usuario"/>
+
+    <menuitem id="menu_operacion" name="Operación" parent="menu_asistencia_root" sequence="10"/>
+    <menuitem id="menu_prenomina" name="Pre-nómina" parent="menu_operacion"
+              action="action_asistencia_prenomina" sequence="10"/>
+    <menuitem id="menu_marcas" name="Marcas del reloj" parent="menu_operacion"
+              action="action_asistencia_marca" sequence="20"/>
+    <menuitem id="menu_importar" name="Importar marcas (USB/CSV)" parent="menu_operacion"
+              action="action_importar_wizard" sequence="30"/>
+
+    <menuitem id="menu_reportes" name="Reportes" parent="menu_asistencia_root" sequence="20"/>
+    <menuitem id="menu_rep_prenomina" name="Análisis de pre-nómina" parent="menu_reportes"
+              action="action_linea_analisis" sequence="10"/>
+    <menuitem id="menu_rep_dias" name="Incidencias diarias" parent="menu_reportes"
+              action="action_dia_analisis" sequence="20"/>
+    <menuitem id="menu_rep_sync" name="Historial de sincronización" parent="menu_reportes"
+              action="action_sync_log" sequence="30"/>
+
+    <menuitem id="menu_config" name="Configuración" parent="menu_asistencia_root" sequence="90"
+              groups="group_asistencia_admin"/>
+    <menuitem id="menu_dispositivos" name="Relojes biométricos" parent="menu_config"
+              action="action_asistencia_dispositivo" sequence="10"/>
+    <menuitem id="menu_politicas" name="Políticas de jornada" parent="menu_config"
+              action="action_asistencia_politica" sequence="20"/>
+</odoo>
