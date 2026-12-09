@@ -407,3 +407,15 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 - Costos AWS estimados: Esencial ≈ US$ 40/mes (piloto) y Alta disponibilidad ≈ US$ 220/mes (con sucursales).
   ⚠ El informe usaba un VPS de L 450/mes en el TCO: conviene alinearlo con el nivel Esencial.
 - Punto honesto de seguridad: el F19 envía ADMS por HTTP → en internet debe ir por VPN o limitado a IP de sucursales.
+
+### 2026-12-08 · noche — ☁️ Informe alineado con AWS
+
+- Sección 4.2: nueva **infraestructura de producción en AWS** (diagrama general, Tabla 4 de servicios, seguridad del
+  canal ADMS por VPN/IP autorizadas, dos niveles de inversión).
+- Sección 7.3: tabla de niveles (Esencial ≈ US$ 40/mes; Alta disponibilidad ≈ US$ 220/mes) y **TCO recalculado con
+  AWS Esencial: L 74 160 a 3 años**, beneficio neto L 19 440, ROI 26 %, recuperación ~mes 20 (antes: VPS L 450/mes,
+  TCO L 52 200, ROI 79 %). Se agregó un análisis de sensibilidad y la opción de Savings Plans.
+- Sección 8: controles de AWS (VPC, WAF/Shield, KMS/TLS, MFA/IAM, CloudTrail/GuardDuty), respaldos con RDS
+  (RPO 5 min) y AWS Backup en otra región, riesgo R8 de costos de nube.
+- Resumen ejecutivo, supuestos, cronograma, capacitación, conclusiones, recomendaciones y referencias actualizados.
+- Extensión: 30 páginas en total, **24 de contenido** (límite 25).

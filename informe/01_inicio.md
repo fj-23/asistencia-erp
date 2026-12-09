@@ -49,7 +49,7 @@ Tegucigalpa, Honduras, 9 de diciembre de 2026
 
 **Resultados del prototipo.** El prototipo funciona de punta a punta con el reloj real de la organización: una huella quedó registrada en Odoo **1,6 segundos** después de marcarse; el historial de 87 marcas del reloj se sincronizó en 0,3 segundos sin duplicados, y el cálculo de una quincena de prueba (6 empleados, 124 marcas) tomó 0,06 segundos y coincidió en el 100 % de los casos con un recálculo independiente. Se aprobaron 13 de 13 pruebas documentadas, incluidas las de roles y feriados.
 
-**Inversión y beneficio.** Odoo Community y las librerías usadas son software libre y el reloj ya existe, por lo que no hay costo de licencias. El costo total de propiedad estimado a tres años es de **L 52 200**, principalmente implementación y hospedaje en la nube. El beneficio estimado (horas de trabajo manual liberadas y errores de pago evitados) es de **L 31 200 por año**, con lo que la inversión se recupera en el segundo año.
+**Inversión y beneficio.** Odoo Community y las librerías usadas son software libre y el reloj ya existe, por lo que no hay costo de licencias. El costo total de propiedad estimado a tres años, con hospedaje en Amazon Web Services (AWS) en un nivel básico, es de **L 74 160**, principalmente hospedaje e implementación. El beneficio estimado (horas de trabajo manual liberadas y errores de pago evitados) es de **L 31 200 por año**, con lo que la inversión se recupera durante el segundo año.
 
 **Resultado esperado.** Reducir el tiempo de preparación de la planilla de 6 horas a menos de 1 hora por quincena, llevar los errores de pago por marcas a cero y disponer de información diaria de puntualidad. Se recomienda aprobar un piloto de dos quincenas en enero de 2027, en paralelo con el proceso actual, antes de pasar a producción.
 
@@ -94,7 +94,7 @@ Automatizar el flujo de información entre el reloj biométrico ZKTeco F19 y el 
 
 ## 1.5 Supuestos y limitaciones
 
-- El reloj y el servidor están en la misma red local o conectados por VPN.
+- El reloj se comunica con el servidor por la red local o, en producción, por internet hacia AWS mediante VPN o desde IP autorizadas.
 - La hora del reloj está sincronizada con la del servidor (zona horaria de Honduras, UTC−6).
 - El ID de cada empleado en el reloj se registra en su ficha de Odoo.
 - El prototipo corre en un equipo local con Docker; los tiempos medidos pueden variar en producción.

@@ -28,17 +28,39 @@ La solución se organiza en cuatro capas (Figura 3):
    - **Lectura TCP (respaldo).** Con la librería pyzk (Fanani, s. f.), Odoo se conecta al reloj por el puerto 4370 y descarga sus marcas. Lo hace una tarea programada cada 5 minutos o el botón *Sincronizar*.
    - **Archivo USB (contingencia).** Si no hay red, el reloj exporta el archivo `attlog.dat` a una memoria y el analista lo carga en Odoo.
 3. **Aplicación.** Odoo 17 Community (Odoo S.A., 2024) con el módulo propio `asistencia_erp`, escrito en Python (lógica) y XML (pantallas).
-4. **Datos e infraestructura.** PostgreSQL 16 (PostgreSQL Global Development Group, 2024) en contenedores Docker (Docker Inc., s. f.). En el prototipo corre en un equipo local; en producción se propone un servidor virtual en la nube con HTTPS y respaldos diarios, conectado a la oficina por VPN.
+4. **Datos e infraestructura.** PostgreSQL 16 (PostgreSQL Global Development Group, 2024) en contenedores Docker (Docker Inc., s. f.). En el prototipo corre en un equipo local; en producción, el mismo diseño se despliega en Amazon Web Services (AWS), como se describe más adelante en esta sección.
 
 ![Arquitectura de AsistenciaERP.](diagramas/arquitectura.png){width=15cm}
 
-**Decisión de diseño: Odoo local para el prototipo.** La propuesta original planteaba Odoo en la nube. Para el prototipo se usó Odoo Community en Docker por dos razones técnicas: el plan gratuito de Odoo Online no permite instalar módulos propios, y un servidor en la nube no alcanza a un reloj que está en la red privada de la oficina sin una VPN. La arquitectura de producción sí es en la nube (sección 6). El resto de la propuesta, incluida la sincronización en tiempo real, se cumplió.
+**Decisión de diseño: Odoo local para el prototipo.** La propuesta original planteaba Odoo en la nube. Para el prototipo se usó Odoo Community en Docker por dos razones técnicas: el plan gratuito de Odoo Online no permite instalar módulos propios, y un servidor en la nube no alcanza a un reloj que está en la red privada de la oficina sin una VPN. La arquitectura de producción sí es en la nube, en AWS. El resto de la propuesta, incluida la sincronización en tiempo real, se cumplió.
+
+**Infraestructura de producción en AWS.** Para producción se propone desplegar el sistema con servicios administrados de AWS, siguiendo los pilares de seguridad, fiabilidad y optimización de costos del AWS Well-Architected Framework (Amazon Web Services, s. f.-a), de modo que la organización no compre ni mantenga servidores. La Figura 4 muestra el diagrama general: los relojes de la oficina central, y de las sucursales que se agreguen, envían sus marcas por ADMS a la dirección del sistema. En AWS el tráfico pasa por el DNS, el firewall de aplicaciones y un balanceador hacia dos servidores de Odoo en dos zonas de disponibilidad, que son centros de datos separados. La base de datos es administrada y tiene una copia en espera en la otra zona.
+
+![Diagrama general de producción en AWS.](diagramas/diagrama_general_aws.png){width=16cm}
+
+Table: Tabla 4. Servicios de AWS en la arquitectura de producción
+
+| Servicio | Función | Aporte a la gestión |
+|---|---|---|
+| Amazon VPC | Red privada con subredes públicas y privadas | Odoo y la base de datos no son accesibles desde internet |
+| Amazon EC2 con Auto Scaling | Servidores de Odoo con el módulo | Un servidor que falla se reemplaza solo |
+| Amazon RDS for PostgreSQL | Base de datos administrada, en dos zonas | Copia en espera, parches y respaldos automáticos |
+| Application Load Balancer y ACM | Reparte el tráfico y aporta el certificado HTTPS | Sin interrupción si cae un servidor |
+| Amazon EFS | Archivos y sesiones de Odoo compartidos | Los dos servidores trabajan con los mismos datos |
+| AWS WAF y AWS Shield | Filtro de peticiones y protección contra DDoS | Menos ataques en el punto de entrada |
+| AWS Backup y Amazon S3 | Respaldos cifrados con copia en otra región | Recuperación ante errores y desastres |
+| CloudWatch, CloudTrail y GuardDuty | Monitoreo, auditoría y detección de amenazas | Alertas a TI y evidencia para auditoría |
+| Amazon Route 53 | DNS con chequeo de salud | Los relojes apuntan a un nombre, no a una IP |
+
+**Seguridad del canal ADMS.** El firmware del F19 envía los datos por HTTP sin cifrar. Por eso, en producción los relojes no quedan expuestos a todo internet. Se conectan por una VPN sitio a sitio entre cada sede y AWS o, como mínimo, el grupo de seguridad solo acepta el tráfico ADMS desde las IP públicas de las sedes. Esto se suma a la validación por número de serie que hace el módulo.
+
+**Dos niveles de inversión.** La arquitectura completa de la Figura 4 es el nivel de *alta disponibilidad*. Para el piloto y una sola sede basta un nivel *Esencial*: un servidor, la base de datos en una zona con respaldos automáticos y acceso restringido por IP. La sección 7.3 compara ambos niveles.
 
 ## 4.3 Modelo de datos
 
 El módulo define siete modelos (tablas) y extiende uno de Odoo:
 
-Table: Tabla 4. Modelos de datos del módulo asistencia_erp
+Table: Tabla 5. Modelos de datos del módulo asistencia_erp
 
 | Modelo | Propósito | Campos principales |
 |---|---|---|
@@ -78,7 +100,7 @@ Todos los valores son configurables y se pueden crear varias políticas, por eje
 
 ## 4.5 Requisitos
 
-Table: Tabla 5. Requisitos funcionales
+Table: Tabla 6. Requisitos funcionales
 
 | ID | Requisito | Estado |
 |---|---|---|
@@ -96,7 +118,7 @@ Table: Tabla 5. Requisitos funcionales
 | RF-12 | Mantener un calendario de feriados y aplicarlo en el cálculo. | Cumplido |
 | RF-13 | Exigir la referencia de la instrucción de RR. HH. para cambiar parámetros y registrar el historial. | Cumplido |
 
-Table: Tabla 6. Requisitos no funcionales
+Table: Tabla 7. Requisitos no funcionales
 
 | ID | Requisito | Verificación |
 |---|---|---|
@@ -109,7 +131,7 @@ Table: Tabla 6. Requisitos no funcionales
 
 ## 4.6 Matriz RACI
 
-Table: Tabla 7. Matriz RACI (R = responsable, A = aprueba, C = consultado, I = informado)
+Table: Tabla 8. Matriz RACI (R = responsable, A = aprueba, C = consultado, I = informado)
 
 | Actividad | Gerencia Adm. | Jefe de TI (Administrador) | Técnico TI | Jefa RR. HH. (RR. HH.) | Analista planillas (Asistente) |
 |---|---|---|---|---|---|
@@ -135,7 +157,7 @@ El prototipo se construyó con Odoo 17 Community, PostgreSQL 16 y Python 3, en c
 
 El prototipo incluye un usuario por rol, para demostrar la segregación de funciones. No se usan credenciales reales de ninguna organización.
 
-Table: Tabla 8. Usuarios de demostración
+Table: Tabla 9. Usuarios de demostración
 
 | Usuario | Contraseña | Rol | Puede |
 |---|---|---|---|
@@ -148,41 +170,41 @@ Table: Tabla 8. Usuarios de demostración
 
 Las siguientes capturas son del prototipo en funcionamiento. Las pantallas de pre-nómina usan un escenario simulado: seis empleados ficticios con perfiles distintos (puntual, tardón, ausentismo alto, muchas horas extra, olvida marcar la salida y promedio) durante la primera quincena de diciembre de 2026, para que aparezcan todos los casos que el sistema debe resolver.
 
-**Reloj biométrico.** La ficha del reloj (Figura 4) muestra la conexión TCP/IP, la configuración ADMS y la información que el sistema leyó del equipo real: modelo F19/ID y firmware 6.60. El número de serie se ocultó en la captura porque actúa como credencial del reloj ante el servidor.
+**Reloj biométrico.** La ficha del reloj (Figura 5) muestra la conexión TCP/IP, la configuración ADMS y la información que el sistema leyó del equipo real: modelo F19/ID y firmware 6.60. El número de serie se ocultó en la captura porque actúa como credencial del reloj ante el servidor.
 
 ![Ficha del reloj ZKTeco F19 en estado Conectado.](../evidencias/capturas/02_reloj_biometrico.png){width=12.5cm}
 
-**Historial de sincronización.** Cada intento de sincronización queda registrado, incluidos los fallidos (Figura 5). Durante el desarrollo, el reloj dejó de responder por unos minutos mientras se configuraba el ADMS; el sistema marcó el estado «Error» y lo registró sin intervención.
+**Historial de sincronización.** Cada intento de sincronización queda registrado, incluidos los fallidos (Figura 6). Durante el desarrollo, el reloj dejó de responder por unos minutos mientras se configuraba el ADMS; el sistema marcó el estado «Error» y lo registró sin intervención.
 
 ![Historial de sincronización con intentos exitosos y fallidos.](../evidencias/capturas/03_historial_sincronizacion.png){width=12.5cm}
 
-**Marcas.** La lista de marcas (Figura 6) no tiene opciones para editar ni borrar. Indica el origen de cada marca: ADMS, lectura TCP o archivo.
+**Marcas.** La lista de marcas (Figura 7) no tiene opciones para editar ni borrar. Indica el origen de cada marca: ADMS, lectura TCP o archivo.
 
 ![Marcas del reloj, no editables.](../evidencias/capturas/04_marcas_inmutables.png){width=12.5cm}
 
-**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Figura 7): horario, tres niveles de hora extra, factores de descanso y feriado, días laborales y los datos de autorización del cambio. El panel derecho muestra el historial: qué cambió, quién lo cambió y con qué instrucción de RR. HH.
+**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Figura 8): horario, tres niveles de hora extra, factores de descanso y feriado, días laborales y los datos de autorización del cambio. El panel derecho muestra el historial: qué cambió, quién lo cambió y con qué instrucción de RR. HH.
 
 ![Política de jornada diurna.](../evidencias/capturas/05_politica_jornada.png){width=12.5cm}
 
-**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 8). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas con recargo (25,38 de nivel 1, 0,36 de nivel 2 y 8,45 en día de descanso) y un total a pagar de L 36 395,90 para seis empleados, calculado en 0,06 segundos. El botón *Aprobar planilla* solo lo ven RR. HH. y el administrador.
+**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 9). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas con recargo (25,38 de nivel 1, 0,36 de nivel 2 y 8,45 en día de descanso) y un total a pagar de L 36 395,90 para seis empleados, calculado en 0,06 segundos. El botón *Aprobar planilla* solo lo ven RR. HH. y el administrador.
 
 ![Pre-nómina de la primera quincena de diciembre, resumen por empleado.](../evidencias/capturas/06_prenomina_resumen.png){width=12.5cm}
 
-**Detalle diario y auditoría.** Cada total se puede explicar día por día (Figura 9): entrada, salida, horas, extras, minutos de tardanza y estado. El panel lateral de la pre-nómina registra quién creó, calculó y aprobó el período.
+**Detalle diario y auditoría.** Cada total se puede explicar día por día (Figura 10): entrada, salida, horas, extras, minutos de tardanza y estado. El panel lateral de la pre-nómina registra quién creó, calculó y aprobó el período.
 
 ![Detalle diario de la pre-nómina.](../evidencias/capturas/07_prenomina_detalle_diario.png){width=12.5cm}
 
-**Reportes.** El análisis de costo por empleado (Figura 10) y el de incidencias permiten ver de inmediato quién llega tarde con frecuencia o concentra horas extra. Ambos se pueden ver como gráfico, tabla dinámica o lista exportable a Excel.
+**Reportes.** El análisis de costo por empleado (Figura 11) y el de incidencias permiten ver de inmediato quién llega tarde con frecuencia o concentra horas extra. Ambos se pueden ver como gráfico, tabla dinámica o lista exportable a Excel.
 
 ![Análisis de costo total por empleado.](../evidencias/capturas/09_analisis_costo.png){width=12.5cm}
 
-**Integración con Odoo.** El módulo agrega una pestaña a la ficha estándar del empleado con su ID en el reloj, salario por hora y política (Figura 11), y registra cada día completo en el módulo nativo de Asistencias de Odoo.
+**Integración con Odoo.** El módulo agrega una pestaña a la ficha estándar del empleado con su ID en el reloj, salario por hora y política (Figura 12), y registra cada día completo en el módulo nativo de Asistencias de Odoo.
 
 ![Ficha de empleado con la pestaña Asistencia y pre-nómina.](../evidencias/capturas/12_empleado_asistencia.png){width=12.5cm}
 
 ## 5.3 Pruebas realizadas y resultados
 
-Table: Tabla 9. Pruebas del prototipo
+Table: Tabla 10. Pruebas del prototipo
 
 | N.º | Prueba | Resultado esperado | Resultado obtenido | Estado |
 |---|---|---|---|---|
@@ -202,7 +224,7 @@ Table: Tabla 9. Pruebas del prototipo
 
 **Verificación del cálculo (P3).** Un programa independiente leyó el mismo archivo de marcas, aplicó las reglas de la sección 4.4 por su cuenta y comparó sus resultados con los de Odoo empleado por empleado:
 
-Table: Tabla 10. Resultado de la pre-nómina verificada (escenario simulado, 1.ª quincena de diciembre de 2026)
+Table: Tabla 11. Resultado de la pre-nómina verificada (escenario simulado, 1.ª quincena de diciembre de 2026)
 
 | Empleado (ficticio) | Perfil | Tardanzas | Ausencias | Incompletas | H. normales | H. con recargo | Total (L) |
 |---|---|---|---|---|---|---|---|

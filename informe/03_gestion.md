@@ -2,15 +2,15 @@
 
 ## 6.1 Cronograma
 
-La implementación se propone en cuatro fases, con un piloto en paralelo antes de pagar con el sistema nuevo (Tabla 11).
+La implementación se propone en cuatro fases, con un piloto en paralelo antes de pagar con el sistema nuevo (Tabla 12).
 
-Table: Tabla 11. Cronograma de implementación (diagrama de Gantt por semanas, diciembre 2026 – marzo 2027)
+Table: Tabla 12. Cronograma de implementación (diagrama de Gantt por semanas, diciembre 2026 – marzo 2027)
 
 | Actividad | Responsable | Dic S1–S2 | Ene S1–S2 | Ene S3–S4 | Feb S1–S2 | Feb S3–S4 | Mar S1–S2 |
 |---|---|---|---|---|---|---|---|
 | **Fase 0. Prototipo** (diseño, desarrollo y pruebas) | Jefe de TI | ■■ | | | | | |
 | Aprobación del piloto por la gerencia | Gerencia Adm. | ■ | | | | | |
-| **Fase 1. Preparación**: servidor, IP fijas, respaldos | Técnico TI | | ■■ | | | | |
+| **Fase 1. Preparación**: cuenta AWS, red, servidor y respaldos | Técnico TI | | ■■ | | | | |
 | Validar políticas de jornada con RR. HH. | Jefa RR. HH. | | ■■ | | | | |
 | Medir línea base del proceso actual | Analista planillas | | ■■ | ■■ | | | |
 | **Fase 2. Piloto en paralelo** (área de bodega, 2 quincenas) | Analista planillas | | | ■■ | ■■ | | |
@@ -21,12 +21,12 @@ Table: Tabla 11. Cronograma de implementación (diagrama de Gantt por semanas, d
 
 ## 6.2 Plan de capacitación
 
-Table: Tabla 12. Plan de capacitación
+Table: Tabla 13. Plan de capacitación
 
 | Público | Contenido | Duración | Material |
 |---|---|---|---|
 | Analista de planillas y jefa de RR. HH. | Calcular, revisar el detalle diario, atender reclamos, aprobar, exportar | 3 horas | Manual de usuario (Anexo A) y práctica con el escenario de prueba |
-| Técnico y jefe de TI | Instalación con Docker, configuración del reloj y ADMS, respaldos, monitoreo, recuperación | 4 horas | README del repositorio y bitácora técnica |
+| Técnico y jefe de TI | Despliegue en AWS, configuración del reloj y ADMS, respaldos, monitoreo y recuperación | 6 horas | README del repositorio y bitácora técnica |
 | Supervisores de área | Lectura de reportes de incidencias y puntualidad | 1 hora | Guía de una página |
 | Todo el personal | Cómo se calculan tardanzas y horas extra; cómo reportar una diferencia | 15 minutos | Comunicado y reglas publicadas |
 
@@ -43,7 +43,7 @@ El cambio afecta algo sensible para las personas: su pago. Por eso el plan inclu
 
 ## 7.1 Viabilidad técnica
 
-La viabilidad técnica está demostrada con el prototipo: el reloj existente se integró por ADMS y por TCP sin cambiar hardware, y el sistema funcionó de punta a punta con datos reales y simulados. Las tecnologías usadas (Odoo, PostgreSQL, Python, Docker) son maduras, de uso amplio y con documentación pública. El área de TI tiene la capacidad para administrar un servidor Linux con Docker. El crecimiento es lineal: agregar un reloj es registrar su IP y número de serie; agregar una sede requiere una VPN o publicar el receptor ADMS con HTTPS.
+La viabilidad técnica está demostrada con el prototipo: el reloj existente se integró por ADMS y por TCP sin cambiar hardware, y el sistema funcionó de punta a punta con datos reales y simulados. Las tecnologías usadas (Odoo, PostgreSQL, Python, Docker) son maduras, de uso amplio y con documentación pública. Con AWS, el área de TI no administra hardware ni centros de datos: bajo el modelo de responsabilidad compartida, AWS protege la infraestructura física y TI se encarga de la configuración, los accesos y los datos, para lo cual el plan incluye capacitación técnica. El crecimiento es lineal: agregar un reloj es registrar su número de serie, y agregar una sede es apuntar su reloj al sistema por VPN o desde una IP autorizada.
 
 ## 7.2 Viabilidad operativa
 
@@ -53,34 +53,46 @@ Para los usuarios el cambio simplifica el trabajo: el empleado marca igual que h
 
 Los costos se estimaron con los siguientes supuestos, que deben confirmarse con cotizaciones:
 
-- Servidor virtual en la nube (2 vCPU, 4 GB de RAM) con respaldos: L 450 al mes.
+- Hospedaje en AWS, nivel Esencial: un servidor EC2, base de datos RDS con respaldos automáticos, almacenamiento y monitoreo, por US$ 40 al mes (unos L 1 060 con un tipo de cambio de L 26,5). Son precios de referencia bajo demanda de la región us-east-1 (Amazon Web Services, s. f.-b), a confirmar con la calculadora de precios de AWS.
 - Tarifa de implementación: L 250 por hora; 80 horas para instalación, configuración, ajustes del piloto y documentación.
 - Costo por hora del analista de planillas, con cargas sociales: L 150.
 - Errores de pago evitados: L 400 por quincena en promedio (pagos en exceso de horas extra o tardanzas no descontadas).
 
-Table: Tabla 13. Costo total de propiedad (TCO) a tres años, en lempiras
+Table: Tabla 14. Niveles de infraestructura en AWS
+
+| Concepto | Esencial (piloto, una sede) | Alta disponibilidad (con sucursales) |
+|---|---|---|
+| Servidores de Odoo | 1 servidor EC2 | 2 servidores EC2 en 2 zonas, con Auto Scaling |
+| Base de datos | RDS en una zona, respaldos automáticos | RDS en dos zonas, con copia en espera |
+| Perímetro | Grupo de seguridad con IP autorizadas | Además WAF, Shield y balanceador |
+| Si falla el servidor | 30 a 60 minutos para restaurar | Sin interrupción |
+| Costo mensual aproximado | US$ 40 (≈ L 1 060) | US$ 220 (≈ L 5 800) |
+
+Para una sola sede de 48 empleados el nivel Esencial es suficiente: la alta disponibilidad costaría unos L 57 000 más al año, más que el impacto de una caída de una hora, durante la cual el reloj conserva las marcas. Al conectar sucursales, una caída afecta a todas las sedes a la vez y aumenta el número de empleados, por lo que en esa fase se recomienda pasar a alta disponibilidad. El costo total de propiedad se calcula con el nivel Esencial (Tabla 15).
+
+Table: Tabla 15. Costo total de propiedad (TCO) a tres años, en lempiras
 
 | Concepto | Año 1 | Año 2 | Año 3 | Total |
 |---|---|---|---|---|
 | Licencias (Odoo Community, pyzk, PostgreSQL) | 0 | 0 | 0 | 0 |
 | Reloj biométrico (existente) | 0 | 0 | 0 | 0 |
-| Hospedaje en la nube (L 450 × 12 meses) | 5 400 | 5 400 | 5 400 | 16 200 |
+| Hospedaje AWS, nivel Esencial (L 1 060 × 12 meses) | 12 720 | 12 720 | 12 720 | 38 160 |
 | Implementación (80 h × L 250) | 20 000 | — | — | 20 000 |
 | Capacitación | 3 000 | 1 000 | — | 4 000 |
 | Soporte y mantenimiento (16 h/año × L 250) | 4 000 | 4 000 | 4 000 | 12 000 |
-| **Total** | **32 400** | **10 400** | **9 400** | **52 200** |
+| **Total** | **39 720** | **17 720** | **16 720** | **74 160** |
 
-Table: Tabla 14. Beneficio estimado y retorno
+Table: Tabla 16. Beneficio estimado y retorno
 
 | Concepto | Año 1 | Año 2 | Año 3 | Total |
 |---|---|---|---|---|
 | Horas liberadas del analista (144 h × L 150) | 21 600 | 21 600 | 21 600 | 64 800 |
 | Errores de pago evitados (24 quincenas × L 400) | 9 600 | 9 600 | 9 600 | 28 800 |
 | **Beneficio total** | **31 200** | **31 200** | **31 200** | **93 600** |
-| Beneficio neto (beneficio − costo) | −1 200 | 20 800 | 21 800 | **41 400** |
-| Beneficio neto acumulado | −1 200 | 19 600 | 41 400 | |
+| Beneficio neto (beneficio − costo) | −8 520 | 13 480 | 14 480 | **19 440** |
+| Beneficio neto acumulado | −8 520 | 4 960 | 19 440 | |
 
-Con estos supuestos, la inversión se recupera a inicios del segundo año y el retorno sobre la inversión a tres años es de 79 % (L 41 400 ÷ L 52 200). Hay además beneficios no cuantificados: menor riesgo de reclamos laborales, evidencia ante auditorías e información diaria para los supervisores. Aun si el ahorro real fuera la mitad del estimado, el proyecto se pagaría dentro de los tres años.
+Con estos supuestos, la inversión se recupera durante el segundo año (alrededor del mes 20) y el retorno sobre la inversión a tres años es de 26 % (L 19 440 ÷ L 74 160). El costo de hospedaje puede bajar entre 30 % y 40 % con un compromiso de uso de uno a tres años (Savings Plans o instancias reservadas). Hay además beneficios no cuantificados: menor riesgo de reclamos laborales, evidencia ante auditorías, información diaria para los supervisores y no tener que comprar, mantener ni reponer un servidor propio. Si el ahorro real fuera un 25 % menor que el estimado, el beneficio a tres años (L 70 200) quedaría cerca del punto de equilibrio; por eso el piloto debe medir la línea base real antes de pasar a producción.
 
 # 8. Riesgos, seguridad y continuidad
 
@@ -88,17 +100,18 @@ Con estos supuestos, la inversión se recupera a inicios del segundo año y el r
 
 Probabilidad (P) e impacto (I) en escala de 1 a 5; nivel = P × I. Un nivel de 12 o más se considera prioritario.
 
-Table: Tabla 15. Matriz de riesgos
+Table: Tabla 17. Matriz de riesgos
 
 | N.º | Riesgo | P | I | Nivel | Respuesta | Responsable |
 |---|---|---|---|---|---|---|
 | R1 | Resistencia del personal al control diario | 3 | 4 | 12 (alto) | Mitigar: reglas publicadas, piloto en paralelo, canal para diferencias | Jefa RR. HH. |
-| R2 | Caída del servidor Odoo | 2 | 5 | 10 | Mitigar: respaldo diario, procedimiento de recuperación; el reloj conserva las marcas | Técnico TI |
-| R3 | Acceso no autorizado a datos de planilla | 2 | 5 | 10 | Mitigar: roles, contraseñas robustas, HTTPS, revisión trimestral de accesos | Jefe de TI |
-| R4 | Cambio de IP del servidor o del reloj corta el ADMS | 3 | 3 | 9 | Mitigar: IP reservadas en el router; la lectura TCP cada 5 min recupera lo que falte | Técnico TI |
+| R2 | Caída del servidor Odoo | 2 | 5 | 10 | Mitigar: respaldos automáticos de RDS y AWS Backup, alarmas de CloudWatch, procedimiento de recuperación; el reloj conserva las marcas | Técnico TI |
+| R3 | Acceso no autorizado a datos de planilla | 2 | 5 | 10 | Mitigar: roles, MFA, IAM con mínimo privilegio, HTTPS, revisión trimestral de accesos | Jefe de TI |
+| R4 | Cambio de IP de una sede o del reloj corta el ADMS | 3 | 3 | 9 | Mitigar: el reloj apunta a un nombre DNS de Route 53; IP reservadas en el router; alerta si un reloj deja de reportar | Técnico TI |
 | R5 | Dependencia de una sola persona que conoce el código | 3 | 3 | 9 | Mitigar: README, bitácora, repositorio y capacitación técnica | Jefe de TI |
 | R6 | Error en las reglas de cálculo | 2 | 4 | 8 | Mitigar: piloto en paralelo de dos quincenas y aprobación de cada período | Analista planillas |
-| R7 | Reloj falso enviando marcas por ADMS | 1 | 4 | 4 | Mitigar: validación por número de serie, red interna o VPN, registro de IP de origen | Jefe de TI |
+| R7 | Reloj falso enviando marcas por ADMS | 1 | 4 | 4 | Mitigar: validación por número de serie, VPN o IP autorizadas en el grupo de seguridad, registro de IP de origen | Jefe de TI |
+| R8 | Costo de nube mayor al previsto | 2 | 2 | 4 | Mitigar: presupuesto con alertas de AWS Budgets y revisión mensual de la factura | Jefe de TI |
 
 ## 8.2 Controles de seguridad
 
@@ -107,25 +120,27 @@ Table: Tabla 15. Matriz de riesgos
 - **Integridad.** Las marcas no se pueden modificar ni borrar desde la aplicación; un período aprobado no se puede recalcular ni eliminar.
 - **Autenticación de dispositivos.** El receptor ADMS solo acepta datos de relojes registrados por número de serie y con la opción ADMS activa; los demás reciben un rechazo y quedan en el registro del servidor.
 - **Registro y auditoría.** Historial de sincronizaciones (canal, resultado, marcas, duración, usuario, IP de origen) y seguimiento de cambios de estado de cada período.
+- **Infraestructura en AWS.** Odoo y la base de datos están en subredes privadas de una VPC, sin acceso directo desde internet, y los grupos de seguridad solo permiten el tráfico necesario. El punto de entrada tiene WAF y Shield. Los datos van cifrados en tránsito (TLS, con certificados de ACM) y en reposo (KMS) en la base de datos, los archivos y los respaldos. La consola de AWS usa MFA e IAM con mínimo privilegio, y CloudTrail y GuardDuty dan auditoría y detección de amenazas. Bajo el modelo de responsabilidad compartida, AWS protege la infraestructura física y la organización su configuración, accesos y datos.
 - **Protección de datos personales.** Las evidencias publicadas están anonimizadas; el número de serie del reloj no se publica. En producción las contraseñas de demostración se cambian y el acceso se hace por HTTPS.
 
 ## 8.3 Respaldos y recuperación
 
-- **Respaldo diario** de la base de datos PostgreSQL (`pg_dump`) a un almacenamiento distinto del servidor, con retención de 30 días, y respaldo semanal del volumen de archivos de Odoo.
+- **Respaldos automáticos de RDS** que permiten restaurar la base de datos a cualquier minuto de los últimos 7 días, más una copia diaria con AWS Backup, retenida 30 días y copiada a otra región.
+- **Archivos de Odoo** en EFS, con copia diaria en AWS Backup.
 - **Prueba de restauración** mensual en un entorno de prueba levantado con el mismo `docker-compose.yml`.
-- **Objetivos:** punto de recuperación (RPO) de 24 horas para la base de datos y tiempo de recuperación (RTO) de 4 horas. Las marcas posteriores al último respaldo no se pierden: el reloj las conserva en su memoria y se recuperan con una sincronización TCP.
+- **Objetivos:** punto de recuperación (RPO) de 5 minutos para la base de datos. El tiempo de recuperación (RTO) es de 1 hora en el nivel Esencial y de minutos en alta disponibilidad, donde la base pasa sola a su copia en espera en uno o dos minutos. Ante la pérdida de toda una región, el RTO es de 4 horas con las copias en otra región. Las marcas posteriores al último respaldo no se pierden: el reloj las conserva en su memoria y las reenvía.
 
 ## 8.4 Atención de incidentes
 
 1. **Detección:** el estado del reloj pasa a «Error» y el historial muestra sincronizaciones fallidas; el campo *Último contacto ADMS* deja de actualizarse.
-2. **Diagnóstico:** el técnico verifica red (ping al reloj), servicio (contenedores activos) y firewall (puerto 8069).
+2. **Diagnóstico:** el técnico verifica la red de la sede y la VPN, el estado del servicio y las alarmas en CloudWatch, y los grupos de seguridad.
 3. **Contención:** si el servidor no está disponible, el reloj sigue guardando marcas; si no hay red, se usa la importación USB.
 4. **Recuperación:** restaurar el servicio o el respaldo y ejecutar *Sincronizar* para recuperar las marcas pendientes.
 5. **Cierre:** registrar la causa y la solución en la bitácora. Este procedimiento se aplicó durante el desarrollo, cuando el reloj perdió la conexión al configurar el ADMS.
 
 # 9. Indicadores (KPI)
 
-Table: Tabla 16. Indicadores de desempeño
+Table: Tabla 18. Indicadores de desempeño
 
 | Indicador | Fórmula | Línea base | Meta | Frecuencia | Responsable |
 |---|---|---|---|---|---|
@@ -136,9 +151,9 @@ Table: Tabla 16. Indicadores de desempeño
 | Latencia de captura | Promedio de (hora de registro en Odoo − hora de la marca) | No aplica (manual) | ≤ 60 s | Mensual | Técnico TI |
 | Puntualidad | Días puntuales ÷ días laborados × 100 | Se mide en el piloto | +5 puntos en 6 meses | Mensual | Supervisores |
 
-Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo de origen de cada marca y fecha de registro); el 6, con el reporte de incidencias. En el prototipo, la latencia medida fue de 1,6 s y el 100 % de las marcas del reloj real se capturó sin intervención manual. La línea base de los indicadores 1 y 2 se medirá con datos reales durante la fase de preparación (Tabla 11).
+Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo de origen de cada marca y fecha de registro); el 6, con el reporte de incidencias. En el prototipo, la latencia medida fue de 1,6 s y el 100 % de las marcas del reloj real se capturó sin intervención manual. La línea base de los indicadores 1 y 2 se medirá con datos reales durante la fase de preparación (Tabla 12).
 
-**Gobierno de los indicadores.** El jefe de TI consolida los indicadores cada mes y los presenta a la Gerencia Administrativa junto con la jefa de RR. HH. (Tabla 7), lo que da seguimiento al objetivo MEA01 de COBIT 2019 (supervisión del desempeño).
+**Gobierno de los indicadores.** El jefe de TI consolida los indicadores cada mes y los presenta a la Gerencia Administrativa junto con la jefa de RR. HH. (Tabla 8), lo que da seguimiento al objetivo MEA01 de COBIT 2019 (supervisión del desempeño).
 
 # 10. Conclusiones y recomendaciones
 
@@ -146,19 +161,23 @@ Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo 
 
 1. **El problema era de integración, no de falta de sistemas.** La organización ya tenía un reloj biométrico confiable; el riesgo estaba en el traslado manual de sus datos. AsistenciaERP elimina ese traslado.
 2. **Los objetivos 1, 2 y 3 se cumplieron en el prototipo.** Las marcas llegan solas a Odoo (1,6 s con el reloj real), el cálculo coincidió al 100 % con una verificación independiente y la integridad de los datos se comprobó con pruebas de acceso. Se aprobaron 13 de 13 pruebas.
-3. **La propuesta original se cumplió, con una decisión justificada.** La sincronización en tiempo real se logró con el protocolo ADMS del propio reloj. El único cambio fue usar Odoo local para el prototipo, por las limitaciones técnicas explicadas en la sección 4.2; la arquitectura de producción sí es en la nube.
-4. **La solución es viable y de bajo costo.** No requiere licencias ni hardware nuevo; con supuestos conservadores, la inversión se recupera en el segundo año.
+3. **La propuesta original se cumplió, con una decisión justificada.** La sincronización en tiempo real se logró con el protocolo ADMS del propio reloj. El único cambio fue usar Odoo local para el prototipo, por las limitaciones técnicas explicadas en la sección 4.2; la arquitectura de producción sí es en la nube, en AWS (sección 4.2).
+4. **La solución es viable y de costo moderado.** No requiere licencias ni hardware nuevo. Con hospedaje en AWS en el nivel Esencial, la inversión se recupera durante el segundo año, y la organización deja de depender de un servidor propio.
 5. **La continuidad está pensada desde el diseño.** Tres vías de captura con deduplicación, la memoria del reloj y los respaldos permiten que ninguna marca se pierda ante fallas de red o del servidor. Se comprobó durante el desarrollo, con un corte real de red.
 
 ## 10.2 Recomendaciones y siguientes pasos
 
 1. **Aprobar el piloto** de dos quincenas en el área de bodega a partir de enero de 2027, en paralelo con el proceso actual.
 2. **Medir la línea base real** de tiempo y errores durante la preparación, para reemplazar las estimaciones de este informe.
-3. **Reservar IP fijas** para el reloj y el servidor, y desplegar el servidor de producción con HTTPS y respaldos diarios antes del piloto.
+3. **Desplegar el nivel Esencial en AWS** antes del piloto, con HTTPS, respaldos automáticos, alarmas y la VPN o lista de IP autorizadas para el reloj. Pasar a alta disponibilidad al conectar sucursales.
 4. **Ampliar el módulo** en una segunda fase con permisos, vacaciones e incapacidades (justificación de ausencias) y con la integración a la nómina legal completa.
 5. **Documentar y transferir el conocimiento** al técnico de TI para reducir la dependencia de una sola persona.
 
 # Referencias
+
+Amazon Web Services. (s. f.-a). *AWS Well-Architected Framework*. Recuperado el 8 de diciembre de 2026, de https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+
+Amazon Web Services. (s. f.-b). *AWS Pricing Calculator*. Recuperado el 8 de diciembre de 2026, de https://calculator.aws/
 
 AXELOS. (2019). *ITIL Foundation: ITIL 4 edition*. TSO.
 
@@ -186,7 +205,7 @@ PostgreSQL Global Development Group. (2024). *PostgreSQL 16 documentation*. Recu
 
 ## Anexo A. Manual de usuario breve
 
-**Ingreso.** Abrir el navegador en la dirección del servidor (en el prototipo, http://localhost:8069) e ingresar con usuario y contraseña. Usuarios de prueba: `jefa.rrhh`, `asistente.rrhh` y `rrhh.demo`, todos con contraseña `Demo2026!` (Tabla 8).
+**Ingreso.** Abrir el navegador en la dirección del servidor (en el prototipo, http://localhost:8069) e ingresar con usuario y contraseña. Usuarios de prueba: `jefa.rrhh`, `asistente.rrhh` y `rrhh.demo`, todos con contraseña `Demo2026!` (Tabla 9).
 
 **Calcular una quincena (Asistente de RR. HH.).**
 
@@ -231,7 +250,7 @@ Las evidencias completas están en la carpeta `evidencias/` del repositorio http
 
 ## Anexo C. Estructura del código fuente
 
-Table: Tabla 17. Archivos principales del módulo
+Table: Tabla 19. Archivos principales del módulo
 
 | Archivo | Contenido |
 |---|---|

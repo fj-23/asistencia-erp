@@ -110,7 +110,7 @@ caja(d, 40, 500, 420, 200, "Memoria USB",
      "Archivo attlog.dat (contingencia sin red)", GREY, GREY_B)
 # servidor
 d.rounded_rectangle((640, 110, 1960, 1000), 24, fill=(243, 245, 249), outline=GREY_B, width=3)
-d.text((670, 130), "Servidor (prototipo: Docker en equipo local · producción: VPS en la nube)",
+d.text((670, 130), "Servidor (prototipo: Docker en equipo local · producción: AWS)",
        font=font(24, True), fill=MUTED)
 caja(d, 680, 190, 600, 250, "Receptor ADMS /iclock/*",
      "Controlador HTTP en Odoo. Valida el número de serie, recibe ATTLOG y OPERLOG, responde latidos.",
@@ -124,7 +124,7 @@ caja(d, 1340, 190, 580, 470, "Módulo asistencia_erp (Odoo 17)",
      "Calcular → Aprobar · roles Analista / Administrador · reportes · integración con hr.attendance "
      "y hr.employee · API XML-RPC.", (226, 231, 240), NAVY)
 caja(d, 1340, 700, 580, 160, "PostgreSQL 16",
-     "Base de datos · respaldo diario en producción.", GREY, GREY_B)
+     "Base de datos · en producción, Amazon RDS.", GREY, GREY_B)
 flecha(d, 460, 230, 680, 290, PAIN_B)
 d.text((470, 150), "ADMS (HTTP push)", font=font(20, True), fill=PAIN_B)
 flecha(d, 680, 560, 460, 330, GAIN_B)
