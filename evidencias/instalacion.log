@@ -1,0 +1,564 @@
+ Container asistencia_db Running 
+ Container proyectofundamentos-odoo-run-d7f5d8395bfb Creating 
+ Container proyectofundamentos-odoo-run-d7f5d8395bfb Created 
+2026-12-09 01:07:56,189 1 INFO ? odoo: Odoo version 17.0-20260908 
+2026-12-09 01:07:56,189 1 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-12-09 01:07:56,189 1 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/addons/17.0', '/mnt/extra-addons'] 
+2026-12-09 01:07:56,189 1 INFO ? odoo: database: odoo@db:5432 
+2026-12-09 01:07:56,543 1 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2026-12-09 01:07:56,945 1 INFO asistencia odoo.modules.loading: init db 
+2026-12-09 01:07:58,989 1 INFO asistencia odoo.modules.loading: loading 1 modules... 
+2026-12-09 01:07:58,989 1 INFO asistencia odoo.modules.loading: Loading module base (1/1) 
+2026-12-09 01:07:59,010 1 INFO asistencia odoo.modules.registry: module base: creating or updating database tables 
+2026-12-09 01:08:01,095 1 INFO asistencia odoo.models: Prepare computation of ir.module.module.menus_by_module 
+2026-12-09 01:08:01,095 1 INFO asistencia odoo.models: Prepare computation of ir.module.module.reports_by_module 
+2026-12-09 01:08:01,095 1 INFO asistencia odoo.models: Prepare computation of ir.module.module.views_by_module 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.user_id 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.commercial_partner_id 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.complete_name 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.company_registry 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.commercial_company_name 
+2026-12-09 01:08:01,920 1 INFO asistencia odoo.models: Prepare computation of res.partner.partner_share 
+2026-12-09 01:08:02,175 1 INFO asistencia odoo.models: Prepare computation of res.currency.decimal_places 
+2026-12-09 01:08:02,268 1 INFO asistencia odoo.models: Prepare computation of res.company.uses_default_logo 
+2026-12-09 01:08:02,268 1 INFO asistencia odoo.models: Prepare computation of res.company.logo_web 
+2026-12-09 01:08:02,287 1 INFO asistencia odoo.models: Computing parent_path for table res_company... 
+2026-12-09 01:08:02,415 1 INFO asistencia odoo.models: Prepare computation of res.users.signature 
+2026-12-09 01:08:02,415 1 INFO asistencia odoo.models: Prepare computation of res.users.share 
+2026-12-09 01:08:04,909 1 INFO asistencia odoo.modules.loading: loading base/data/res_bank.xml 
+2026-12-09 01:08:04,918 1 INFO asistencia odoo.modules.loading: loading base/data/res.lang.csv 
+2026-12-09 01:08:04,952 1 INFO asistencia odoo.modules.loading: loading base/data/res_lang_data.xml 
+2026-12-09 01:08:05,003 1 INFO asistencia odoo.modules.loading: loading base/data/res_partner_data.xml 
+2026-12-09 01:08:05,066 1 INFO asistencia odoo.modules.loading: loading base/data/res_currency_data.xml 
+2026-12-09 01:08:05,576 1 INFO asistencia odoo.modules.loading: loading base/data/res_company_data.xml 
+2026-12-09 01:08:05,595 1 INFO asistencia odoo.modules.loading: loading base/data/res_users_data.xml 
+2026-12-09 01:08:06,463 1 INFO asistencia odoo.modules.loading: loading base/data/report_paperformat_data.xml 
+2026-12-09 01:08:06,481 1 INFO asistencia odoo.modules.loading: loading base/data/res_country_data.xml 
+2026-12-09 01:08:07,044 1 INFO asistencia odoo.modules.loading: loading base/data/ir_demo_data.xml 
+2026-12-09 01:08:07,060 1 INFO asistencia odoo.modules.loading: loading base/security/base_groups.xml 
+2026-12-09 01:08:07,504 1 INFO asistencia odoo.modules.loading: loading base/security/base_security.xml 
+2026-12-09 01:08:07,644 1 INFO asistencia odoo.modules.loading: loading base/views/base_menus.xml 
+2026-12-09 01:08:07,755 1 INFO asistencia odoo.modules.loading: loading base/views/decimal_precision_views.xml 
+2026-12-09 01:08:07,803 1 INFO asistencia odoo.modules.loading: loading base/views/res_config_views.xml 
+2026-12-09 01:08:07,822 1 INFO asistencia odoo.modules.loading: loading base/data/res.country.state.csv 
+2026-12-09 01:08:09,116 1 INFO asistencia odoo.modules.loading: loading base/views/ir_actions_views.xml 
+2026-12-09 01:08:09,259 1 INFO asistencia odoo.modules.loading: loading base/views/ir_asset_views.xml 
+2026-12-09 01:08:09,292 1 INFO asistencia odoo.modules.loading: loading base/views/ir_config_parameter_views.xml 
+2026-12-09 01:08:09,319 1 INFO asistencia odoo.modules.loading: loading base/views/ir_cron_views.xml 
+2026-12-09 01:08:09,378 1 INFO asistencia odoo.modules.loading: loading base/views/ir_cron_trigger_views.xml 
+2026-12-09 01:08:09,419 1 INFO asistencia odoo.modules.loading: loading base/views/ir_filters_views.xml 
+2026-12-09 01:08:09,444 1 INFO asistencia odoo.modules.loading: loading base/views/ir_mail_server_views.xml 
+2026-12-09 01:08:09,476 1 INFO asistencia odoo.modules.loading: loading base/views/ir_model_views.xml 
+2026-12-09 01:08:09,638 1 INFO asistencia odoo.modules.loading: loading base/views/ir_attachment_views.xml 
+2026-12-09 01:08:09,658 1 INFO asistencia odoo.modules.loading: loading base/views/ir_rule_views.xml 
+2026-12-09 01:08:09,711 1 INFO asistencia odoo.modules.loading: loading base/views/ir_sequence_views.xml 
+2026-12-09 01:08:09,745 1 INFO asistencia odoo.modules.loading: loading base/views/ir_ui_menu_views.xml 
+2026-12-09 01:08:09,802 1 INFO asistencia odoo.modules.loading: loading base/views/ir_ui_view_views.xml 
+2026-12-09 01:08:09,869 1 INFO asistencia odoo.modules.loading: loading base/views/ir_default_views.xml 
+2026-12-09 01:08:09,913 1 INFO asistencia odoo.modules.loading: loading base/data/ir_cron_data.xml 
+2026-12-09 01:08:09,943 1 INFO asistencia odoo.modules.loading: loading base/report/ir_model_report.xml 
+2026-12-09 01:08:09,957 1 INFO asistencia odoo.modules.loading: loading base/report/ir_model_templates.xml 
+2026-12-09 01:08:09,973 1 INFO asistencia odoo.modules.loading: loading base/views/ir_logging_views.xml 
+2026-12-09 01:08:10,013 1 INFO asistencia odoo.modules.loading: loading base/views/ir_qweb_widget_templates.xml 
+2026-12-09 01:08:10,035 1 INFO asistencia odoo.modules.loading: loading base/views/ir_module_views.xml 
+2026-12-09 01:08:10,125 1 INFO asistencia odoo.modules.loading: loading base/data/ir_module_category_data.xml 
+2026-12-09 01:08:10,221 1 INFO asistencia odoo.modules.loading: loading base/data/ir_module_module.xml 
+2026-12-09 01:08:10,353 1 INFO asistencia odoo.modules.loading: loading base/report/ir_module_reports.xml 
+2026-12-09 01:08:10,372 1 INFO asistencia odoo.modules.loading: loading base/report/ir_module_report_templates.xml 
+2026-12-09 01:08:10,382 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_module_update_views.xml 
+2026-12-09 01:08:10,399 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_language_install_views.xml 
+2026-12-09 01:08:10,429 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_import_language_views.xml 
+2026-12-09 01:08:10,455 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_module_upgrade_views.xml 
+2026-12-09 01:08:10,482 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_module_uninstall_views.xml 
+2026-12-09 01:08:10,502 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_export_language_views.xml 
+2026-12-09 01:08:10,529 1 INFO asistencia odoo.modules.loading: loading base/wizard/base_partner_merge_views.xml 
+2026-12-09 01:08:10,557 1 INFO asistencia odoo.modules.loading: loading base/data/ir_demo_failure_data.xml 
+2026-12-09 01:08:10,598 1 INFO asistencia odoo.modules.loading: loading base/views/ir_profile_views.xml 
+2026-12-09 01:08:10,636 1 INFO asistencia odoo.modules.loading: loading base/views/res_company_views.xml 
+2026-12-09 01:08:10,698 1 INFO asistencia odoo.modules.loading: loading base/views/res_lang_views.xml 
+2026-12-09 01:08:10,737 1 INFO asistencia odoo.modules.loading: loading base/views/res_partner_views.xml 
+2026-12-09 01:08:10,848 1 INFO asistencia odoo.modules.loading: loading base/views/res_bank_views.xml 
+2026-12-09 01:08:10,885 1 INFO asistencia odoo.modules.loading: loading base/views/res_country_views.xml 
+2026-12-09 01:08:10,967 1 INFO asistencia odoo.modules.loading: loading base/views/res_currency_views.xml 
+2026-12-09 01:08:11,047 1 INFO asistencia odoo.modules.loading: loading base/views/res_users_views.xml 
+2026-12-09 01:08:11,186 1 INFO asistencia odoo.modules.loading: loading base/views/res_users_identitycheck_views.xml 
+2026-12-09 01:08:11,216 1 INFO asistencia odoo.modules.loading: loading base/views/ir_property_views.xml 
+2026-12-09 01:08:11,265 1 INFO asistencia odoo.modules.loading: loading base/views/res_config_settings_views.xml 
+2026-12-09 01:08:11,290 1 INFO asistencia odoo.modules.loading: loading base/views/report_paperformat_views.xml 
+2026-12-09 01:08:11,359 1 INFO asistencia odoo.modules.loading: loading base/security/ir.model.access.csv 
+2026-12-09 01:08:11,508 1 INFO asistencia odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_419 
+2026-12-09 01:08:11,508 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_419 
+2026-12-09 01:08:11,835 1 INFO asistencia odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es_419.po for language es_419 
+2026-12-09 01:08:11,835 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es_419.po for language es_419 
+2026-12-09 01:08:12,471 1 INFO asistencia odoo.modules.loading: Module base loaded in 13.48s, 7977 queries (+7977 other) 
+2026-12-09 01:08:12,471 1 INFO asistencia odoo.modules.loading: 1 modules loaded in 13.48s, 7977 queries (+7977 extra) 
+2026-12-09 01:08:12,507 1 INFO asistencia odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_419 
+2026-12-09 01:08:12,507 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es.po for language es_419 
+2026-12-09 01:08:12,859 1 INFO asistencia odoo.addons.base.models.ir_module: module base: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es_419.po for language es_419 
+2026-12-09 01:08:12,859 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base/i18n/es_419.po for language es_419 
+2026-12-09 01:08:13,477 1 INFO asistencia odoo.modules.loading: updating modules list 
+2026-12-09 01:08:13,478 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-12-09 01:08:13,975 1 INFO asistencia odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['AsistenciaERP - Tiempo y Pre-nómina'] to user __system__ #1 via n/a 
+2026-12-09 01:08:14,144 1 INFO asistencia odoo.modules.loading: loading 32 modules... 
+2026-12-09 01:08:14,144 1 INFO asistencia odoo.modules.loading: Loading module web (2/32) 
+2026-12-09 01:08:14,163 1 INFO asistencia odoo.modules.registry: module web: creating or updating database tables 
+2026-12-09 01:08:14,498 1 INFO asistencia odoo.modules.loading: loading web/security/ir.model.access.csv 
+2026-12-09 01:08:14,517 1 INFO asistencia odoo.modules.loading: loading web/views/webclient_templates.xml 
+2026-12-09 01:08:14,578 1 INFO asistencia odoo.modules.loading: loading web/views/report_templates.xml 
+2026-12-09 01:08:14,648 1 INFO asistencia odoo.modules.loading: loading web/views/base_document_layout_views.xml 
+2026-12-09 01:08:14,665 1 INFO asistencia odoo.modules.loading: loading web/views/partner_view.xml 
+2026-12-09 01:08:14,679 1 INFO asistencia odoo.modules.loading: loading web/views/speedscope_template.xml 
+2026-12-09 01:08:14,685 1 INFO asistencia odoo.modules.loading: loading web/views/neutralize_views.xml 
+2026-12-09 01:08:14,699 1 INFO asistencia odoo.modules.loading: loading web/data/ir_attachment.xml 
+2026-12-09 01:08:14,706 1 INFO asistencia odoo.modules.loading: loading web/data/report_layout.xml 
+2026-12-09 01:08:14,763 1 INFO asistencia odoo.addons.base.models.ir_module: module web: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es.po for language es_419 
+2026-12-09 01:08:14,763 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es.po for language es_419 
+2026-12-09 01:08:14,992 1 INFO asistencia odoo.addons.base.models.ir_module: module web: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es_419.po for language es_419 
+2026-12-09 01:08:14,992 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web/i18n/es_419.po for language es_419 
+2026-12-09 01:08:15,326 1 INFO asistencia odoo.modules.loading: Module web loaded in 1.18s, 1005 queries (+1005 other) 
+2026-12-09 01:08:15,326 1 INFO asistencia odoo.modules.loading: Loading module auth_totp (3/32) 
+2026-12-09 01:08:15,455 1 INFO asistencia odoo.modules.registry: module auth_totp: creating or updating database tables 
+2026-12-09 01:08:15,667 1 INFO asistencia odoo.modules.loading: loading auth_totp/security/security.xml 
+2026-12-09 01:08:15,726 1 INFO asistencia odoo.modules.loading: loading auth_totp/security/ir.model.access.csv 
+2026-12-09 01:08:15,745 1 INFO asistencia odoo.modules.loading: loading auth_totp/data/ir_action_data.xml 
+2026-12-09 01:08:15,756 1 INFO asistencia odoo.modules.loading: loading auth_totp/views/res_users_views.xml 
+2026-12-09 01:08:15,810 1 INFO asistencia odoo.modules.loading: loading auth_totp/views/templates.xml 
+2026-12-09 01:08:15,823 1 INFO asistencia odoo.modules.loading: loading auth_totp/wizard/auth_totp_wizard_views.xml 
+2026-12-09 01:08:15,843 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_totp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es.po for language es_419 
+2026-12-09 01:08:15,844 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es.po for language es_419 
+2026-12-09 01:08:15,857 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_totp: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es_419.po for language es_419 
+2026-12-09 01:08:15,857 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp/i18n/es_419.po for language es_419 
+2026-12-09 01:08:15,890 1 INFO asistencia odoo.modules.loading: Module auth_totp loaded in 0.56s, 185 queries (+185 other) 
+2026-12-09 01:08:15,890 1 INFO asistencia odoo.modules.loading: Loading module barcodes (4/32) 
+2026-12-09 01:08:15,911 1 INFO asistencia odoo.modules.registry: module barcodes: creating or updating database tables 
+2026-12-09 01:08:15,999 1 INFO asistencia odoo.modules.loading: loading barcodes/data/barcodes_data.xml 
+2026-12-09 01:08:16,027 1 INFO asistencia odoo.modules.loading: loading barcodes/views/barcodes_view.xml 
+2026-12-09 01:08:16,070 1 INFO asistencia odoo.modules.loading: loading barcodes/security/ir.model.access.csv 
+2026-12-09 01:08:16,109 1 INFO asistencia odoo.addons.base.models.ir_module: module barcodes: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es.po for language es_419 
+2026-12-09 01:08:16,109 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es.po for language es_419 
+2026-12-09 01:08:16,142 1 INFO asistencia odoo.addons.base.models.ir_module: module barcodes: loading translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es_419.po for language es_419 
+2026-12-09 01:08:16,143 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/barcodes/i18n/es_419.po for language es_419 
+2026-12-09 01:08:16,197 1 INFO asistencia odoo.modules.loading: Module barcodes loaded in 0.31s, 145 queries (+145 other) 
+2026-12-09 01:08:16,197 1 INFO asistencia odoo.modules.loading: Loading module base_import (5/32) 
+2026-12-09 01:08:16,312 1 INFO asistencia odoo.modules.registry: module base_import: creating or updating database tables 
+2026-12-09 01:08:16,948 1 INFO asistencia odoo.modules.loading: loading base_import/security/ir.model.access.csv 
+2026-12-09 01:08:16,965 1 INFO asistencia odoo.addons.base.models.ir_module: module base_import: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es.po for language es_419 
+2026-12-09 01:08:16,966 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es.po for language es_419 
+2026-12-09 01:08:16,987 1 INFO asistencia odoo.addons.base.models.ir_module: module base_import: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es_419.po for language es_419 
+2026-12-09 01:08:16,987 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,023 1 INFO asistencia odoo.modules.loading: Module base_import loaded in 0.83s, 825 queries (+825 other) 
+2026-12-09 01:08:17,024 1 INFO asistencia odoo.modules.loading: Loading module base_import_module (6/32) 
+2026-12-09 01:08:17,055 1 INFO asistencia odoo.modules.registry: module base_import_module: creating or updating database tables 
+2026-12-09 01:08:17,147 1 INFO asistencia odoo.modules.loading: loading base_import_module/security/ir.model.access.csv 
+2026-12-09 01:08:17,161 1 INFO asistencia odoo.modules.loading: loading base_import_module/views/base_import_module_view.xml 
+2026-12-09 01:08:17,176 1 INFO asistencia odoo.modules.loading: loading base_import_module/views/ir_module_views.xml 
+2026-12-09 01:08:17,213 1 INFO asistencia odoo.addons.base.models.ir_module: module base_import_module: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es.po for language es_419 
+2026-12-09 01:08:17,213 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es.po for language es_419 
+2026-12-09 01:08:17,233 1 INFO asistencia odoo.addons.base.models.ir_module: module base_import_module: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,233 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_import_module/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,271 1 INFO asistencia odoo.modules.loading: Module base_import_module loaded in 0.25s, 163 queries (+163 other) 
+2026-12-09 01:08:17,271 1 INFO asistencia odoo.modules.loading: Loading module base_setup (7/32) 
+2026-12-09 01:08:17,300 1 INFO asistencia odoo.modules.registry: module base_setup: creating or updating database tables 
+2026-12-09 01:08:17,341 1 INFO asistencia odoo.modules.loading: loading base_setup/data/base_setup_data.xml 
+2026-12-09 01:08:17,362 1 INFO asistencia odoo.modules.loading: loading base_setup/views/res_config_settings_views.xml 
+2026-12-09 01:08:17,413 1 INFO asistencia odoo.modules.loading: loading base_setup/views/res_partner_views.xml 
+2026-12-09 01:08:17,444 1 INFO asistencia odoo.addons.base.models.ir_module: module base_setup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es.po for language es_419 
+2026-12-09 01:08:17,444 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es.po for language es_419 
+2026-12-09 01:08:17,458 1 INFO asistencia odoo.addons.base.models.ir_module: module base_setup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,458 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_setup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,486 1 INFO asistencia odoo.modules.loading: Module base_setup loaded in 0.21s, 151 queries (+151 other) 
+2026-12-09 01:08:17,486 1 INFO asistencia odoo.modules.loading: Loading module bus (8/32) 
+2026-12-09 01:08:17,526 1 INFO asistencia odoo.modules.registry: module bus: creating or updating database tables 
+2026-12-09 01:08:17,637 1 INFO asistencia odoo.modules.loading: loading bus/security/ir.model.access.csv 
+2026-12-09 01:08:17,662 1 INFO asistencia odoo.addons.base.models.ir_module: module bus: loading translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es.po for language es_419 
+2026-12-09 01:08:17,662 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es.po for language es_419 
+2026-12-09 01:08:17,674 1 INFO asistencia odoo.addons.base.models.ir_module: module bus: loading translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,674 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/bus/i18n/es_419.po for language es_419 
+2026-12-09 01:08:17,685 1 INFO asistencia odoo.modules.loading: Module bus loaded in 0.20s, 123 queries (+123 other) 
+2026-12-09 01:08:17,685 1 INFO asistencia odoo.modules.loading: Loading module resource (9/32) 
+2026-12-09 01:08:17,728 1 INFO asistencia odoo.modules.registry: module resource: creating or updating database tables 
+2026-12-09 01:08:18,144 1 INFO asistencia odoo.modules.loading: loading resource/data/resource_data.xml 
+2026-12-09 01:08:18,190 1 INFO asistencia odoo.modules.loading: loading resource/security/ir.model.access.csv 
+2026-12-09 01:08:18,206 1 INFO asistencia odoo.modules.loading: loading resource/security/resource_security.xml 
+2026-12-09 01:08:18,247 1 INFO asistencia odoo.modules.loading: loading resource/views/resource_resource_views.xml 
+2026-12-09 01:08:18,279 1 INFO asistencia odoo.modules.loading: loading resource/views/resource_calendar_leaves_views.xml 
+2026-12-09 01:08:18,319 1 INFO asistencia odoo.modules.loading: loading resource/views/resource_calendar_attendance_views.xml 
+2026-12-09 01:08:18,328 1 INFO asistencia odoo.modules.loading: loading resource/views/resource_calendar_views.xml 
+2026-12-09 01:08:18,343 1 INFO asistencia odoo.modules.loading: loading resource/views/menuitems.xml 
+2026-12-09 01:08:18,380 1 INFO asistencia odoo.addons.base.models.ir_module: module resource: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es.po for language es_419 
+2026-12-09 01:08:18,380 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es.po for language es_419 
+2026-12-09 01:08:18,390 1 INFO asistencia odoo.addons.base.models.ir_module: module resource: loading translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es_419.po for language es_419 
+2026-12-09 01:08:18,390 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/resource/i18n/es_419.po for language es_419 
+2026-12-09 01:08:18,431 1 INFO asistencia odoo.modules.loading: Module resource loaded in 0.75s, 419 queries (+419 other) 
+2026-12-09 01:08:18,431 1 INFO asistencia odoo.modules.loading: Loading module web_hierarchy (10/32) 
+2026-12-09 01:08:18,499 1 INFO asistencia odoo.modules.registry: module web_hierarchy: creating or updating database tables 
+2026-12-09 01:08:18,868 1 INFO asistencia odoo.addons.base.models.ir_module: module web_hierarchy: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_hierarchy/i18n/es.po for language es_419 
+2026-12-09 01:08:18,868 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_hierarchy/i18n/es.po for language es_419 
+2026-12-09 01:08:18,883 1 INFO asistencia odoo.addons.base.models.ir_module: module web_hierarchy: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_hierarchy/i18n/es_419.po for language es_419 
+2026-12-09 01:08:18,883 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_hierarchy/i18n/es_419.po for language es_419 
+2026-12-09 01:08:18,895 1 INFO asistencia odoo.modules.loading: Module web_hierarchy loaded in 0.46s, 835 queries (+835 other) 
+2026-12-09 01:08:18,895 1 INFO asistencia odoo.modules.loading: Loading module web_tour (11/32) 
+2026-12-09 01:08:18,929 1 INFO asistencia odoo.modules.registry: module web_tour: creating or updating database tables 
+2026-12-09 01:08:18,983 1 INFO asistencia odoo.modules.loading: loading web_tour/security/ir.model.access.csv 
+2026-12-09 01:08:18,998 1 INFO asistencia odoo.modules.loading: loading web_tour/security/ir.rule.csv 
+2026-12-09 01:08:19,014 1 INFO asistencia odoo.modules.loading: loading web_tour/views/tour_views.xml 
+2026-12-09 01:08:19,041 1 INFO asistencia odoo.addons.base.models.ir_module: module web_tour: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es.po for language es_419 
+2026-12-09 01:08:19,041 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es.po for language es_419 
+2026-12-09 01:08:19,108 1 INFO asistencia odoo.addons.base.models.ir_module: module web_tour: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es_419.po for language es_419 
+2026-12-09 01:08:19,108 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_tour/i18n/es_419.po for language es_419 
+2026-12-09 01:08:19,185 1 INFO asistencia odoo.modules.loading: Module web_tour loaded in 0.29s, 111 queries (+111 other) 
+2026-12-09 01:08:19,185 1 INFO asistencia odoo.modules.loading: Loading module iap (12/32) 
+2026-12-09 01:08:19,239 1 INFO asistencia odoo.modules.registry: module iap: creating or updating database tables 
+2026-12-09 01:08:19,434 1 INFO asistencia odoo.modules.loading: loading iap/security/ir.model.access.csv 
+2026-12-09 01:08:19,476 1 INFO asistencia odoo.modules.loading: loading iap/security/ir_rule.xml 
+2026-12-09 01:08:19,491 1 INFO asistencia odoo.modules.loading: loading iap/views/iap_views.xml 
+2026-12-09 01:08:19,534 1 INFO asistencia odoo.modules.loading: loading iap/views/res_config_settings.xml 
+2026-12-09 01:08:19,570 1 INFO asistencia odoo.addons.base.models.ir_module: module iap: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es.po for language es_419 
+2026-12-09 01:08:19,570 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es.po for language es_419 
+2026-12-09 01:08:19,595 1 INFO asistencia odoo.addons.base.models.ir_module: module iap: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es_419.po for language es_419 
+2026-12-09 01:08:19,596 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap/i18n/es_419.po for language es_419 
+2026-12-09 01:08:19,659 1 INFO asistencia odoo.modules.loading: Module iap loaded in 0.47s, 159 queries (+159 other) 
+2026-12-09 01:08:19,659 1 INFO asistencia odoo.modules.loading: Loading module mail (13/32) 
+2026-12-09 01:08:19,805 1 INFO asistencia odoo.modules.registry: module mail: creating or updating database tables 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.partner_ids 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.template_id 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_type_id 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_user_id 
+2026-12-09 01:08:21,185 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.mail_post_method 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_summary 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_date_deadline_range_type 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_user_type 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_user_field_name 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.activity_note 
+2026-12-09 01:08:21,186 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.mail_post_autofollow 
+2026-12-09 01:08:21,241 1 INFO asistencia odoo.models: Prepare computation of res.company.email_primary_color 
+2026-12-09 01:08:21,241 1 INFO asistencia odoo.models: Prepare computation of res.company.email_secondary_color 
+2026-12-09 01:08:21,269 1 INFO asistencia odoo.models: Prepare computation of res.users.notification_type 
+2026-12-09 01:08:21,795 1 INFO asistencia odoo.models: Prepare computation of res.partner.email_normalized 
+<string>:38: (ERROR/3) Unexpected indentation.
+<string>:43: (WARNING/2) Block quote ends without a blank line; unexpected unindent.
+2026-12-09 01:08:23,924 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_groups.xml 
+2026-12-09 01:08:24,009 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_activity_schedule_views.xml 
+2026-12-09 01:08:24,030 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_blacklist_remove_views.xml 
+2026-12-09 01:08:24,045 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_compose_message_views.xml 
+2026-12-09 01:08:24,060 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_resend_message_views.xml 
+2026-12-09 01:08:24,079 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_resend_partner_views.xml 
+2026-12-09 01:08:24,091 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_template_preview_views.xml 
+2026-12-09 01:08:24,111 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_wizard_invite_views.xml 
+2026-12-09 01:08:24,129 1 INFO asistencia odoo.modules.loading: loading mail/wizard/mail_template_reset_views.xml 
+2026-12-09 01:08:24,141 1 INFO asistencia odoo.modules.loading: loading mail/views/fetchmail_views.xml 
+2026-12-09 01:08:24,171 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_message_subtype_views.xml 
+2026-12-09 01:08:24,193 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_tracking_value_views.xml 
+2026-12-09 01:08:24,218 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_notification_views.xml 
+2026-12-09 01:08:24,253 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_message_views.xml 
+2026-12-09 01:08:24,305 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_message_schedule_views.xml 
+2026-12-09 01:08:24,334 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_mail_views.xml 
+2026-12-09 01:08:24,404 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_followers_views.xml 
+2026-12-09 01:08:24,414 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_ice_server_views.xml 
+2026-12-09 01:08:24,433 1 INFO asistencia odoo.modules.loading: loading mail/views/discuss_channel_member_views.xml 
+2026-12-09 01:08:24,440 1 INFO asistencia odoo.modules.loading: loading mail/views/discuss_channel_rtc_session_views.xml 
+2026-12-09 01:08:24,451 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_link_preview_views.xml 
+2026-12-09 01:08:24,468 1 INFO asistencia odoo.modules.loading: loading mail/views/discuss/discuss_gif_favorite_views.xml 
+2026-12-09 01:08:24,478 1 INFO asistencia odoo.modules.loading: loading mail/views/discuss_channel_views.xml 
+2026-12-09 01:08:24,501 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_shortcode_views.xml 
+2026-12-09 01:08:24,529 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_activity_views.xml 
+2026-12-09 01:08:24,591 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_activity_plan_views.xml 
+2026-12-09 01:08:24,621 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_activity_plan_template_views.xml 
+2026-12-09 01:08:24,649 1 INFO asistencia odoo.modules.loading: loading mail/views/res_config_settings_views.xml 
+2026-12-09 01:08:24,681 1 INFO asistencia odoo.modules.loading: loading mail/data/ir_config_parameter_data.xml 
+2026-12-09 01:08:24,697 1 INFO asistencia odoo.modules.loading: loading mail/data/res_partner_data.xml 
+2026-12-09 01:08:24,789 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_message_subtype_data.xml 
+2026-12-09 01:08:24,809 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_templates_chatter.xml 
+2026-12-09 01:08:24,822 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_templates_email_layouts.xml 
+2026-12-09 01:08:24,843 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_templates_mailgateway.xml 
+2026-12-09 01:08:24,859 1 INFO asistencia odoo.modules.loading: loading mail/data/discuss_channel_data.xml 
+2026-12-09 01:08:24,885 1 INFO asistencia odoo.modules.loading: loading mail/data/mail_activity_data.xml 
+2026-12-09 01:08:24,911 1 INFO asistencia odoo.modules.loading: loading mail/data/security_notifications_templates.xml 
+2026-12-09 01:08:24,928 1 INFO asistencia odoo.modules.loading: loading mail/data/ir_cron_data.xml 
+2026-12-09 01:08:24,969 1 INFO asistencia odoo.modules.loading: loading mail/security/mail_security.xml 
+2026-12-09 01:08:25,073 1 INFO asistencia odoo.modules.loading: loading mail/security/ir.model.access.csv 
+2026-12-09 01:08:25,135 1 INFO asistencia odoo.modules.loading: loading mail/views/discuss_public_templates.xml 
+2026-12-09 01:08:25,141 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_alias_domain_views.xml 
+2026-12-09 01:08:25,156 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_alias_views.xml 
+2026-12-09 01:08:25,183 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_gateway_allowed_views.xml 
+2026-12-09 01:08:25,198 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_guest_views.xml 
+2026-12-09 01:08:25,208 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_message_reaction_views.xml 
+2026-12-09 01:08:25,220 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_templates_public.xml 
+2026-12-09 01:08:25,236 1 INFO asistencia odoo.modules.loading: loading mail/views/res_users_views.xml 
+2026-12-09 01:08:25,252 1 INFO asistencia odoo.modules.loading: loading mail/views/res_users_settings_views.xml 
+2026-12-09 01:08:25,275 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_template_views.xml 
+2026-12-09 01:08:25,291 1 INFO asistencia odoo.modules.loading: loading mail/views/ir_actions_server_views.xml 
+2026-12-09 01:08:25,314 1 INFO asistencia odoo.modules.loading: loading mail/views/ir_model_views.xml 
+2026-12-09 01:08:25,330 1 INFO asistencia odoo.modules.loading: loading mail/views/res_partner_views.xml 
+2026-12-09 01:08:25,385 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_blacklist_views.xml 
+2026-12-09 01:08:25,399 1 INFO asistencia odoo.modules.loading: loading mail/views/mail_menus.xml 
+2026-12-09 01:08:25,496 1 INFO asistencia odoo.modules.loading: loading mail/views/res_company_views.xml 
+2026-12-09 01:08:25,515 1 INFO asistencia odoo.addons.base.models.ir_module: module mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es.po for language es_419 
+2026-12-09 01:08:25,515 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es.po for language es_419 
+2026-12-09 01:08:25,627 1 INFO asistencia odoo.addons.base.models.ir_module: module mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:25,628 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:25,827 1 INFO asistencia odoo.modules.loading: Module mail loaded in 6.17s, 4121 queries (+4122 other) 
+2026-12-09 01:08:25,827 1 INFO asistencia odoo.modules.loading: Loading module web_editor (14/32) 
+2026-12-09 01:08:25,890 1 INFO asistencia odoo.modules.registry: module web_editor: creating or updating database tables 
+2026-12-09 01:08:26,462 1 INFO asistencia odoo.modules.loading: loading web_editor/security/ir.model.access.csv 
+2026-12-09 01:08:26,487 1 INFO asistencia odoo.modules.loading: loading web_editor/data/editor_assets.xml 
+2026-12-09 01:08:26,494 1 INFO asistencia odoo.modules.loading: loading web_editor/views/editor.xml 
+2026-12-09 01:08:26,508 1 INFO asistencia odoo.modules.loading: loading web_editor/views/snippets.xml 
+2026-12-09 01:08:26,561 1 INFO asistencia odoo.addons.base.models.ir_module: module web_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es.po for language es_419 
+2026-12-09 01:08:26,561 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es.po for language es_419 
+2026-12-09 01:08:26,597 1 INFO asistencia odoo.addons.base.models.ir_module: module web_editor: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es_419.po for language es_419 
+2026-12-09 01:08:26,597 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_editor/i18n/es_419.po for language es_419 
+2026-12-09 01:08:26,689 1 INFO asistencia odoo.modules.loading: Module web_editor loaded in 0.86s, 1318 queries (+1318 other) 
+2026-12-09 01:08:26,689 1 INFO asistencia odoo.modules.loading: Loading module auth_signup (15/32) 
+2026-12-09 01:08:26,756 1 INFO asistencia odoo.modules.registry: module auth_signup: creating or updating database tables 
+2026-12-09 01:08:26,860 1 INFO asistencia odoo.modules.loading: loading auth_signup/data/ir_config_parameter_data.xml 
+2026-12-09 01:08:26,867 1 INFO asistencia odoo.modules.loading: loading auth_signup/data/ir_cron_data.xml 
+2026-12-09 01:08:26,876 1 INFO asistencia odoo.modules.loading: loading auth_signup/data/mail_template_data.xml 
+2026-12-09 01:08:26,889 1 INFO asistencia odoo.modules.loading: loading auth_signup/views/res_config_settings_views.xml 
+2026-12-09 01:08:26,910 1 INFO asistencia odoo.modules.loading: loading auth_signup/views/res_users_views.xml 
+2026-12-09 01:08:26,940 1 INFO asistencia odoo.modules.loading: loading auth_signup/views/auth_signup_login_templates.xml 
+2026-12-09 01:08:26,982 1 INFO asistencia odoo.modules.loading: loading auth_signup/views/auth_signup_templates_email.xml 
+2026-12-09 01:08:27,010 1 INFO asistencia odoo.modules.loading: loading auth_signup/views/webclient_templates.xml 
+2026-12-09 01:08:27,024 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_signup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es.po for language es_419 
+2026-12-09 01:08:27,025 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es.po for language es_419 
+2026-12-09 01:08:27,052 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_signup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,052 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_signup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,120 1 INFO asistencia odoo.modules.loading: Module auth_signup loaded in 0.43s, 213 queries (+213 other) 
+2026-12-09 01:08:27,120 1 INFO asistencia odoo.modules.loading: Loading module auth_totp_mail (16/32) 
+2026-12-09 01:08:27,220 1 INFO asistencia odoo.modules.registry: module auth_totp_mail: creating or updating database tables 
+2026-12-09 01:08:27,245 1 INFO asistencia odoo.modules.loading: loading auth_totp_mail/data/ir_action_data.xml 
+2026-12-09 01:08:27,273 1 INFO asistencia odoo.modules.loading: loading auth_totp_mail/data/mail_template_data.xml 
+2026-12-09 01:08:27,293 1 INFO asistencia odoo.modules.loading: loading auth_totp_mail/data/security_notifications_template.xml 
+2026-12-09 01:08:27,312 1 INFO asistencia odoo.modules.loading: loading auth_totp_mail/views/res_users_views.xml 
+2026-12-09 01:08:27,355 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_totp_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es.po for language es_419 
+2026-12-09 01:08:27,356 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es.po for language es_419 
+2026-12-09 01:08:27,362 1 INFO asistencia odoo.addons.base.models.ir_module: module auth_totp_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,362 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/auth_totp_mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,396 1 INFO asistencia odoo.modules.loading: Module auth_totp_mail loaded in 0.28s, 120 queries (+120 other) 
+2026-12-09 01:08:27,397 1 INFO asistencia odoo.modules.loading: Loading module base_install_request (17/32) 
+2026-12-09 01:08:27,446 1 INFO asistencia odoo.modules.registry: module base_install_request: creating or updating database tables 
+2026-12-09 01:08:27,587 1 INFO asistencia odoo.modules.loading: loading base_install_request/security/ir.model.access.csv 
+2026-12-09 01:08:27,609 1 INFO asistencia odoo.modules.loading: loading base_install_request/wizard/base_module_install_request_views.xml 
+2026-12-09 01:08:27,621 1 INFO asistencia odoo.modules.loading: loading base_install_request/data/mail_template_data.xml 
+2026-12-09 01:08:27,636 1 INFO asistencia odoo.modules.loading: loading base_install_request/data/mail_templates_module_install.xml 
+2026-12-09 01:08:27,656 1 INFO asistencia odoo.modules.loading: loading base_install_request/views/ir_module_module_views.xml 
+2026-12-09 01:08:27,670 1 INFO asistencia odoo.addons.base.models.ir_module: module base_install_request: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es.po for language es_419 
+2026-12-09 01:08:27,671 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es.po for language es_419 
+2026-12-09 01:08:27,690 1 INFO asistencia odoo.addons.base.models.ir_module: module base_install_request: loading translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,690 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/base_install_request/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,723 1 INFO asistencia odoo.modules.loading: Module base_install_request loaded in 0.33s, 153 queries (+153 other) 
+2026-12-09 01:08:27,724 1 INFO asistencia odoo.modules.loading: Loading module google_gmail (18/32) 
+2026-12-09 01:08:27,763 1 INFO asistencia odoo.modules.registry: module google_gmail: creating or updating database tables 
+2026-12-09 01:08:27,801 1 INFO asistencia odoo.modules.loading: loading google_gmail/views/fetchmail_server_views.xml 
+2026-12-09 01:08:27,829 1 INFO asistencia odoo.modules.loading: loading google_gmail/views/ir_mail_server_views.xml 
+2026-12-09 01:08:27,864 1 INFO asistencia odoo.modules.loading: loading google_gmail/views/res_config_settings_views.xml 
+2026-12-09 01:08:27,912 1 INFO asistencia odoo.addons.base.models.ir_module: module google_gmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es.po for language es_419 
+2026-12-09 01:08:27,913 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es.po for language es_419 
+2026-12-09 01:08:27,934 1 INFO asistencia odoo.addons.base.models.ir_module: module google_gmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,934 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/google_gmail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:27,979 1 INFO asistencia odoo.modules.loading: Module google_gmail loaded in 0.26s, 125 queries (+125 other) 
+2026-12-09 01:08:27,979 1 INFO asistencia odoo.modules.loading: Loading module iap_mail (19/32) 
+2026-12-09 01:08:28,029 1 INFO asistencia odoo.modules.registry: module iap_mail: creating or updating database tables 
+2026-12-09 01:08:28,043 1 INFO asistencia odoo.modules.loading: loading iap_mail/data/mail_templates.xml 
+2026-12-09 01:08:28,063 1 INFO asistencia odoo.addons.base.models.ir_module: module iap_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es.po for language es_419 
+2026-12-09 01:08:28,063 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es.po for language es_419 
+2026-12-09 01:08:28,078 1 INFO asistencia odoo.addons.base.models.ir_module: module iap_mail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:28,078 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/iap_mail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:28,095 1 INFO asistencia odoo.modules.loading: Module iap_mail loaded in 0.12s, 44 queries (+44 other) 
+2026-12-09 01:08:28,095 1 INFO asistencia odoo.modules.loading: Loading module mail_bot (20/32) 
+2026-12-09 01:08:28,137 1 INFO asistencia odoo.modules.registry: module mail_bot: creating or updating database tables 
+2026-12-09 01:08:28,198 1 INFO asistencia odoo.modules.loading: loading mail_bot/views/res_users_views.xml 
+2026-12-09 01:08:28,224 1 INFO asistencia odoo.modules.loading: loading mail_bot/data/mailbot_data.xml 
+2026-12-09 01:08:28,247 1 INFO asistencia odoo.addons.base.models.ir_module: module mail_bot: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es.po for language es_419 
+2026-12-09 01:08:28,248 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es.po for language es_419 
+2026-12-09 01:08:28,263 1 INFO asistencia odoo.addons.base.models.ir_module: module mail_bot: loading translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es_419.po for language es_419 
+2026-12-09 01:08:28,264 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/mail_bot/i18n/es_419.po for language es_419 
+2026-12-09 01:08:28,301 1 INFO asistencia odoo.modules.loading: Module mail_bot loaded in 0.21s, 156 queries (+156 other) 
+2026-12-09 01:08:28,306 1 INFO asistencia odoo.modules.loading: Loading module phone_validation (21/32) 
+2026-12-09 01:08:28,392 1 INFO asistencia odoo.modules.registry: module phone_validation: creating or updating database tables 
+2026-12-09 01:08:29,000 1 INFO asistencia odoo.modules.loading: loading phone_validation/security/ir.model.access.csv 
+2026-12-09 01:08:29,012 1 INFO asistencia odoo.modules.loading: loading phone_validation/views/phone_blacklist_views.xml 
+2026-12-09 01:08:29,048 1 INFO asistencia odoo.modules.loading: loading phone_validation/wizard/phone_blacklist_remove_view.xml 
+2026-12-09 01:08:29,075 1 INFO asistencia odoo.addons.base.models.ir_module: module phone_validation: loading translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es.po for language es_419 
+2026-12-09 01:08:29,076 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es.po for language es_419 
+2026-12-09 01:08:29,097 1 INFO asistencia odoo.addons.base.models.ir_module: module phone_validation: loading translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es_419.po for language es_419 
+2026-12-09 01:08:29,097 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/phone_validation/i18n/es_419.po for language es_419 
+2026-12-09 01:08:29,147 1 INFO asistencia odoo.modules.loading: Module phone_validation loaded in 0.84s, 1357 queries (+1357 other) 
+2026-12-09 01:08:29,147 1 INFO asistencia odoo.modules.loading: Loading module privacy_lookup (22/32) 
+2026-12-09 01:08:29,197 1 INFO asistencia odoo.modules.registry: module privacy_lookup: creating or updating database tables 
+2026-12-09 01:08:29,404 1 INFO asistencia odoo.modules.loading: loading privacy_lookup/wizard/privacy_lookup_wizard_views.xml 
+2026-12-09 01:08:29,458 1 INFO asistencia odoo.modules.loading: loading privacy_lookup/views/privacy_log_views.xml 
+2026-12-09 01:08:29,506 1 INFO asistencia odoo.modules.loading: loading privacy_lookup/security/ir.model.access.csv 
+2026-12-09 01:08:29,545 1 INFO asistencia odoo.modules.loading: loading privacy_lookup/data/ir_actions_server_data.xml 
+2026-12-09 01:08:29,581 1 INFO asistencia odoo.addons.base.models.ir_module: module privacy_lookup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es.po for language es_419 
+2026-12-09 01:08:29,581 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es.po for language es_419 
+2026-12-09 01:08:29,604 1 INFO asistencia odoo.addons.base.models.ir_module: module privacy_lookup: loading translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:29,605 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/privacy_lookup/i18n/es_419.po for language es_419 
+2026-12-09 01:08:29,661 1 INFO asistencia odoo.modules.loading: Module privacy_lookup loaded in 0.51s, 253 queries (+253 other) 
+2026-12-09 01:08:29,661 1 INFO asistencia odoo.modules.loading: Loading module web_unsplash (23/32) 
+2026-12-09 01:08:29,751 1 INFO asistencia odoo.modules.registry: module web_unsplash: creating or updating database tables 
+2026-12-09 01:08:29,824 1 INFO asistencia odoo.modules.loading: loading web_unsplash/views/res_config_settings_view.xml 
+2026-12-09 01:08:29,977 1 INFO asistencia odoo.addons.base.models.ir_module: module web_unsplash: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es.po for language es_419 
+2026-12-09 01:08:29,978 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es.po for language es_419 
+2026-12-09 01:08:30,004 1 INFO asistencia odoo.addons.base.models.ir_module: module web_unsplash: loading translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es_419.po for language es_419 
+2026-12-09 01:08:30,004 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/web_unsplash/i18n/es_419.po for language es_419 
+2026-12-09 01:08:30,054 1 INFO asistencia odoo.modules.loading: Module web_unsplash loaded in 0.39s, 103 queries (+103 other) 
+2026-12-09 01:08:30,054 1 INFO asistencia odoo.modules.loading: Loading module hr (24/32) 
+2026-12-09 01:08:30,176 1 INFO asistencia odoo.modules.registry: module hr: creating or updating database tables 
+<string>:49: (WARNING/2) Title underline too short.
+
+Time Off Management
+-----------------
+<string>:49: (WARNING/2) Title underline too short.
+
+Time Off Management
+-----------------
+2026-12-09 01:08:31,431 1 INFO asistencia odoo.modules.loading: loading hr/security/hr_security.xml 
+2026-12-09 01:08:31,556 1 INFO asistencia odoo.modules.loading: loading hr/security/ir.model.access.csv 
+2026-12-09 01:08:31,578 1 INFO asistencia odoo.modules.loading: loading hr/wizard/hr_departure_wizard_views.xml 
+2026-12-09 01:08:31,598 1 INFO asistencia odoo.modules.loading: loading hr/wizard/mail_activity_schedule_views.xml 
+2026-12-09 01:08:31,605 1 INFO asistencia odoo.modules.loading: loading hr/views/mail_activity_plan_views.xml 
+2026-12-09 01:08:31,636 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_departure_reason_views.xml 
+2026-12-09 01:08:31,652 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_contract_type_views.xml 
+2026-12-09 01:08:31,662 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_job_views.xml 
+2026-12-09 01:08:31,690 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_employee_category_views.xml 
+2026-12-09 01:08:31,712 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_employee_public_views.xml 
+2026-12-09 01:08:31,749 1 INFO asistencia odoo.modules.loading: loading hr/report/hr_employee_badge.xml 
+2026-12-09 01:08:31,765 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_employee_views.xml 
+2026-12-09 01:08:31,826 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_department_views.xml 
+2026-12-09 01:08:31,856 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_work_location_views.xml 
+2026-12-09 01:08:31,878 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_views.xml 
+2026-12-09 01:08:31,940 1 INFO asistencia odoo.modules.loading: loading hr/views/res_config_settings_views.xml 
+2026-12-09 01:08:31,959 1 INFO asistencia odoo.modules.loading: loading hr/views/res_partner_views.xml 
+2026-12-09 01:08:31,980 1 INFO asistencia odoo.modules.loading: loading hr/views/discuss_channel_views.xml 
+2026-12-09 01:08:31,987 1 INFO asistencia odoo.modules.loading: loading hr/views/res_users.xml 
+2026-12-09 01:08:32,031 1 INFO asistencia odoo.modules.loading: loading hr/views/hr_templates.xml 
+2026-12-09 01:08:32,046 1 INFO asistencia odoo.modules.loading: loading hr/data/hr_data.xml 
+2026-12-09 01:08:32,390 1 INFO asistencia odoo.addons.base.models.ir_module: module hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr/i18n/es.po for language es_419 
+2026-12-09 01:08:32,390 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr/i18n/es.po for language es_419 
+2026-12-09 01:08:32,414 1 INFO asistencia odoo.addons.base.models.ir_module: module hr: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr/i18n/es_419.po for language es_419 
+2026-12-09 01:08:32,414 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr/i18n/es_419.po for language es_419 
+2026-12-09 01:08:32,544 1 INFO asistencia odoo.modules.loading: Module hr loaded in 2.49s, 2695 queries (+2695 other) 
+2026-12-09 01:08:32,545 1 INFO asistencia odoo.modules.loading: Loading module partner_autocomplete (25/32) 
+2026-12-09 01:08:32,590 1 INFO asistencia odoo.modules.registry: module partner_autocomplete: creating or updating database tables 
+2026-12-09 01:08:32,661 1 INFO asistencia odoo.modules.loading: loading partner_autocomplete/security/ir.model.access.csv 
+2026-12-09 01:08:32,675 1 INFO asistencia odoo.modules.loading: loading partner_autocomplete/views/res_partner_views.xml 
+2026-12-09 01:08:32,690 1 INFO asistencia odoo.modules.loading: loading partner_autocomplete/views/res_company_views.xml 
+2026-12-09 01:08:32,711 1 INFO asistencia odoo.modules.loading: loading partner_autocomplete/views/res_config_settings_views.xml 
+2026-12-09 01:08:32,721 1 INFO asistencia odoo.modules.loading: loading partner_autocomplete/data/cron.xml 
+2026-12-09 01:08:32,734 1 INFO asistencia odoo.addons.base.models.ir_module: module partner_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es.po for language es_419 
+2026-12-09 01:08:32,734 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es.po for language es_419 
+2026-12-09 01:08:32,744 1 INFO asistencia odoo.addons.base.models.ir_module: module partner_autocomplete: loading translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es_419.po for language es_419 
+2026-12-09 01:08:32,744 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/partner_autocomplete/i18n/es_419.po for language es_419 
+2026-12-09 01:08:32,758 1 INFO asistencia odoo.modules.loading: Module partner_autocomplete loaded in 0.21s, 200 queries (+200 other) 
+2026-12-09 01:08:32,758 1 INFO asistencia odoo.modules.loading: Loading module sms (26/32) 
+2026-12-09 01:08:32,832 1 INFO asistencia odoo.modules.registry: module sms: creating or updating database tables 
+2026-12-09 01:08:32,839 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.sms_template_id 
+2026-12-09 01:08:32,839 1 INFO asistencia odoo.models: Prepare computation of ir.actions.server.sms_method 
+2026-12-09 01:08:32,860 1 INFO asistencia odoo.models: Prepare computation of res.partner.phone_sanitized 
+2026-12-09 01:08:33,771 1 INFO asistencia odoo.modules.loading: loading sms/data/ir_cron_data.xml 
+2026-12-09 01:08:33,794 1 INFO asistencia odoo.modules.loading: loading sms/wizard/sms_composer_views.xml 
+2026-12-09 01:08:33,803 1 INFO asistencia odoo.modules.loading: loading sms/wizard/sms_template_preview_views.xml 
+2026-12-09 01:08:33,825 1 INFO asistencia odoo.modules.loading: loading sms/wizard/sms_resend_views.xml 
+2026-12-09 01:08:33,832 1 INFO asistencia odoo.modules.loading: loading sms/wizard/sms_template_reset_views.xml 
+2026-12-09 01:08:33,839 1 INFO asistencia odoo.modules.loading: loading sms/views/ir_actions_server_views.xml 
+2026-12-09 01:08:33,848 1 INFO asistencia odoo.modules.loading: loading sms/views/mail_notification_views.xml 
+2026-12-09 01:08:33,860 1 INFO asistencia odoo.modules.loading: loading sms/views/res_config_settings_views.xml 
+2026-12-09 01:08:33,880 1 INFO asistencia odoo.modules.loading: loading sms/views/res_partner_views.xml 
+2026-12-09 01:08:33,910 1 INFO asistencia odoo.modules.loading: loading sms/views/sms_sms_views.xml 
+2026-12-09 01:08:33,941 1 INFO asistencia odoo.modules.loading: loading sms/views/sms_template_views.xml 
+2026-12-09 01:08:33,965 1 INFO asistencia odoo.modules.loading: loading sms/security/ir.model.access.csv 
+2026-12-09 01:08:33,993 1 INFO asistencia odoo.modules.loading: loading sms/security/sms_security.xml 
+2026-12-09 01:08:34,020 1 INFO asistencia odoo.addons.base.models.ir_module: module sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es.po for language es_419 
+2026-12-09 01:08:34,020 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es.po for language es_419 
+2026-12-09 01:08:34,042 1 INFO asistencia odoo.addons.base.models.ir_module: module sms: loading translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es_419.po for language es_419 
+2026-12-09 01:08:34,043 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/sms/i18n/es_419.po for language es_419 
+2026-12-09 01:08:34,104 1 INFO asistencia odoo.modules.loading: Module sms loaded in 1.35s, 1821 queries (+1821 other) 
+2026-12-09 01:08:34,104 1 INFO asistencia odoo.modules.loading: Loading module snailmail (27/32) 
+2026-12-09 01:08:34,156 1 INFO asistencia odoo.modules.registry: module snailmail: creating or updating database tables 
+2026-12-09 01:08:34,487 1 INFO asistencia odoo.modules.loading: loading snailmail/data/snailmail_data.xml 
+2026-12-09 01:08:34,498 1 INFO asistencia odoo.modules.loading: loading snailmail/views/report_assets.xml 
+2026-12-09 01:08:34,512 1 INFO asistencia odoo.modules.loading: loading snailmail/views/snailmail_views.xml 
+2026-12-09 01:08:34,531 1 INFO asistencia odoo.modules.loading: loading snailmail/wizard/snailmail_letter_format_error_views.xml 
+2026-12-09 01:08:34,550 1 INFO asistencia odoo.modules.loading: loading snailmail/wizard/snailmail_letter_missing_required_fields_views.xml 
+2026-12-09 01:08:34,564 1 INFO asistencia odoo.modules.loading: loading snailmail/security/ir.model.access.csv 
+2026-12-09 01:08:34,582 1 INFO asistencia odoo.addons.base.models.ir_module: module snailmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es.po for language es_419 
+2026-12-09 01:08:34,582 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es.po for language es_419 
+2026-12-09 01:08:34,591 1 INFO asistencia odoo.addons.base.models.ir_module: module snailmail: loading translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:34,591 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/snailmail/i18n/es_419.po for language es_419 
+2026-12-09 01:08:34,620 1 INFO asistencia odoo.modules.loading: Module snailmail loaded in 0.52s, 448 queries (+448 other) 
+2026-12-09 01:08:34,620 1 INFO asistencia odoo.modules.loading: Loading module hr_attendance (28/32) 
+2026-12-09 01:08:34,668 1 INFO asistencia odoo.modules.registry: module hr_attendance: creating or updating database tables 
+2026-12-09 01:08:34,699 1 INFO asistencia odoo.models: Prepare computation of hr.employee.last_attendance_id 
+2026-12-09 01:08:34,700 1 INFO asistencia odoo.models: Prepare computation of hr.employee.last_check_in 
+2026-12-09 01:08:34,700 1 INFO asistencia odoo.models: Prepare computation of hr.employee.last_check_out 
+2026-12-09 01:08:34,827 1 INFO asistencia odoo.modules.loading: loading hr_attendance/security/hr_attendance_security.xml 
+2026-12-09 01:08:34,979 1 INFO asistencia odoo.modules.loading: loading hr_attendance/security/ir.model.access.csv 
+2026-12-09 01:08:34,993 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/hr_attendance_view.xml 
+2026-12-09 01:08:35,065 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/hr_attendance_overtime_view.xml 
+2026-12-09 01:08:35,091 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/hr_department_view.xml 
+2026-12-09 01:08:35,107 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/hr_employee_view.xml 
+2026-12-09 01:08:35,146 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/res_config_settings_views.xml 
+2026-12-09 01:08:35,171 1 INFO asistencia odoo.modules.loading: loading hr_attendance/views/hr_attendance_kiosk_templates.xml 
+2026-12-09 01:08:35,193 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_attendance: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_attendance/i18n/es.po for language es_419 
+2026-12-09 01:08:35,193 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_attendance/i18n/es.po for language es_419 
+2026-12-09 01:08:35,202 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_attendance: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_attendance/i18n/es_419.po for language es_419 
+2026-12-09 01:08:35,202 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_attendance/i18n/es_419.po for language es_419 
+2026-12-09 01:08:35,249 1 INFO asistencia odoo.modules.loading: Module hr_attendance loaded in 0.63s, 704 queries (+704 other) 
+2026-12-09 01:08:35,250 1 INFO asistencia odoo.modules.loading: Loading module hr_org_chart (29/32) 
+2026-12-09 01:08:35,303 1 INFO asistencia odoo.modules.registry: module hr_org_chart: creating or updating database tables 
+2026-12-09 01:08:35,341 1 INFO asistencia odoo.modules.loading: loading hr_org_chart/views/hr_department_views.xml 
+2026-12-09 01:08:35,366 1 INFO asistencia odoo.modules.loading: loading hr_org_chart/views/hr_views.xml 
+2026-12-09 01:08:35,404 1 INFO asistencia odoo.modules.loading: loading hr_org_chart/views/hr_employee_public_views.xml 
+2026-12-09 01:08:35,418 1 INFO asistencia odoo.modules.loading: loading hr_org_chart/views/hr_org_chart_menus.xml 
+2026-12-09 01:08:35,426 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_org_chart: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_org_chart/i18n/es.po for language es_419 
+2026-12-09 01:08:35,426 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_org_chart/i18n/es.po for language es_419 
+2026-12-09 01:08:35,432 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_org_chart: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_org_chart/i18n/es_419.po for language es_419 
+2026-12-09 01:08:35,432 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_org_chart/i18n/es_419.po for language es_419 
+2026-12-09 01:08:35,473 1 INFO asistencia odoo.modules.loading: Module hr_org_chart loaded in 0.22s, 170 queries (+170 other) 
+2026-12-09 01:08:35,473 1 INFO asistencia odoo.modules.loading: Loading module hr_skills (30/32) 
+2026-12-09 01:08:35,535 1 INFO asistencia odoo.modules.registry: module hr_skills: creating or updating database tables 
+2026-12-09 01:08:35,570 1 INFO asistencia odoo.models: Prepare computation of hr.employee.skill_ids 
+2026-12-09 01:08:36,184 1 INFO asistencia odoo.modules.loading: loading hr_skills/security/ir.model.access.csv 
+2026-12-09 01:08:36,206 1 INFO asistencia odoo.modules.loading: loading hr_skills/security/hr_skills_security.xml 
+2026-12-09 01:08:36,323 1 INFO asistencia odoo.modules.loading: loading hr_skills/views/hr_views.xml 
+2026-12-09 01:08:36,462 1 INFO asistencia odoo.modules.loading: loading hr_skills/views/hr_employee_skill_log_views.xml 
+2026-12-09 01:08:36,493 1 INFO asistencia odoo.modules.loading: loading hr_skills/data/hr_resume_data.xml 
+2026-12-09 01:08:36,513 1 INFO asistencia odoo.modules.loading: loading hr_skills/data/hr_skill_data.xml 
+2026-12-09 01:08:36,536 1 INFO asistencia odoo.modules.loading: loading hr_skills/data/ir_actions_server_data.xml 
+2026-12-09 01:08:36,552 1 INFO asistencia odoo.modules.loading: loading hr_skills/data/report_paperformat.xml 
+2026-12-09 01:08:36,572 1 INFO asistencia odoo.modules.loading: loading hr_skills/report/hr_employee_skill_report_views.xml 
+2026-12-09 01:08:36,593 1 INFO asistencia odoo.modules.loading: loading hr_skills/report/hr_employee_cv_report.xml 
+2026-12-09 01:08:36,615 1 INFO asistencia odoo.modules.loading: loading hr_skills/views/hr_department_views.xml 
+2026-12-09 01:08:36,645 1 INFO asistencia odoo.modules.loading: loading hr_skills/views/hr_employee_cv_templates.xml 
+2026-12-09 01:08:36,680 1 INFO asistencia odoo.modules.loading: loading hr_skills/wizard/hr_employee_cv_wizard_views.xml 
+2026-12-09 01:08:36,715 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_skills: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_skills/i18n/es.po for language es_419 
+2026-12-09 01:08:36,715 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_skills/i18n/es.po for language es_419 
+2026-12-09 01:08:36,740 1 INFO asistencia odoo.addons.base.models.ir_module: module hr_skills: loading translation file /usr/lib/python3/dist-packages/odoo/addons/hr_skills/i18n/es_419.po for language es_419 
+2026-12-09 01:08:36,740 1 INFO asistencia odoo.tools.translate: loading base translation file /usr/lib/python3/dist-packages/odoo/addons/hr_skills/i18n/es_419.po for language es_419 
+2026-12-09 01:08:36,854 1 INFO asistencia odoo.modules.loading: Module hr_skills loaded in 1.38s, 682 queries (+682 other) 
+2026-12-09 01:08:36,854 1 INFO asistencia odoo.modules.loading: Loading module mail_bot_hr (31/32) 
+2026-12-09 01:08:36,906 1 INFO asistencia odoo.modules.loading: loading mail_bot_hr/views/res_users_views.xml 
+2026-12-09 01:08:36,973 1 INFO asistencia odoo.addons.base.models.ir_module: module mail_bot_hr: no translation for language es_419 
+2026-12-09 01:08:36,987 1 INFO asistencia odoo.modules.loading: Module mail_bot_hr loaded in 0.13s, 54 queries (+54 other) 
+2026-12-09 01:08:36,987 1 INFO asistencia odoo.modules.loading: Loading module asistencia_erp (32/32) 
+2026-12-09 01:08:37,074 1 INFO asistencia odoo.modules.registry: module asistencia_erp: creating or updating database tables 
+2026-12-09 01:08:37,796 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/security/asistencia_security.xml 
+2026-12-09 01:08:37,853 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/security/ir.model.access.csv 
+2026-12-09 01:08:37,881 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/data/asistencia_data.xml 
+2026-12-09 01:08:37,904 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/dispositivo_views.xml 
+2026-12-09 01:08:37,932 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/marca_views.xml 
+2026-12-09 01:08:37,965 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/politica_views.xml 
+2026-12-09 01:08:37,976 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/prenomina_views.xml 
+2026-12-09 01:08:38,025 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/hr_employee_views.xml 
+2026-12-09 01:08:38,042 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/wizard/importar_marcas_views.xml 
+2026-12-09 01:08:38,049 1 INFO asistencia odoo.modules.loading: loading asistencia_erp/views/menus.xml 
+2026-12-09 01:08:38,133 1 INFO asistencia odoo.addons.base.models.ir_module: module asistencia_erp: no translation for language es_419 
+2026-12-09 01:08:38,168 1 INFO asistencia odoo.modules.loading: Module asistencia_erp loaded in 1.18s, 641 queries (+641 other) 
+2026-12-09 01:08:38,168 1 INFO asistencia odoo.modules.loading: 32 modules loaded in 24.02s, 19499 queries (+19500 extra) 
+2026-12-09 01:08:38,707 1 INFO asistencia odoo.modules.loading: Modules loaded. 
+2026-12-09 01:08:38,722 1 INFO asistencia odoo.modules.registry: Registry loaded in 41.791s 
+2026-12-09 01:08:38,722 1 INFO asistencia odoo.service.server: Initiating shutdown 
+2026-12-09 01:08:38,722 1 INFO asistencia odoo.service.server: Hit CTRL-C again or send a second signal to force the shutdown. 
+2026-12-09 01:08:38,722 1 INFO asistencia odoo.sql_db: ConnectionPool(used=0/count=0/max=64): Closed 1 connections  
