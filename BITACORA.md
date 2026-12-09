@@ -419,3 +419,9 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
   (RPO 5 min) y AWS Backup en otra región, riesgo R8 de costos de nube.
 - Resumen ejecutivo, supuestos, cronograma, capacitación, conclusiones, recomendaciones y referencias actualizados.
 - Extensión: 30 páginas en total, **24 de contenido** (límite 25).
+
+### 2026-12-08 · noche — 🎬 Guion del video
+
+- `entrega/guion_video.md`: video de ~4:30 en 6 escenas (huella en vivo, reglas y control de cambios, pre-nómina
+  con roles, reportes, cierre), con preparación, privacidad, restauración de la demo y plan B si falla el reloj.
+- ⚠ A las 22:20 el reloj **no respondía** (sin ping; estado «Error» desde ~21:23). Revisar cable/corriente antes de grabar.
