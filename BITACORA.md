@@ -1,0 +1,302 @@
+# Bitácora del proyecto AsistenciaERP
+
+> Registro cronológico de decisiones, avances y aprendizajes. Sirve para ponerte al día,
+> para preparar la defensa y como **evidencia** para los anexos del informe
+> (el PDF pide "documenten mientras construyen").
+
+**Entrega:** miércoles 9 de diciembre de 2026, 23:59 (intentos ilimitados: subir versión segura ~20:00).
+
+---
+
+## Mapa rápido del proyecto
+
+```
+Proyecto Fundamentos/
+├── BITACORA.md              ← este archivo
+├── docker-compose.yml       ← levanta Odoo 17 + PostgreSQL con un solo comando
+├── Dockerfile               ← imagen de Odoo + librería pyzk (habla con el reloj)
+├── config/odoo.conf         ← configuración del servidor Odoo
+├── addons/asistencia_erp/   ← NUESTRO MÓDULO (Python + XML)
+├── scripts/
+│   ├── prueba_f19.py        ← prueba el reloj SIN Odoo (primer test del hardware)
+│   ├── generar_marcas.py    ← crea marcas simuladas (formato real del reloj)
+│   └── cargar_demo.py       ← llena Odoo con datos de prueba vía API XML-RPC
+├── evidencias/              ← capturas, archivos de prueba, video
+└── informe/                 ← informe técnico (borrador)
+```
+
+## Glosario (para la defensa)
+
+| Término | Qué significa aquí |
+|---|---|
+| **Odoo** | ERP de código abierto. Usamos la edición *Community* (gratuita, versión 17). |
+| **Módulo / addon** | Paquete que agrega funciones a Odoo. El nuestro es `asistencia_erp`. |
+| **Modelo** | Una "tabla" de negocio definida en Python. Odoo crea la tabla en PostgreSQL. |
+| **Vista** | Pantalla definida en XML (lista, formulario, gráfico, pivote). |
+| **pyzk** | Librería Python que implementa el protocolo propietario de ZKTeco (puerto 4370). |
+| **Marca** | Un registro del reloj: "empleado X puso la huella a tal hora". |
+| **Pre-nómina** | Cálculo previo a la planilla: horas, extras, tardanzas, ausencias y monto. |
+| **Docker** | Corre Odoo y la base de datos en "contenedores" aislados, igual en cualquier PC. |
+| **XML-RPC** | API externa de Odoo: permite que otro programa cree/lea datos en Odoo. |
+| **Cron** | Tarea programada. La nuestra sincroniza los relojes cada 5 minutos. |
+
+---
+
+## Entradas
+
+### 2026-12-08 · 18:30 — Evaluación de viabilidad y decisión de alcance
+
+**Decisión:** NO pivotar. Se mantiene el proyecto, pero se ajusta el alcance a un MVP.
+
+Por qué es viable:
+- El ZKTeco F19 se comunica por TCP/IP en el puerto 4370 con un protocolo que la librería
+  `pyzk` ya implementa (leer usuarios, leer marcas, hora del equipo).
+- Odoo Community trae los módulos de Empleados y Asistencias; solo hay que agregar la
+  integración y las reglas de negocio.
+
+**Tres ajustes respecto a la propuesta original** (se justifican en el informe, sección Diseño):
+
+1. **Odoo local (Docker) en lugar de Odoo en la nube** para el prototipo.
+   - Odoo Online gratuito no permite instalar módulos propios.
+   - Un servidor en la nube no puede "ver" un reloj que está en la red local de la oficina.
+   - En el informe, la arquitectura de *producción* propuesta sí es nube (VPS u Odoo.sh)
+     con un agente local o VPN hacia el reloj.
+2. **Lectura periódica ("pull") en lugar de webhooks.** El F19 no envía webhooks; Odoo le
+   pregunta cada 5 minutos (tarea programada) o al presionar "Sincronizar".
+   El efecto para el usuario es el mismo: los datos llegan solos, sin intervención manual.
+3. **"Pre-nómina" en lugar de nómina completa.** El módulo oficial de Nómina de Odoo es
+   solo de la edición Enterprise (de pago). Nuestro módulo calcula todo lo que la nómina
+   necesita (horas normales, extras, tardanzas, ausencias, montos) y lo deja aprobado y
+   exportable.
+
+**Plan B (contingencia):** si el reloj no responde por red, el F19 puede descargar el archivo
+`attlog.dat` a una USB. El módulo también importa ese archivo. La demo no depende del hardware.
+
+### 2026-12-08 · 18:45 — Entorno: Docker Desktop
+
+- Docker Desktop ya estaba instalado en Windows, pero no arrancaba.
+- **Causa encontrada en el log** (`AppData\Local\Docker\log\host\com.docker.backend.exe.log`):
+  archivos de conexión (*sockets*) viejos de septiembre que Docker no podía reemplazar
+  (`sailor-ingest.sock`, `docker-secrets-engine\engine.sock`).
+- **Solución:** cerrar Docker, borrar esos archivos (Docker los vuelve a crear) y reiniciar.
+- 💡 Aprendizaje para el informe (riesgos/continuidad): documentar procedimientos de
+  recuperación del servidor, no solo del sistema.
+
+### 2026-12-08 · 19:00 — Módulo `asistencia_erp` escrito
+
+**Arquitectura del módulo** (cada modelo es una tabla en PostgreSQL):
+
+| Modelo | Archivo | Para qué sirve |
+|---|---|---|
+| `asistencia.dispositivo` | `models/dispositivo.py` | Datos del reloj (IP, puerto, clave). Botones **Probar conexión**, **Sincronizar**, **Importar usuarios**. |
+| `asistencia.sync.log` | `models/dispositivo.py` | Historial de cada sincronización: cuándo, quién, cuántas marcas, si falló. Es la **pista de auditoría**. |
+| `asistencia.marca` | `models/marca.py` | Marca cruda del reloj. **No se puede editar ni borrar** (control COSO: evita alteraciones). |
+| `asistencia.politica` | `models/politica.py` | Reglas: horario 08:00–17:00, tolerancia 10 min, jornada 8 h, almuerzo 1 h, recargo extra 25 %, días laborales. |
+| `asistencia.prenomina` | `models/prenomina.py` | Período de pago (ej. 1ª quincena). Botones **Calcular → Aprobar**. Una vez aprobado, no se puede recalcular. |
+| `asistencia.prenomina.linea` | `models/prenomina.py` | Resumen por empleado: días, ausencias, tardanzas, horas, montos. |
+| `asistencia.dia` | `models/prenomina.py` | Detalle diario por empleado con su estado (puntual, tardanza, ausencia...). |
+| `hr.employee` (extendido) | `models/hr_employee.py` | Se agregan: ID en el reloj, salario por hora, política. |
+
+**Cómo se calcula un día** (`_evaluar_dia` en `prenomina.py`):
+1. Se toman todas las marcas del empleado en ese día; la primera es la **entrada** y la última la **salida**.
+2. Sin marcas en un día laboral → **Ausencia**. Una sola marca → **Marca incompleta** (olvidó marcar).
+3. Horas trabajadas = salida − entrada − 1 h de almuerzo (si estuvo más de 5 h).
+4. Si llegó después de 08:10 (08:00 + 10 min de tolerancia) → **Llegada tardía**; los
+   minutos se cuentan desde las 08:00.
+5. Horas normales = hasta 8 h; lo que exceda son **horas extra**.
+6. En sábado/domingo, todo lo trabajado se paga como extra.
+7. Monto = horas normales × salario/hora + horas extra × salario/hora × 1.25.
+
+**Integración con Odoo nativo:** cada día completo crea también un registro en el módulo
+estándar *Asistencias* (`hr.attendance`), así el resto del ERP ve los datos.
+
+**Roles (control de acceso):**
+- *Analista de RRHH*: consulta marcas, importa archivos, calcula pre-nómina.
+- *Administrador*: además configura relojes y políticas, y **aprueba** la planilla.
+
+**Zona horaria:** el reloj guarda hora local (Honduras, UTC−6); Odoo guarda todo en UTC.
+El módulo convierte al guardar. Sin esto, todas las tardanzas saldrían corridas 6 horas.
+
+### 2026-12-08 · 19:10 — Datos de prueba
+
+`scripts/generar_marcas.py` genera 124 marcas de la 1ª quincena de diciembre para 6
+empleados ficticios, cada uno con un "perfil" para que aparezcan todos los casos:
+
+| ID reloj | Empleado (ficticio) | Perfil |
+|---|---|---|
+| 101 | Ana Martínez | Puntual |
+| 102 | Carlos Mejía | Llega tarde seguido |
+| 103 | Lucía Paz | Muchas horas extra, trabaja sábados |
+| 104 | Jorge Rivera | Ausentismo alto |
+| 105 | María Fernanda López | Olvida marcar la salida |
+| 106 | Daniel Ortiz | Promedio |
+
+El archivo tiene **el mismo formato** que el `attlog.dat` real del F19, así se prueba la
+importación por USB.
+
+### 2026-12-08 · 19:10 — Docker: integración con WSL
+
+- Para que Docker lea los archivos del proyecto (que viven en Ubuntu/WSL) hay que activar
+  *Settings → Resources → WSL Integration → Ubuntu*. Se activó editando
+  `AppData\Roaming\Docker\settings-store.json` (respaldo en `settings-store.json.bak-claude`).
+- Se creó `scripts/reiniciar_docker.sh`: cierra Docker, limpia los sockets viejos y lo
+  vuelve a abrir. **Úsalo siempre que Docker no arranque.**
+- Por ahora los comandos usan `docker.exe` (el de Windows). `docker` (el de Linux) pide
+  permisos de grupo; se arregla con `sudo usermod -aG docker $USER` y reabrir la terminal.
+
+### 2026-12-08 · 19:15 — ✅ Prototipo funcionando de punta a punta
+
+1. Imagen `asistencia-odoo:17` construida (Odoo 17 + pyzk 0.9).
+2. Base de datos `asistencia` creada; módulo instalado **sin errores** en español (es_419).
+3. `scripts/cargar_demo.py` (vía **API XML-RPC**, la "interfaz de programación" de la propuesta):
+   - 124 marcas importadas desde el archivo simulado (prueba del Plan B / USB).
+   - Pre-nómina "1ª quincena diciembre 2026" calculada:
+     **10 tardanzas, 5 ausencias, 34.19 h extra, total L 35,912.55**.
+   - 61 registros creados en el módulo nativo *Asistencias* de Odoo.
+
+**Pruebas realizadas (evidencia para la sección 7 del informe):**
+
+| # | Prueba | Resultado |
+|---|---|---|
+| P1 | Instalación del módulo en base limpia | ✅ Sin errores (`evidencias/instalacion.log`) |
+| P2 | Importación de archivo attlog (124 marcas) | ✅ 124/124 |
+| P3 | Re-importar el mismo archivo no duplica | ✅ (restricción única en BD) |
+| P4 | Cálculo verificado contra recálculo independiente | ✅ 6/6 empleados coinciden (`evidencias/prueba_verificacion_calculo.txt`) |
+| P5 | Rol Analista no puede crear/configurar relojes | ✅ Acceso denegado |
+| P6 | Nadie (ni admin) puede borrar marcas | ✅ Bloqueado (control de auditoría) |
+| P7 | Usuario de prueba del docente inicia sesión | ✅ |
+| P8 | Conexión real al F19 | ✅ 87 marcas en 0.3 s, sin duplicados al repetir |
+
+**Resultado por empleado** (cada perfil se comportó como se diseñó):
+
+| Empleado | Tardanzas | Ausencias | Incompletas | H. normales | H. extra | Total L |
+|---|---|---|---|---|---|---|
+| Ana Martínez (puntual) | 1 | 0 | 0 | 87.22 | 4.07 | 8,769.21 |
+| Carlos Mejía (tardón) | **8** | 0 | 0 | 85.25 | 2.21 | 5,500.78 |
+| Daniel Ortiz (promedio) | 0 | 2 | 1 | 63.77 | 3.01 | 4,322.08 |
+| Jorge Rivera (ausentismo) | 0 | **3** | 0 | 63.93 | 2.97 | 3,923.27 |
+| Lucía Paz (extras) | 0 | 0 | 0 | 88.00 | **20.27** | 8,500.31 |
+| María F. López (olvida salida) | 1 | 0 | **1** | 79.54 | 1.66 | 4,896.90 |
+
+### 2026-12-08 · 19:50 — ✅ F19 real conectado (lectura TCP)
+
+- Reloj en **192.168.40.201**, PC Windows en **192.168.40.163** (Wi-Fi), misma red.
+- `scripts/prueba_f19.py` (evidencia: `evidencias/prueba_f19_conexion.txt`):
+  **ZKTeco F19/ID, serie CQSD2313XXXXX, firmware Ver 6.60 (Oct 2021)**, 5 usuarios, 87 marcas.
+- Desde Odoo (botones del módulo):
+  - *Probar conexión* → OK, llenó modelo/serie/firmware.
+  - *Importar usuarios del reloj* → 5 empleados creados (IDs 1–5).
+  - *Sincronizar* → **87 marcas en 0.3 s**. Segunda sincronización → 0 nuevas (no duplica).
+- Nota: las marcas del reloj son de julio–agosto 2026 (uso previo). Los nombres en el reloj
+  son iniciales; en el informe se tratan como datos anonimizados.
+
+### 2026-12-08 · 20:10 — ADMS: recepción en tiempo real (push)
+
+**Qué es ADMS:** el firmware del F19 puede *enviar* cada marca por HTTP a un servidor en el
+momento en que ocurre (protocolo "PUSH SDK"/"iclock"). Es el equivalente a un **webhook**:
+justo lo que decía la propuesta original. Con esto ya **no hay que justificar el cambio a "pull"**:
+el sistema tiene los dos canales.
+
+| Canal | Cómo funciona | Cuándo se usa |
+|---|---|---|
+| **ADMS (push)** | El reloj llama a `http://<servidor>:8069/iclock/cdata` con cada marca | Canal principal, tiempo real |
+| **Lectura TCP 4370 (pull)** | Odoo le pide las marcas al reloj cada 5 min (tarea programada) | Respaldo si ADMS falla |
+| **Archivo USB** | Se carga `attlog.dat` | Contingencia sin red |
+
+Las tres vías pasan por la misma función `_registrar_marcas`, que **elimina duplicados**;
+por eso pueden convivir sin inflar las horas.
+
+**Archivo nuevo:** `addons/asistencia_erp/controllers/adms.py` (rutas `/iclock/cdata`,
+`/iclock/getrequest`, `/iclock/devicecmd`).
+
+**Seguridad del receptor:** solo acepta relojes cuyo **número de serie** está registrado en
+Odoo y con la casilla *Recibir por ADMS* activa. Cualquier otro recibe `403 UNKNOWN DEVICE`
+y queda en el log. Se guarda la IP de origen y la hora del último contacto.
+
+**Pruebas del receptor (simulando al reloj con `curl`):**
+
+| # | Prueba | Resultado |
+|---|---|---|
+| A1 | Reloj con serie no registrada | ✅ Rechazado (403) |
+| A2 | Saludo inicial del reloj | ✅ Responde configuración (Realtime=1, TimeZone=-6) |
+| A3 | Envío de 2 marcas | ✅ `OK: 2`, hora local 20:05 → 02:05 UTC correcto |
+| A4 | Envío en formato formulario (otros firmwares) | ✅ `OK: 1` (se corrigió un fallo aquí) |
+| A5 | Alta de usuario en el reloj → empleado en Odoo | ✅ (se corrigió: faltaba asignar empresa) |
+| A6 | Latido `getrequest` | ✅ `OK` |
+
+Las marcas y el empleado de prueba se **borraron por SQL** después (eran ficticios; la
+restricción de auditoría impide borrarlos desde Odoo, como debe ser).
+
+**Bloqueo encontrado:** el Firewall de Windows solo permite a Docker en redes *Públicas* y la
+red Wi-Fi está como *Privada*. Hay que abrir el puerto 8069 (requiere administrador, ver abajo).
+
+💡 Riesgos para la matriz: (1) la IP de la PC es por DHCP y puede cambiar → reservarla en el
+router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, HTTPS o VPN.
+
+---
+
+## Cómo activar ADMS (pasos para Josué)
+
+1. **Abrir el puerto en Windows.** En PowerShell **como Administrador**:
+   ```
+   New-NetFirewallRule -DisplayName "AsistenciaERP ADMS 8069" -Direction Inbound -Protocol TCP -LocalPort 8069 -Action Allow -Profile Private
+   ```
+2. **Configurar el reloj F19**: *Menú → Comm. → Config. servidor nube (Cloud Server Setting)*:
+   - Modo servidor: **ADMS**
+   - Habilitar nombre de dominio: **No**
+   - Dirección del servidor: **192.168.40.163**
+   - Puerto del servidor: **8069**
+   - Proxy: **No** · HTTPS: **No**
+   - Guardar y, si lo pide, reiniciar el reloj.
+3. Verificar en Odoo: *Configuración → Relojes biométricos* → el campo **Último contacto ADMS**
+   debe actualizarse cada ~10 s. Luego marcar con la huella y ver la marca en *Marcas del reloj*
+   (filtro *ADMS (tiempo real)*) en segundos.
+
+---
+
+## Cómo usar el prototipo
+
+1. Si Docker no está corriendo: `scripts/reiniciar_docker.sh`
+2. Levantar Odoo (desde la carpeta del proyecto): `docker.exe compose up -d`
+3. Abrir en el navegador de Windows: **http://localhost:8069**
+   - Administrador: `admin` / `admin`
+   - Usuario de prueba (docente): `rrhh.demo` / `Demo2026!`
+4. Menú **AsistenciaERP**:
+   - *Operación → Pre-nómina*: abrir la quincena, ver resumen y detalle diario.
+   - *Operación → Marcas del reloj*: las marcas crudas (no editables).
+   - *Reportes*: gráficos y tablas dinámicas de costo, incidencias y sincronizaciones.
+   - *Configuración → Relojes biométricos*: aquí se pone la IP del F19.
+5. Apagar: `docker.exe compose stop`
+
+## Cómo probar el F19 (cuando esté conectado)
+
+1. En el reloj: **Menú → Comm. → Ethernet**: IP fija (ej. `192.168.1.201`), máscara
+   `255.255.255.0`, puerta de enlace = la de tu router. **Comm. → Seguridad/Clave**: 0.
+2. Conectar el cable de red al mismo router/switch que tu PC.
+3. Desde Windows (PowerShell): `ping 192.168.1.201`
+4. Prueba sin Odoo:
+   `docker.exe compose exec odoo python3 /mnt/scripts/prueba_f19.py 192.168.1.201`
+5. En Odoo: *Configuración → Relojes biométricos* → poner la IP → **Probar conexión** →
+   **Importar usuarios del reloj** → **Sincronizar marcas**.
+6. Para que las marcas reales entren en la pre-nómina, el ID del usuario en el reloj debe
+   coincidir con el campo *ID en reloj biométrico* del empleado (pestaña *Asistencia y pre-nómina*).
+
+---
+
+## Pendientes
+
+- [x] Levantar Odoo en Docker e instalar el módulo
+- [x] Cargar datos de demo y verificar cálculos
+- [x] Conectar el F19 y correr `scripts/prueba_f19.py` (lectura TCP OK)
+- [ ] Activar ADMS: abrir puerto 8069 + configurar reloj
+- [ ] Capturas de pantalla para el informe
+- [ ] Informe técnico (borrador en `informe/`)
+- [ ] Video demo (3–5 min)
+- [ ] Anexo de declaración de uso de IA
+
+## Qué necesito de ti (Josué)
+
+1. Datos de la organización para el diagnóstico (real o ficticia con giro real).
+2. Cómo se hace hoy la planilla y cuánto tarda (línea base de los KPI).
+3. Confirmar horario, tolerancia, periodicidad (quincenal/mensual).
+4. Configurar la IP del F19 (Menú → Comm. → Ethernet) y anotarla aquí.
