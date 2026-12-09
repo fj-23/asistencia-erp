@@ -354,3 +354,16 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 2. Cómo se hace hoy la planilla y cuánto tarda (línea base de los KPI).
 3. Confirmar horario, tolerancia, periodicidad (quincenal/mensual).
 4. Configurar la IP del F19 (Menú → Comm. → Ethernet) y anotarla aquí.
+
+### 2026-12-08 · noche — 📄 Informe técnico (borrador completo)
+
+- Fuente en Markdown: `informe/01_inicio.md`, `02_diseno.md`, `03_gestion.md` (14 secciones de la guía + 4 anexos,
+  incluida la **declaración de uso de IA**).
+- Diagramas AS-IS, TO-BE y arquitectura: `informe/herramientas/diagramas.py` → `informe/diagramas/`.
+- Se genera con `bash informe/herramientas/construir.sh` → `informe/salida/709_ProyectoFinal_Torres_Garcia.docx` y `.pdf`
+  (pandoc + python-docx + LibreOffice en Docker; el índice se actualiza solo).
+- Extensión: 26 páginas en total; 22 de contenido (resumen a conclusiones), dentro del rango de 15–25.
+- Empresa ficticia "Distribuidora Comercial del Valle, S.A." (48 empleados). Línea base y costos son **estimaciones**
+  marcadas como tales: 6 h/quincena, TCO 3 años L 52 200, beneficio L 31 200/año, ROI 79 %.
+- **Pendiente para Josué:** poner el logo de CEUTEC en la portada, revisar número de cuenta y nombre del docente,
+  y leer todo el informe antes de entregar.
