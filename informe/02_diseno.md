@@ -34,7 +34,7 @@ La solución se organiza en cuatro capas (Figura 3):
 
 **Decisión de diseño: Odoo local para el prototipo.** La propuesta original planteaba Odoo en la nube. Para el prototipo se usó Odoo Community en Docker por dos razones técnicas: el plan gratuito de Odoo Online no permite instalar módulos propios, y un servidor en la nube no alcanza a un reloj que está en la red privada de la oficina sin una VPN. La arquitectura de producción sí es en la nube, en AWS. El resto de la propuesta, incluida la sincronización en tiempo real, se cumplió.
 
-**Infraestructura de producción en AWS.** Para producción se propone desplegar el sistema con servicios administrados de AWS, siguiendo los pilares de seguridad, fiabilidad y optimización de costos del AWS Well-Architected Framework (Amazon Web Services, s. f.-a), de modo que la organización no compre ni mantenga servidores. La Figura 4 muestra el diagrama general: los relojes de la oficina central, y de las sucursales que se agreguen, envían sus marcas por ADMS a la dirección del sistema. En AWS el tráfico pasa por el DNS, el firewall de aplicaciones y un balanceador hacia dos servidores de Odoo en dos zonas de disponibilidad, que son centros de datos separados. La base de datos es administrada y tiene una copia en espera en la otra zona.
+**Infraestructura de producción en AWS.** Para producción se propone desplegar el sistema con servicios administrados de AWS, siguiendo los pilares de seguridad, fiabilidad y optimización de costos del AWS Well-Architected Framework (Amazon Web Services, s. f.-a), de modo que la organización no compre ni mantenga servidores. La Figura 4 muestra el diagrama general: los relojes de la oficina central, y de las sucursales que se agreguen, envían sus marcas por ADMS a la dirección del sistema. En AWS el tráfico pasa por el DNS, el firewall de aplicaciones y un balanceador hacia Odoo, que corre en contenedores dentro de un clúster de Kubernetes administrado por Amazon EKS, con una réplica en cada una de dos zonas de disponibilidad, que son centros de datos separados. Kubernetes reinicia un contenedor que falla y agrega réplicas cuando crece la carga. La base de datos es administrada y tiene una copia en espera en la otra zona.
 
 ![Diagrama general de producción en AWS.](diagramas/diagrama_general_aws.png){width=16cm}
 
@@ -43,10 +43,10 @@ Table: Tabla 4. Servicios de AWS en la arquitectura de producción
 | Servicio | Función | Aporte a la gestión |
 |---|---|---|
 | Amazon VPC | Red privada con subredes públicas y privadas | Odoo y la base de datos no son accesibles desde internet |
-| Amazon EC2 con Auto Scaling | Servidores de Odoo con el módulo | Un servidor que falla se reemplaza solo |
+| Amazon EKS (Kubernetes) | Orquesta los contenedores de Odoo con el módulo, en servidores EC2 | Un contenedor que falla se reinicia solo y la capacidad crece con la carga |
 | Amazon RDS for PostgreSQL | Base de datos administrada, en dos zonas | Copia en espera, parches y respaldos automáticos |
 | Application Load Balancer y ACM | Reparte el tráfico y aporta el certificado HTTPS | Sin interrupción si cae un servidor |
-| Amazon EFS | Archivos y sesiones de Odoo compartidos | Los dos servidores trabajan con los mismos datos |
+| Amazon EFS | Archivos y sesiones de Odoo compartidos | Las réplicas de Odoo trabajan con los mismos datos |
 | AWS WAF y AWS Shield | Filtro de peticiones y protección contra DDoS | Menos ataques en el punto de entrada |
 | AWS Backup y Amazon S3 | Respaldos cifrados con copia en otra región | Recuperación ante errores y desastres |
 | CloudWatch, CloudTrail y GuardDuty | Monitoreo, auditoría y detección de amenazas | Alertas a TI y evidencia para auditoría |
@@ -54,7 +54,7 @@ Table: Tabla 4. Servicios de AWS en la arquitectura de producción
 
 **Seguridad del canal ADMS.** El firmware del F19 envía los datos por HTTP sin cifrar. Por eso, en producción los relojes no quedan expuestos a todo internet. Se conectan por una VPN sitio a sitio entre cada sede y AWS o, como mínimo, el grupo de seguridad solo acepta el tráfico ADMS desde las IP públicas de las sedes. Esto se suma a la validación por número de serie que hace el módulo.
 
-**Dos niveles de inversión.** La arquitectura completa de la Figura 4 es el nivel de *alta disponibilidad*. Para el piloto y una sola sede basta un nivel *Esencial*: un servidor, la base de datos en una zona con respaldos automáticos y acceso restringido por IP. La sección 7.3 compara ambos niveles.
+**Dos niveles de inversión.** La arquitectura completa de la Figura 4, con Kubernetes, es el nivel de *alta disponibilidad*. Para el piloto y una sola sede basta un nivel *Esencial*: un servidor EC2 con el mismo `docker-compose.yml` del prototipo, la base de datos en una zona con respaldos automáticos y acceso restringido por IP. La sección 7.3 compara ambos niveles.
 
 ## 4.3 Modelo de datos
 

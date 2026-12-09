@@ -62,13 +62,13 @@ Table: Tabla 14. Niveles de infraestructura en AWS
 
 | Concepto | Esencial (piloto, una sede) | Alta disponibilidad (con sucursales) |
 |---|---|---|
-| Servidores de Odoo | 1 servidor EC2 | 2 servidores EC2 en 2 zonas, con Auto Scaling |
+| Servidores de Odoo | 1 servidor EC2 con Docker | Kubernetes (Amazon EKS) con réplicas en 2 zonas |
 | Base de datos | RDS en una zona, respaldos automáticos | RDS en dos zonas, con copia en espera |
 | Perímetro | Grupo de seguridad con IP autorizadas | Además WAF, Shield y balanceador |
 | Si falla el servidor | 30 a 60 minutos para restaurar | Sin interrupción |
-| Costo mensual aproximado | US$ 40 (≈ L 1 060) | US$ 220 (≈ L 5 800) |
+| Costo mensual aproximado | US$ 40 (≈ L 1 060) | US$ 300 (≈ L 7 950) |
 
-Para una sola sede de 48 empleados el nivel Esencial es suficiente: la alta disponibilidad costaría unos L 57 000 más al año, más que el impacto de una caída de una hora, durante la cual el reloj conserva las marcas. Al conectar sucursales, una caída afecta a todas las sedes a la vez y aumenta el número de empleados, por lo que en esa fase se recomienda pasar a alta disponibilidad. El costo total de propiedad se calcula con el nivel Esencial (Tabla 15).
+Para una sola sede de 48 empleados el nivel Esencial es suficiente: la alta disponibilidad costaría unos L 82 700 más al año, en buena parte por el plano de control de EKS y los nodos en dos zonas,, más que el impacto de una caída de una hora, durante la cual el reloj conserva las marcas. Al conectar sucursales, una caída afecta a todas las sedes a la vez y aumenta el número de empleados, por lo que en esa fase se recomienda pasar a alta disponibilidad. El costo total de propiedad se calcula con el nivel Esencial (Tabla 15).
 
 Table: Tabla 15. Costo total de propiedad (TCO) a tres años, en lempiras
 

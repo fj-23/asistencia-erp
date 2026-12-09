@@ -425,3 +425,10 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 - `entrega/guion_video.md`: video de ~4:30 en 6 escenas (huella en vivo, reglas y control de cambios, pre-nómina
   con roles, reportes, cierre), con preparación, privacidad, restauración de la demo y plan B si falla el reloj.
 - ⚠ A las 22:20 el reloj **no respondía** (sin ping; estado «Error» desde ~21:23). Revisar cable/corriente antes de grabar.
+
+### 2026-12-09 — ☸️ Capa de Kubernetes (Amazon EKS)
+
+- Diagrama general (diapositiva 4 e informe, Figura 4): Odoo corre en **pods dentro de un clúster EKS** que abarca
+  las dos zonas de disponibilidad. Ajustadas las diapositivas de infraestructura, resiliencia y costos.
+- Nivel Alta disponibilidad: Kubernetes (EKS) en 2 zonas, **≈ US$ 300/mes (≈ L 7 950)** por el plano de control de
+  EKS y los nodos. El nivel Esencial sigue con un EC2 + Docker (US$ 40/mes), así que el TCO no cambia.
