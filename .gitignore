@@ -11,3 +11,4 @@ __pycache__/
 # Borradores locales
 informe/*.tmp
 informe/salida/
+*.ogg

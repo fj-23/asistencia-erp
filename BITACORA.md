@@ -394,3 +394,16 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 - Defecto corregido: el Asistente no podía calcular porque no tenía acceso a fichas de empleado (`hr.group_hr_user`).
 - Pruebas: `scripts/prueba_roles_reglas.py` → **12 de 12** (11 de roles + feriado). Evidencia: `evidencias/prueba_roles_reglas.txt`.
 - Informe actualizado (sección 4.4, RACI, usuarios, pruebas P12–P13, anexo A); 22 páginas de contenido.
+
+### 2026-12-08 · noche — 🎤 Presentación de defensa (versión reducida, AWS)
+
+- Josué dejó una nota de voz con lo que necesita (transcrita localmente con Whisper; el audio no se sube a GitHub).
+- Nueva presentación de **14 diapositivas (10–15 min)**: https://claude.ai/artifact/PaYNN7UMLnvQKnygghLiny
+  organizada en **4 pilares**: 1 Infraestructura (AWS, ciberseguridad en 6 capas, resiliencia), 2 Arquitectura
+  (ADMS/TCP/USB, recorrido de una huella en 1,6 s), 3 Funcionalidad (reglas, pre-nómina, roles) y
+  4 **Gestión** (beneficios, dos niveles de inversión en AWS, hoja de ruta, decisión). Cada diapositiva tiene guion en notas.
+- **Diagrama general**: sucursales con F19 → AWS (Route 53, WAF/Shield, ALB, EC2 en 2 zonas, RDS Multi-AZ, EFS,
+  S3/Backup, CloudWatch) → usuarios. Copia en `informe/diagramas/diagrama_general_aws.png`.
+- Costos AWS estimados: Esencial ≈ US$ 40/mes (piloto) y Alta disponibilidad ≈ US$ 220/mes (con sucursales).
+  ⚠ El informe usaba un VPS de L 450/mes en el TCO: conviene alinearlo con el nivel Esencial.
+- Punto honesto de seguridad: el F19 envía ADMS por HTTP → en internet debe ir por VPN o limitado a IP de sucursales.
