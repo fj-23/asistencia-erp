@@ -9,13 +9,13 @@ Período académico 2026 Q4
 :::
 
 ::: {custom-style="PortadaTitulo"}
-AsistenciaERP: Módulo Automatizado de Tiempo y Nómina
+AsistenciaERP: del reloj biométrico a la planilla, en tiempo real y en la nube
 :::
 
 ::: {custom-style="Portada"}
 Informe técnico del Proyecto Tecnológico Final
 
-Integración de relojes biométricos ZKTeco con Odoo 17 para el cálculo automático de la pre-nómina
+Módulo de automatización de asistencia y pre-nómina para Odoo 17, desplegado en Amazon Web Services
 
 **Integrante**
 
@@ -45,21 +45,21 @@ Tegucigalpa, Honduras, 9 de diciembre de 2026
 
 **Problema.** En Distribuidora Comercial del Valle, S.A., los empleados registran su entrada y salida en un reloj biométrico ZKTeco F19, pero la planilla se calcula en otro lugar. Entre ambos hay un proceso manual: descargar las marcas, ordenarlas en Excel, emparejar entradas y salidas, calcular tardanzas, horas extra y ausencias, y digitar los totales. Se estima que este trabajo consume unas 6 horas del analista de planillas por quincena, genera alrededor de 4 reclamos de pago por período y no deja pista de auditoría: cualquier persona con el archivo puede cambiar un dato sin que quede registro.
 
-**Solución.** Se desarrolló **AsistenciaERP**, un módulo propio para Odoo 17 Community (ERP de código abierto) que recibe las marcas del reloj de forma automática y aplica las reglas de la jornada laboral para producir la pre-nómina de cada período. El reloj envía cada marca a Odoo en el momento en que ocurre mediante el protocolo ADMS de ZKTeco; como respaldo, Odoo consulta el reloj cada 5 minutos por la red y, si no hay red, se puede importar el archivo que el reloj descarga por USB. Las marcas no se pueden editar ni borrar, el cálculo lo hace un analista y la aprobación un administrador, y un período aprobado queda bloqueado.
+**Solución.** Se desarrolló **AsistenciaERP**, un módulo propio para Odoo 17 Community (ERP de código abierto) que recibe las marcas del reloj de forma automática y aplica las reglas de la jornada laboral para producir la pre-nómina de cada período. El reloj envía cada marca a Odoo en el momento en que ocurre mediante el protocolo ADMS de ZKTeco; como respaldo, Odoo consulta el reloj cada 5 minutos por la red y, si no hay red, se puede importar el archivo que el reloj descarga por USB. Las marcas no se pueden editar ni borrar; la asistente de RR. HH. calcula, la jefatura de RR. HH. aprueba y solo el administrador cambia las reglas, por instrucción de RR. HH. Un período aprobado queda bloqueado. En producción el sistema corre en AWS, con Kubernetes en dos zonas de disponibilidad, respaldos automáticos y seis capas de seguridad.
 
 **Resultados del prototipo.** El prototipo funciona de punta a punta con el reloj real de la organización: una huella quedó registrada en Odoo **1,6 segundos** después de marcarse; el historial de 87 marcas del reloj se sincronizó en 0,3 segundos sin duplicados, y el cálculo de una quincena de prueba (6 empleados, 124 marcas) tomó 0,06 segundos y coincidió en el 100 % de los casos con un recálculo independiente. Se aprobaron 13 de 13 pruebas documentadas, incluidas las de roles y feriados.
 
 **Inversión y beneficio.** Odoo Community y las librerías usadas son software libre y el reloj ya existe, por lo que no hay costo de licencias. El costo total de propiedad estimado a tres años, con hospedaje en Amazon Web Services (AWS) en un nivel básico, es de **L 74 160**, principalmente hospedaje e implementación. El beneficio estimado (horas de trabajo manual liberadas y errores de pago evitados) es de **L 31 200 por año**, con lo que la inversión se recupera durante el segundo año.
 
-**Resultado esperado.** Reducir el tiempo de preparación de la planilla de 6 horas a menos de 1 hora por quincena, llevar los errores de pago por marcas a cero y disponer de información diaria de puntualidad. Se recomienda aprobar un piloto de dos quincenas en enero de 2027, en paralelo con el proceso actual, antes de pasar a producción.
+**Resultado esperado.** Reducir el tiempo de preparación de la planilla de 6 horas a menos de 1 hora por quincena, llevar los errores de pago por marcas a cero y disponer de información diaria de puntualidad. Se recomienda aprobar un piloto de dos quincenas en AWS, nivel Esencial (unos US$ 40 al mes), a partir de enero de 2027 y en paralelo con el proceso actual.
 
 # 1. Introducción y objetivos
 
 ## 1.1 Contexto
 
-La administración de tecnologías de información no consiste en instalar herramientas, sino en usarlas para generar valor, reducir riesgos y apoyar las decisiones de la organización. Este proyecto aplica ese principio a un proceso concreto y frecuente en las empresas hondureñas: el paso de los registros de asistencia de un reloj biométrico al cálculo de la planilla.
+Las tecnologías de información existen para gestionar y brindar información, pero no cualquier información: datos íntegros y correctos. La administración de TI no consiste en instalar herramientas, sino en usarlas para generar valor, reducir riesgos y apoyar las decisiones de la organización. Este proyecto aplica ese principio a un proceso concreto y frecuente en las empresas hondureñas: el paso de los registros de asistencia de un reloj biométrico al cálculo de la planilla.
 
-Muchas organizaciones ya invirtieron en relojes biométricos y en sistemas administrativos, pero los mantienen aislados. El resultado es que la información más confiable que tienen (la huella del empleado, con su fecha y hora) termina copiada a mano en hojas de cálculo antes de convertirse en pago. AsistenciaERP elimina ese paso integrando el reloj directamente con el ERP.
+Muchas organizaciones ya invirtieron en relojes biométricos y en sistemas administrativos, pero los mantienen aislados. El resultado es que la información más confiable que tienen (la huella del empleado, con su fecha y hora) termina copiada a mano en hojas de cálculo antes de convertirse en pago. AsistenciaERP elimina ese paso integrando el reloj directamente con el ERP: al automatizarlo, la conexión con el biométrico es inmediata e independiente del usuario, y no queda lugar a dudas sobre la integridad de las marcas.
 
 La organización usada como caso es **Distribuidora Comercial del Valle, S.A.**, un nombre ficticio con giro real, conforme a la sección 7.2 de los lineamientos del proyecto. El hardware, el software y las pruebas son reales: el prototipo se conectó al reloj ZKTeco F19 del autor. Las cifras del diagnóstico de la situación actual son estimaciones razonadas para un proceso típico y se indican como tales; la sección 9 explica cómo se medirá la línea base real durante el piloto.
 
@@ -90,7 +90,7 @@ Automatizar el flujo de información entre el reloj biométrico ZKTeco F19 y el 
 - El cálculo de la nómina legal completa (IHSS, RAP, ISR, décimo tercer y décimo cuarto mes). El módulo oficial de nómina de Odoo pertenece a la edición Enterprise; AsistenciaERP entrega la pre-nómina que alimenta ese cálculo.
 - Permisos, vacaciones e incapacidades (justificación de ausencias), previstos para una fase posterior.
 - Turnos rotativos o nocturnos con reglas propias, aunque el diseño admite varias políticas.
-- La compra de hardware nuevo o el despliegue en un servidor de producción, que forman parte del plan de implementación.
+- La compra de hardware nuevo y el despliegue en AWS, que forman parte del plan de implementación.
 
 ## 1.5 Supuestos y limitaciones
 
@@ -104,7 +104,7 @@ Automatizar el flujo de información entre el reloj biométrico ZKTeco F19 y el 
 
 ## 2.1 Perfil de la organización
 
-Distribuidora Comercial del Valle, S.A. es una empresa de distribución mayorista de abarrotes y productos de consumo masivo con sede única en Tegucigalpa: oficinas administrativas, bodega y patio de despacho. Cuenta con **48 empleados** en cinco áreas: bodega (14), despacho y motoristas (12), ventas (10), administración y finanzas (8) y tecnología (2). La jornada es diurna, de lunes a viernes de 08:00 a 17:00 con una hora de almuerzo, y la planilla se paga de forma **quincenal**.
+Distribuidora Comercial del Valle, S.A. es una empresa de distribución mayorista de abarrotes y productos de consumo masivo con sede central en Tegucigalpa (oficinas administrativas, bodega y patio de despacho) y planes de abrir sucursales en 2027, cada una con su propio reloj. Cuenta con **48 empleados** en cinco áreas: bodega (14), despacho y motoristas (12), ventas (10), administración y finanzas (8) y tecnología (2). La jornada es diurna, de lunes a viernes de 08:00 a 17:00 con una hora de almuerzo, y la planilla se paga de forma **quincenal**.
 
 El **área de TI** está formada por un jefe de TI y un técnico de soporte, y reporta a la Gerencia Administrativa y Financiera. Administra la red, los equipos de usuario, el correo y el sistema administrativo. **Recursos Humanos** tiene una jefa de RR. HH. y un analista de planillas. En la recepción hay un reloj biométrico **ZKTeco F19/ID** (firmware 6.60) conectado a la red local, donde todo el personal marca su entrada y salida con huella.
 
@@ -113,12 +113,12 @@ El **área de TI** está formada por un jefe de TI y un técnico de soporte, y r
 El proceso actual de preparación de la planilla quincenal se muestra en la Figura 1 y consta de cinco pasos:
 
 1. **Marca.** Cada empleado pone su huella al entrar y al salir.
-2. **Descarga.** Al cierre de la quincena, el analista descarga las marcas del reloj a una memoria USB o con el software del fabricante.
+2. **Descarga.** Al cierre de la quincena, el analista obtiene las marcas por uno de dos caminos: (a) las descarga del reloj a una memoria USB y las lleva a su computadora, o (b) las lee por la red TCP/IP con el software gratuito del fabricante, que no calcula la planilla y exporta un reporte en Excel o PDF que se puede editar.
 3. **Ordenamiento en Excel.** Copia las marcas a una hoja de cálculo, las ordena por empleado y fecha, y empareja entradas con salidas. Las marcas olvidadas o repetidas se resuelven a criterio.
 4. **Cálculo manual.** Con fórmulas propias calcula horas trabajadas, llegadas tardías, horas extra y ausencias de cada empleado.
 5. **Digitación.** Traslada los totales al sistema de pago, donde se calcula la planilla.
 
-![Proceso actual (AS-IS) de preparación de la planilla.](diagramas/asis.png){width=15cm}
+![Figura 1. Proceso actual (AS-IS) de preparación de la planilla.](diagramas/asis.png){width=15cm}
 
 ## 2.3 Problemática con evidencia
 
@@ -158,6 +158,7 @@ La solución apoya tres objetivos de la organización:
 
 - **Control interno y cumplimiento.** La planilla es uno de los mayores gastos de una distribuidora; asegurar que se paga exactamente lo trabajado, con evidencia verificable, reduce el riesgo de pagos indebidos y de reclamos ante la Secretaría de Trabajo.
 - **Eficiencia operativa.** Liberar alrededor de 144 horas al año del analista de planillas para tareas de mayor valor, como el análisis de ausentismo o la gestión de permisos.
+- **Crecimiento.** Con el sistema en AWS, abrir una sucursal es apuntar su reloj al servidor, sin comprar servidores ni licencias.
 - **Gestión del desempeño.** Dar a los supervisores de bodega y despacho información diaria de puntualidad, importante en una operación donde la hora de salida de los camiones depende de que el personal esté completo.
 
 # 3. Marco de referencia
@@ -166,10 +167,12 @@ Los marcos se aplican de forma concreta: cada práctica se relaciona con un elem
 
 ## 3.1 COBIT 2019
 
-COBIT 2019 (ISACA, 2018) organiza el gobierno y la gestión de TI en objetivos. Se aplicaron dos:
+COBIT 2019 (ISACA, 2018) organiza el gobierno y la gestión de TI en objetivos. Se aplicaron tres:
 
 - **DSS06 — Controles de procesos de negocio gestionados.** Este objetivo busca que la información de los procesos de negocio sea íntegra y precisa. En AsistenciaERP se refleja en: (a) marcas no editables ni eliminables, ni siquiera por el administrador; (b) restricción de unicidad en la base de datos que impide registrar dos veces la misma marca; (c) aprobación formal de cada período, tras la cual no se puede recalcular; y (d) aceptación de datos por ADMS solo desde relojes registrados por número de serie.
-- **BAI03 — Soluciones identificadas y construidas gestionadas.** Exige diseñar, construir y probar las soluciones de forma controlada. Se aplicó con requisitos documentados (sección 4.4), once pruebas con resultado registrado (sección 5.3), código versionado en un repositorio Git y una bitácora de decisiones.
+- **BAI03 — Soluciones identificadas y construidas gestionadas.** Exige diseñar, construir y probar las soluciones de forma controlada. Se aplicó con requisitos documentados (sección 4.5), trece pruebas con resultado registrado (sección 5.3), código versionado en un repositorio Git y una bitácora de decisiones.
+
+- **DSS04 — Continuidad gestionada.** La arquitectura en AWS define objetivos de recuperación (RPO de 5 minutos), base de datos con copia en espera en otra zona, respaldos copiados a otra región y prueba de restauración mensual (sección 8.3).
 
 ## 3.2 COSO — Control interno
 
@@ -185,11 +188,12 @@ De la norma ISO/IEC 27001:2022 (ISO, 2022) se tomaron controles de su Anexo A:
 - **Control de acceso (A.5.15) y derechos de acceso (A.5.18):** tres grupos de seguridad con permisos mínimos sobre cada modelo de datos.
 - **Registro de eventos (A.8.15):** cada sincronización queda registrada con fecha, canal, resultado, número de marcas, duración y usuario.
 - **Protección de registros (A.5.33):** las marcas de asistencia son registros que no se pueden modificar.
+- **Respaldo (A.8.13) y uso de criptografía (A.8.24):** respaldos automáticos cifrados con KMS y tráfico cifrado con TLS en AWS (secciones 8.2 y 8.3).
 - **Privacidad y protección de datos personales (A.5.34):** las evidencias publicadas en el repositorio se anonimizaron y el número de serie del reloj, que actúa como credencial, no se publicó.
 
 ## 3.4 ITIL 4
 
-De ITIL 4 (AXELOS, 2019) se aplicó la práctica de **habilitación del cambio**: todo cambio al módulo queda registrado en el historial de Git con su descripción, y el entorno se despliega de forma reproducible con Docker Compose, lo que permite probar un cambio en una copia antes de llevarlo a producción. El plan de implementación (sección 6) incluye además un piloto en paralelo, que es la forma de reducir el riesgo de un cambio con impacto en el pago de las personas.
+De ITIL 4 (AXELOS, 2019) se aplicó la práctica de **habilitación del cambio**: todo cambio al módulo queda registrado en el historial de Git con su descripción, y el entorno se despliega de forma reproducible con Docker Compose, lo que permite probar un cambio en una copia antes de llevarlo a producción. La misma práctica se aplica a los parámetros de pago: el administrador solo puede cambiarlos con la referencia de una instrucción de RR. HH., y el sistema guarda el valor anterior y el nuevo. Además, la sección 8.4 sigue la práctica de **gestión de incidentes** (detección, diagnóstico, contención, recuperación y cierre). El plan de implementación (sección 6) incluye además un piloto en paralelo, que es la forma de reducir el riesgo de un cambio con impacto en el pago de las personas.
 
 ```{=openxml}
 <w:p><w:r><w:br w:type="page"/></w:r></w:p>

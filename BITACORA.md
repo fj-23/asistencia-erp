@@ -432,3 +432,13 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
   las dos zonas de disponibilidad. Ajustadas las diapositivas de infraestructura, resiliencia y costos.
 - Nivel Alta disponibilidad: Kubernetes (EKS) en 2 zonas, **≈ US$ 300/mes (≈ L 7 950)** por el plano de control de
   EKS y los nodos. El nivel Esencial sigue con un EC2 + Docker (US$ 40/mes), así que el TCO no cambia.
+
+### 2026-12-09 · noche — 📦 Informe final alineado con la presentación y lineamientos
+
+- Portada y resumen con el título y la decisión de la presentación final (piloto en AWS Esencial, US$ 40/mes).
+- Roles actualizados en resumen y TO-BE; AS-IS con los dos caminos actuales (USB y TCP/IP + software gratuito);
+  sucursales previstas en 2027; propósito de integridad de la información en el contexto y las conclusiones.
+- Marcos: COBIT DSS04, ISO 27001 A.8.13/A.8.24, ITIL gestión de incidentes y control de cambios de parámetros.
+- Sección 8: tabla de seis capas de defensa y tabla de respuesta ante fallas; fase 4 (sucursales) en el plan.
+- Formato según lineamientos: interlineado 1.15, márgenes 2.5 cm, figuras numeradas; capturas secundarias al
+  Anexo E. Extensión: **25 páginas de contenido**. Lista de verificación en `entrega/lista_verificacion.md`.

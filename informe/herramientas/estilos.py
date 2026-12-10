@@ -43,7 +43,7 @@ def referencia(ruta):
         s = estilo(doc, n)
         fuente(s, 11, color=RGBColor(0, 0, 0))
         pf = s.paragraph_format
-        pf.line_spacing = 1.1 if n == "Compact" else 1.2
+        pf.line_spacing = 1.1 if n == "Compact" else 1.15
         pf.space_after = Pt(2 if n == "Compact" else 6)
         pf.space_before = Pt(0)
         if n in ("Body Text", "First Paragraph"):
@@ -109,7 +109,7 @@ def final(ruta):
     doc = Document(ruta)
     for s in doc.sections:
         s.page_width, s.page_height = Cm(21.59), Cm(27.94)
-        s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.54)
+        s.left_margin = s.right_margin = s.top_margin = s.bottom_margin = Cm(2.5)
         s.different_first_page_header_footer = True
         numero_pagina(s)
     ancho = 16.5  # cm útiles

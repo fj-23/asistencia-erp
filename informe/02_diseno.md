@@ -2,9 +2,9 @@
 
 ## 4.1 Situación propuesta (TO-BE)
 
-El proceso rediseñado (Figura 2) elimina las transferencias manuales. El empleado marca igual que hoy; el reloj envía la marca al ERP en segundos; el analista calcula el período con un clic y dedica su tiempo a revisar excepciones; el administrador aprueba, y el período queda bloqueado.
+El proceso rediseñado (Figura 2) elimina las transferencias manuales. El empleado marca igual que hoy; el reloj envía la marca al ERP en segundos; la asistente de RR. HH. calcula el período con un clic y dedica su tiempo a revisar excepciones; la jefatura de RR. HH. aprueba, y el período queda bloqueado.
 
-![Proceso propuesto (TO-BE) con AsistenciaERP.](diagramas/tobe.png){width=15cm}
+![Figura 2. Proceso propuesto (TO-BE) con AsistenciaERP.](diagramas/tobe.png){width=15cm}
 
 Table: Tabla 3. Comparación del proceso actual y el propuesto
 
@@ -16,7 +16,7 @@ Table: Tabla 3. Comparación del proceso actual y el propuesto
 | Trazabilidad | Ninguna | Marcas inmutables, historial de cambios y de sincronizaciones |
 | Detección de tardanzas | Al cierre de la quincena | El mismo día |
 | Segregación de funciones | Una persona hace todo | Asistente calcula, RR. HH. aprueba, administrador configura por instrucción de RR. HH. |
-| Continuidad | Depende del analista y su archivo | Tres vías de captura, base de datos con respaldo |
+| Continuidad | Depende del analista y su archivo | Tres vías de captura; en AWS, dos zonas y respaldos en otra región |
 
 ## 4.2 Arquitectura
 
@@ -30,13 +30,13 @@ La solución se organiza en cuatro capas (Figura 3):
 3. **Aplicación.** Odoo 17 Community (Odoo S.A., 2024) con el módulo propio `asistencia_erp`, escrito en Python (lógica) y XML (pantallas).
 4. **Datos e infraestructura.** PostgreSQL 16 (PostgreSQL Global Development Group, 2024) en contenedores Docker (Docker Inc., s. f.). En el prototipo corre en un equipo local; en producción, el mismo diseño se despliega en Amazon Web Services (AWS), como se describe más adelante en esta sección.
 
-![Arquitectura de AsistenciaERP.](diagramas/arquitectura.png){width=15cm}
+![Figura 3. Arquitectura de AsistenciaERP.](diagramas/arquitectura.png){width=15cm}
 
 **Decisión de diseño: Odoo local para el prototipo.** La propuesta original planteaba Odoo en la nube. Para el prototipo se usó Odoo Community en Docker por dos razones técnicas: el plan gratuito de Odoo Online no permite instalar módulos propios, y un servidor en la nube no alcanza a un reloj que está en la red privada de la oficina sin una VPN. La arquitectura de producción sí es en la nube, en AWS. El resto de la propuesta, incluida la sincronización en tiempo real, se cumplió.
 
 **Infraestructura de producción en AWS.** Para producción se propone desplegar el sistema con servicios administrados de AWS, siguiendo los pilares de seguridad, fiabilidad y optimización de costos del AWS Well-Architected Framework (Amazon Web Services, s. f.-a), de modo que la organización no compre ni mantenga servidores. La Figura 4 muestra el diagrama general: los relojes de la oficina central, y de las sucursales que se agreguen, envían sus marcas por ADMS a la dirección del sistema. En AWS el tráfico pasa por el DNS, el firewall de aplicaciones y un balanceador hacia Odoo, que corre en contenedores dentro de un clúster de Kubernetes administrado por Amazon EKS, con una réplica en cada una de dos zonas de disponibilidad, que son centros de datos separados. Kubernetes reinicia un contenedor que falla y agrega réplicas cuando crece la carga. La base de datos es administrada y tiene una copia en espera en la otra zona.
 
-![Diagrama general de producción en AWS.](diagramas/diagrama_general_aws.png){width=16cm}
+![Figura 4. Diagrama general de producción en AWS.](diagramas/diagrama_general_aws.png){width=16cm}
 
 Table: Tabla 4. Servicios de AWS en la arquitectura de producción
 
@@ -172,35 +172,25 @@ Las siguientes capturas son del prototipo en funcionamiento. Las pantallas de pr
 
 **Reloj biométrico.** La ficha del reloj (Figura 5) muestra la conexión TCP/IP, la configuración ADMS y la información que el sistema leyó del equipo real: modelo F19/ID y firmware 6.60. El número de serie se ocultó en la captura porque actúa como credencial del reloj ante el servidor.
 
-![Ficha del reloj ZKTeco F19 en estado Conectado.](../evidencias/capturas/02_reloj_biometrico.png){width=12.5cm}
+![Figura 5. Ficha del reloj ZKTeco F19 en estado Conectado.](../evidencias/capturas/02_reloj_biometrico.png){width=12.5cm}
 
-**Historial de sincronización.** Cada intento de sincronización queda registrado, incluidos los fallidos (Figura 6). Durante el desarrollo, el reloj dejó de responder por unos minutos mientras se configuraba el ADMS; el sistema marcó el estado «Error» y lo registró sin intervención.
+**Historial de sincronización.** Cada intento de sincronización queda registrado, incluidos los fallidos (Anexo E, Figura 8). Durante el desarrollo, el reloj dejó de responder por unos minutos mientras se configuraba el ADMS; el sistema marcó el estado «Error» y lo registró sin intervención.
 
-![Historial de sincronización con intentos exitosos y fallidos.](../evidencias/capturas/03_historial_sincronizacion.png){width=12.5cm}
+**Marcas.** La lista de marcas (Anexo E, Figura 9) no tiene opciones para editar ni borrar. Indica el origen de cada marca: ADMS, lectura TCP o archivo.
 
-**Marcas.** La lista de marcas (Figura 7) no tiene opciones para editar ni borrar. Indica el origen de cada marca: ADMS, lectura TCP o archivo.
+**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Anexo E, Figura 10): horario, tres niveles de hora extra, factores de descanso y feriado, días laborales y los datos de autorización del cambio. El panel derecho muestra el historial: qué cambió, quién lo cambió y con qué instrucción de RR. HH.
 
-![Marcas del reloj, no editables.](../evidencias/capturas/04_marcas_inmutables.png){width=12.5cm}
+**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 6). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas con recargo (25,38 de nivel 1, 0,36 de nivel 2 y 8,45 en día de descanso) y un total a pagar de L 36 395,90 para seis empleados, calculado en 0,06 segundos. El botón *Aprobar planilla* solo lo ven RR. HH. y el administrador.
 
-**Política de jornada.** Las reglas de negocio de la sección 4.4 se configuran en una pantalla (Figura 8): horario, tres niveles de hora extra, factores de descanso y feriado, días laborales y los datos de autorización del cambio. El panel derecho muestra el historial: qué cambió, quién lo cambió y con qué instrucción de RR. HH.
+![Figura 6. Pre-nómina de la primera quincena de diciembre, resumen por empleado.](../evidencias/capturas/06_prenomina_resumen.png){width=12.5cm}
 
-![Política de jornada diurna.](../evidencias/capturas/05_politica_jornada.png){width=12.5cm}
+**Detalle diario y auditoría.** Cada total se puede explicar día por día (Anexo E, Figura 11): entrada, salida, horas, extras, minutos de tardanza y estado. El panel lateral de la pre-nómina registra quién creó, calculó y aprobó el período.
 
-**Pre-nómina.** Al presionar *Calcular*, el sistema procesa todas las marcas del período (Figura 9). En el escenario de prueba: 10 llegadas tardías, 5 ausencias, 34,19 horas con recargo (25,38 de nivel 1, 0,36 de nivel 2 y 8,45 en día de descanso) y un total a pagar de L 36 395,90 para seis empleados, calculado en 0,06 segundos. El botón *Aprobar planilla* solo lo ven RR. HH. y el administrador.
+**Reportes.** El análisis de costo por empleado (Figura 7) y el de incidencias permiten ver de inmediato quién llega tarde con frecuencia o concentra horas extra. Ambos se pueden ver como gráfico, tabla dinámica o lista exportable a Excel.
 
-![Pre-nómina de la primera quincena de diciembre, resumen por empleado.](../evidencias/capturas/06_prenomina_resumen.png){width=12.5cm}
+![Figura 7. Análisis de costo total por empleado.](../evidencias/capturas/09_analisis_costo.png){width=12.5cm}
 
-**Detalle diario y auditoría.** Cada total se puede explicar día por día (Figura 10): entrada, salida, horas, extras, minutos de tardanza y estado. El panel lateral de la pre-nómina registra quién creó, calculó y aprobó el período.
-
-![Detalle diario de la pre-nómina.](../evidencias/capturas/07_prenomina_detalle_diario.png){width=12.5cm}
-
-**Reportes.** El análisis de costo por empleado (Figura 11) y el de incidencias permiten ver de inmediato quién llega tarde con frecuencia o concentra horas extra. Ambos se pueden ver como gráfico, tabla dinámica o lista exportable a Excel.
-
-![Análisis de costo total por empleado.](../evidencias/capturas/09_analisis_costo.png){width=12.5cm}
-
-**Integración con Odoo.** El módulo agrega una pestaña a la ficha estándar del empleado con su ID en el reloj, salario por hora y política (Figura 12), y registra cada día completo en el módulo nativo de Asistencias de Odoo.
-
-![Ficha de empleado con la pestaña Asistencia y pre-nómina.](../evidencias/capturas/12_empleado_asistencia.png){width=12.5cm}
+**Integración con Odoo.** El módulo agrega una pestaña a la ficha estándar del empleado con su ID en el reloj, salario por hora y política (Anexo E, Figura 12), y registra cada día completo en el módulo nativo de Asistencias de Odoo.
 
 ## 5.3 Pruebas realizadas y resultados
 

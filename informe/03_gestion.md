@@ -19,6 +19,8 @@ Table: Tabla 12. Cronograma de implementación (diagrama de Gantt por semanas, d
 | Capacitación de supervisores | Jefa RR. HH. | | | | | ■■ | |
 | Cierre y revisión de indicadores | Gerencia Adm. | | | | | | ■■ |
 
+**Fase 4 (segundo trimestre de 2027): sucursales.** Pasar al nivel de alta disponibilidad (Kubernetes en dos zonas), conectar el reloj de cada sucursal por VPN y ampliar el módulo con permisos y vacaciones.
+
 ## 6.2 Plan de capacitación
 
 Table: Tabla 13. Plan de capacitación
@@ -115,12 +117,26 @@ Table: Tabla 17. Matriz de riesgos
 
 ## 8.2 Controles de seguridad
 
+En producción los controles se organizan en seis capas de defensa (Tabla 18). Bajo el modelo de responsabilidad compartida, AWS protege los centros de datos, el hardware y la red física, y TI administra la configuración, los accesos y los datos.
+
+Table: Tabla 18. Seis capas de defensa en AWS
+
+| Capa | Controles |
+|---|---|
+| Perímetro | AWS Shield contra denegación de servicio; WAF bloquea peticiones maliciosas y orígenes no autorizados |
+| Red | Odoo y la base en subredes privadas de una VPC; grupos de seguridad; relojes por VPN o desde IP autorizadas |
+| Identidad | IAM con mínimo privilegio, MFA para TI y RR. HH., tres roles dentro de Odoo |
+| Datos | Cifrado en tránsito (TLS, certificados de ACM) y en reposo (KMS) en base, archivos y respaldos |
+| Aplicación | Solo relojes registrados por número de serie; marcas no editables; aprobación de cada período |
+| Auditoría | CloudTrail registra quién hizo qué en AWS; GuardDuty detecta amenazas; Odoo guarda el historial de cambios |
+
+Dentro de la aplicación se aplican además estos controles:
+
 - **Control de acceso.** Tres roles acumulativos: *Asistente de RR. HH.* (consulta marcas, importa archivos, calcula), *RR. HH. (jefatura)* (además aprueba y reabre períodos y consulta las reglas vigentes) y *Administrador* (además configura relojes, políticas y feriados). Los permisos se definen por modelo de datos y las acciones de aprobar y reabrir se validan también en el servidor. El salario por hora solo es visible para estos roles. La prueba P12 comprobó los once casos.
 - **Gestión de cambios de parámetros.** Una regla de pago solo cambia cuando RR. HH. lo instruye y el Administrador lo aplica registrando la referencia de la instrucción y quién la autorizó; el sistema rechaza el cambio sin esos datos y guarda el valor anterior y el nuevo en el historial.
 - **Integridad.** Las marcas no se pueden modificar ni borrar desde la aplicación; un período aprobado no se puede recalcular ni eliminar.
 - **Autenticación de dispositivos.** El receptor ADMS solo acepta datos de relojes registrados por número de serie y con la opción ADMS activa; los demás reciben un rechazo y quedan en el registro del servidor.
 - **Registro y auditoría.** Historial de sincronizaciones (canal, resultado, marcas, duración, usuario, IP de origen) y seguimiento de cambios de estado de cada período.
-- **Infraestructura en AWS.** Odoo y la base de datos están en subredes privadas de una VPC, sin acceso directo desde internet, y los grupos de seguridad solo permiten el tráfico necesario. El punto de entrada tiene WAF y Shield. Los datos van cifrados en tránsito (TLS, con certificados de ACM) y en reposo (KMS) en la base de datos, los archivos y los respaldos. La consola de AWS usa MFA e IAM con mínimo privilegio, y CloudTrail y GuardDuty dan auditoría y detección de amenazas. Bajo el modelo de responsabilidad compartida, AWS protege la infraestructura física y la organización su configuración, accesos y datos.
 - **Protección de datos personales.** Las evidencias publicadas están anonimizadas; el número de serie del reloj no se publica. En producción las contraseñas de demostración se cambian y el acceso se hace por HTTPS.
 
 ## 8.3 Respaldos y recuperación
@@ -128,11 +144,21 @@ Table: Tabla 17. Matriz de riesgos
 - **Respaldos automáticos de RDS** que permiten restaurar la base de datos a cualquier minuto de los últimos 7 días, más una copia diaria con AWS Backup, retenida 30 días y copiada a otra región.
 - **Archivos de Odoo** en EFS, con copia diaria en AWS Backup.
 - **Prueba de restauración** mensual en un entorno de prueba levantado con el mismo `docker-compose.yml`.
-- **Objetivos:** punto de recuperación (RPO) de 5 minutos para la base de datos. El tiempo de recuperación (RTO) es de 1 hora en el nivel Esencial y de minutos en alta disponibilidad, donde la base pasa sola a su copia en espera en uno o dos minutos. Ante la pérdida de toda una región, el RTO es de 4 horas con las copias en otra región. Las marcas posteriores al último respaldo no se pierden: el reloj las conserva en su memoria y las reenvía.
+- **Objetivos:** punto de recuperación (RPO) de 5 minutos para la base de datos y tiempo de recuperación (RTO) de 1 hora en el nivel Esencial. La Tabla 19 resume la respuesta ante cada tipo de falla en el nivel de alta disponibilidad.
+
+Table: Tabla 19. Respuesta del sistema ante fallas
+
+| Si ocurre… | Qué hace el sistema | Impacto |
+|---|---|---|
+| Falla un contenedor de Odoo | Kubernetes lo reinicia; la otra réplica sigue atendiendo | Sin interrupción |
+| Falla un centro de datos | La base pasa sola a su copia en la otra zona | 1 a 2 minutos |
+| Cae internet en una sucursal | El reloj guarda las marcas y las reenvía al volver | 0 marcas perdidas |
+| Se borra o daña información | Se restaura la base al minuto anterior al error | Minutos |
+| Desastre en toda la región | Se levanta el sistema en otra región con el respaldo | Unas 4 horas |
 
 ## 8.4 Atención de incidentes
 
-1. **Detección:** el estado del reloj pasa a «Error» y el historial muestra sincronizaciones fallidas; el campo *Último contacto ADMS* deja de actualizarse.
+1. **Detección:** una alarma de CloudWatch avisa a TI; el estado del reloj pasa a «Error» y el historial muestra sincronizaciones fallidas; el campo *Último contacto ADMS* deja de actualizarse.
 2. **Diagnóstico:** el técnico verifica la red de la sede y la VPN, el estado del servicio y las alarmas en CloudWatch, y los grupos de seguridad.
 3. **Contención:** si el servidor no está disponible, el reloj sigue guardando marcas; si no hay red, se usa la importación USB.
 4. **Recuperación:** restaurar el servicio o el respaldo y ejecutar *Sincronizar* para recuperar las marcas pendientes.
@@ -140,7 +166,7 @@ Table: Tabla 17. Matriz de riesgos
 
 # 9. Indicadores (KPI)
 
-Table: Tabla 18. Indicadores de desempeño
+Table: Tabla 20. Indicadores de desempeño
 
 | Indicador | Fórmula | Línea base | Meta | Frecuencia | Responsable |
 |---|---|---|---|---|---|
@@ -153,15 +179,15 @@ Table: Tabla 18. Indicadores de desempeño
 
 Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo de origen de cada marca y fecha de registro); el 6, con el reporte de incidencias. En el prototipo, la latencia medida fue de 1,6 s y el 100 % de las marcas del reloj real se capturó sin intervención manual. La línea base de los indicadores 1 y 2 se medirá con datos reales durante la fase de preparación (Tabla 12).
 
-**Gobierno de los indicadores.** El jefe de TI consolida los indicadores cada mes y los presenta a la Gerencia Administrativa junto con la jefa de RR. HH. (Tabla 8), lo que da seguimiento al objetivo MEA01 de COBIT 2019 (supervisión del desempeño).
+**Gobierno de los indicadores.** El jefe de TI consolida los indicadores cada mes y los presenta a la Gerencia Administrativa junto con la jefa de RR. HH. (Tabla 8), lo que da seguimiento al objetivo MEA01 de COBIT 2019 (supervisión del desempeño). Para la gerencia, el tablero mensual resume cuatro: tiempo de planilla, errores de pago, marcas capturadas y puntualidad.
 
 # 10. Conclusiones y recomendaciones
 
 ## 10.1 Conclusiones
 
-1. **El problema era de integración, no de falta de sistemas.** La organización ya tenía un reloj biométrico confiable; el riesgo estaba en el traslado manual de sus datos. AsistenciaERP elimina ese traslado.
+1. **El problema era de integración, no de falta de sistemas.** La organización ya tenía un reloj biométrico confiable; el riesgo estaba en el traslado manual de sus datos. AsistenciaERP elimina ese traslado, de modo que la información de asistencia llega íntegra y correcta: lo que marcó el reloj es lo que se paga.
 2. **Los objetivos 1, 2 y 3 se cumplieron en el prototipo.** Las marcas llegan solas a Odoo (1,6 s con el reloj real), el cálculo coincidió al 100 % con una verificación independiente y la integridad de los datos se comprobó con pruebas de acceso. Se aprobaron 13 de 13 pruebas.
-3. **La propuesta original se cumplió, con una decisión justificada.** La sincronización en tiempo real se logró con el protocolo ADMS del propio reloj. El único cambio fue usar Odoo local para el prototipo, por las limitaciones técnicas explicadas en la sección 4.2; la arquitectura de producción sí es en la nube, en AWS (sección 4.2).
+3. **La propuesta original se cumplió, con una decisión justificada.** La sincronización en tiempo real se logró con el protocolo ADMS del propio reloj. El único cambio fue usar Odoo local para el prototipo, por las limitaciones técnicas explicadas en la sección 4.2; la arquitectura de producción sí es en la nube, en AWS.
 4. **La solución es viable y de costo moderado.** No requiere licencias ni hardware nuevo. Con hospedaje en AWS en el nivel Esencial, la inversión se recupera durante el segundo año, y la organización deja de depender de un servidor propio.
 5. **La continuidad está pensada desde el diseño.** Tres vías de captura con deduplicación, la memoria del reloj y los respaldos permiten que ninguna marca se pierda ante fallas de red o del servidor. Se comprobó durante el desarrollo, con un corte real de red.
 
@@ -170,7 +196,7 @@ Los indicadores 4 y 5 se calculan directamente con los datos del sistema (campo 
 1. **Aprobar el piloto** de dos quincenas en el área de bodega a partir de enero de 2027, en paralelo con el proceso actual.
 2. **Medir la línea base real** de tiempo y errores durante la preparación, para reemplazar las estimaciones de este informe.
 3. **Desplegar el nivel Esencial en AWS** antes del piloto, con HTTPS, respaldos automáticos, alarmas y la VPN o lista de IP autorizadas para el reloj. Pasar a alta disponibilidad al conectar sucursales.
-4. **Ampliar el módulo** en una segunda fase con permisos, vacaciones e incapacidades (justificación de ausencias) y con la integración a la nómina legal completa.
+4. **Conectar las sucursales** en el segundo trimestre de 2027 con alta disponibilidad y VPN, y **ampliar el módulo** con permisos, vacaciones e incapacidades (justificación de ausencias) y con la integración a la nómina legal completa.
 5. **Documentar y transferir el conocimiento** al técnico de TI para reducir la dependencia de una sola persona.
 
 # Referencias
@@ -203,6 +229,8 @@ PostgreSQL Global Development Group. (2024). *PostgreSQL 16 documentation*. Recu
 
 # Anexos
 
+**Acceso para la revisión.** Repositorio con el código, la bitácora y las evidencias: https://github.com/fj-23/asistencia-erp. Usuario de prueba: `rrhh.demo`, contraseña `Demo2026!` (instancia local levantada con `docker compose up -d`, según el README). Video de demostración: [pegar aquí el enlace del video].
+
 ## Anexo A. Manual de usuario breve
 
 **Ingreso.** Abrir el navegador en la dirección del servidor (en el prototipo, http://localhost:8069) e ingresar con usuario y contraseña. Usuarios de prueba: `jefa.rrhh`, `asistente.rrhh` y `rrhh.demo`, todos con contraseña `Demo2026!` (Tabla 9).
@@ -233,7 +261,7 @@ PostgreSQL Global Development Group. (2024). *PostgreSQL 16 documentation*. Recu
 
 1. *Configuración → Relojes biométricos → Nuevo*: nombre, IP y puerto (4370).
 2. **Probar conexión** (lee modelo, serie y firmware) e **Importar usuarios del reloj**.
-3. Para tiempo real, marcar *Recibir por ADMS* y, en el reloj, *Menú → Comm. → Config. servidor nube*: modo ADMS, dirección = IP del servidor, puerto = 8069.
+3. Para tiempo real, marcar *Recibir por ADMS* y, en el reloj, *Menú → Comm. → Config. servidor nube*: modo ADMS, dirección = IP del servidor y puerto 8069 en el prototipo; en producción, el nombre DNS del sistema en AWS, con el reloj conectado por VPN o desde una IP autorizada.
 4. En cada empleado, pestaña *Asistencia y pre-nómina*: verificar el *ID en reloj biométrico* y el *salario por hora*.
 
 ## Anexo B. Evidencias de pruebas
@@ -250,7 +278,7 @@ Las evidencias completas están en la carpeta `evidencias/` del repositorio http
 
 ## Anexo C. Estructura del código fuente
 
-Table: Tabla 19. Archivos principales del módulo
+Table: Tabla 21. Archivos principales del módulo
 
 | Archivo | Contenido |
 |---|---|
@@ -275,3 +303,15 @@ En cumplimiento de la sección 7.1 de los lineamientos del proyecto, declaro que
 - Redactar el borrador de este informe, la bitácora y la presentación ejecutiva.
 
 Las pruebas con el reloj ZKTeco F19 se realizaron con el equipo real del autor. Revisé, ejecuté y verifiqué el contenido entregado, y soy responsable de él. El historial de commits del repositorio indica la participación de la herramienta.
+
+## Anexo E. Capturas adicionales del prototipo
+
+![Figura 8. Historial de sincronización con intentos exitosos y fallidos.](../evidencias/capturas/03_historial_sincronizacion.png){width=12.5cm}
+
+![Figura 9. Marcas del reloj, no editables.](../evidencias/capturas/04_marcas_inmutables.png){width=12.5cm}
+
+![Figura 10. Política de jornada diurna.](../evidencias/capturas/05_politica_jornada.png){width=12.5cm}
+
+![Figura 11. Detalle diario de la pre-nómina.](../evidencias/capturas/07_prenomina_detalle_diario.png){width=12.5cm}
+
+![Figura 12. Ficha de empleado con la pestaña Asistencia y pre-nómina.](../evidencias/capturas/12_empleado_asistencia.png){width=12.5cm}
