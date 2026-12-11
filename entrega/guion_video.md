@@ -114,9 +114,9 @@ docker.exe compose exec -T odoo python3 /mnt/scripts/cargar_demo.py
 
 1. Presiona **Calcular**.
 
-> «La asistente de Recursos Humanos calcula la quincena: seis empleados, 124 marcas, en menos de una décima de segundo.»
+> «La asistente de Recursos Humanos calcula la quincena: seis empleados, 104 marcas del 1 al 12 de diciembre, en menos de una décima de segundo.»
 
-2. Recorre el resumen: tardanzas en amarillo, ausencias en rojo, columnas de extra por nivel y horas de descanso, total **L 36 395,90**.
+2. Recorre el resumen: tardanzas en amarillo, ausencias en rojo, columnas de extra por nivel y horas de descanso, total **L 30 664,81**.
 3. Pestaña *Detalle diario*: busca a **Lucía Paz** y muestra un sábado trabajado (estado «Trabajó en día de descanso»).
 
 > «Cada total se puede explicar día por día. Si un empleado reclama, se le muestra la hora exacta de su marca.»

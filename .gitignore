@@ -12,3 +12,5 @@ __pycache__/
 informe/*.tmp
 informe/salida/
 *.ogg
+# Respaldos locales de la base de datos
+respaldos/

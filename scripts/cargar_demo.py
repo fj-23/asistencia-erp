@@ -48,7 +48,7 @@ res = call("asistencia.importar.wizard", "action_importar", [wiz])
 print("Importación:", res["params"]["message"])
 
 periodo = buscar_o_crear("asistencia.prenomina", [("name", "=", "1ª quincena diciembre 2026")], {
-    "name": "1ª quincena diciembre 2026", "fecha_inicio": "2026-12-01", "fecha_fin": "2026-12-15"})
+    "name": "1ª quincena diciembre 2026", "fecha_inicio": "2026-12-01", "fecha_fin": "2026-12-12"})
 # El escenario simulado incluye solo a los 6 empleados ficticios (IDs 101-106), no a los
 # usuarios reales que el reloj F19 haya enviado.
 demo_emps = call("hr.employee", "search", [("zk_user_id", "in", [str(i) for i in range(101, 107)])])

@@ -442,3 +442,12 @@ router; (2) ADMS viaja por HTTP sin cifrar dentro de la LAN → en producción, 
 - Sección 8: tabla de seis capas de defensa y tabla de respuesta ante fallas; fase 4 (sucursales) en el plan.
 - Formato según lineamientos: interlineado 1.15, márgenes 2.5 cm, figuras numeradas; capturas secundarias al
   Anexo E. Extensión: **25 páginas de contenido**. Lista de verificación en `entrega/lista_verificacion.md`.
+
+### 2026-12-10 — 🧹 Datos de prueba ajustados para la presentación del 12 de diciembre
+
+- El F19 volvió a conectarse (último contacto ADMS 19:55); la lectura TCP recuperó 3 marcas reales del 9 y 10 de
+  diciembre que el reloj guardó mientras estuvo sin conexión: evidencia de que no se pierden marcas.
+- Se eliminaron las 20 marcas simuladas del 14 y 15 de diciembre (y sus 10 asistencias en Odoo) para no mostrar
+  fechas futuras; la pre-nómina de demostración ahora cubre del 1 al 12 de diciembre. Las marcas reales se conservan.
+- Nuevos totales de la demo: 104 marcas, 8 tardanzas, 3 ausencias, 32,83 h con recargo, **L 30 664,81**.
+  Verificación independiente: 6 de 6 coinciden. Respaldo previo en `respaldos/` (no se publica).

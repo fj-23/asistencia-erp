@@ -15,7 +15,7 @@ esperado = {}
 for uid in SAL:
     r = dict(tarde=0, aus=0, inc=0, hn=0.0, he=0.0, eq=0.0)
     d = date(2026, 12, 1)
-    while d <= date(2026, 12, 15):
+    while d <= date(2026, 12, 12):
         lab = d.weekday() < 5
         ms = sorted(marcas.get((uid, d), []))
         if not ms:
