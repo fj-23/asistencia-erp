@@ -14,3 +14,6 @@ informe/salida/
 *.ogg
 # Respaldos locales de la base de datos
 respaldos/
+# Informe entregado (Word/PDF): no se publica en el repositorio
+entrega/*.docx
+entrega/*.pdf
